@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
 import { createWoodFloorTexture } from "./textures/woodFloor";
-import { Cactus } from "./Cactus";
 import { useSceneStore } from "../store/useSceneStore";
 
 /**
@@ -29,16 +28,6 @@ export function Room() {
       <mesh position={[0, -0.05, 0]} receiveShadow>
         <boxGeometry args={[6.2, 0.1, 6.2]} />
         <meshStandardMaterial map={floorTexture} flatShading />
-      </mesh>
-
-      {/* ラグ */}
-      <mesh position={[0.3, 0.011, -1]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <circleGeometry args={[1.35, 24]} />
-        <meshStandardMaterial color={isNight ? "#c9694c" : "#ff9a76"} flatShading />
-      </mesh>
-      <mesh position={[0.3, 0.016, -1]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.0, 1.1, 24]} />
-        <meshStandardMaterial color="#fff6ea" flatShading />
       </mesh>
 
       {/* 奥の壁 */}
@@ -118,27 +107,11 @@ export function Room() {
         </>
       )}
 
-      {/* 壁掛け棚 + 本(背景の装飾) */}
+      {/* 壁掛け棚(装飾) */}
       <mesh position={[1.9, 2.55, -2.93]} castShadow>
         <boxGeometry args={[1.15, 0.07, 0.28]} />
         <meshStandardMaterial color="#c89f7c" flatShading />
       </mesh>
-      {["#ff9a76", "#7fd1ae", "#8ecae6", "#f2c14e"].map((color, i) => (
-        <group key={color} position={[1.55 + i * 0.17, 2.72, -2.9]}>
-          <mesh castShadow>
-            <boxGeometry args={[0.13, 0.26, 0.18]} />
-            <meshStandardMaterial color={color} flatShading />
-          </mesh>
-          {/* ページ部分(白) */}
-          <mesh position={[0, 0.135, 0.005]}>
-            <boxGeometry args={[0.1, 0.02, 0.15]} />
-            <meshStandardMaterial color="#fbf7ee" flatShading />
-          </mesh>
-        </group>
-      ))}
-
-      {/* サボテン */}
-      <Cactus position={[-2.5, 0, 1.3]} />
 
       {/* 天井のペンダントライト */}
       <group position={[0.3, 3.95, -1]}>

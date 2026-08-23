@@ -4,8 +4,12 @@ import { Experience } from "./three/Experience";
 import { HUD } from "./ui/HUD";
 import { InfoPanel } from "./ui/InfoPanel";
 import { LoadingOverlay } from "./ui/LoadingOverlay";
+import { EditPanel } from "./ui/EditPanel";
+import { useSceneStore } from "./store/useSceneStore";
 
 export default function App() {
+  const isEditMode = useSceneStore((s) => s.isEditMode);
+
   return (
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
       <Canvas
@@ -22,6 +26,7 @@ export default function App() {
       <LoadingOverlay />
       <HUD />
       <InfoPanel />
+      {isEditMode && <EditPanel />}
     </div>
   );
 }

@@ -16,34 +16,49 @@ interface ViewConfig {
   maxAzimuthAngle: number;
 }
 
+// 遷移アニメーション中は、この「制限なし」の値を使う。
+// (遷移前のビューの狭い制限が残ったままだと、OrbitControls.update()が
+//  毎フレーム古い制限でカメラ位置をクランプしてしまい、
+//  移動先に到達できず操作不能になるバグの原因だったため)
+const UNRESTRICTED = {
+  minDistance: 0.01,
+  maxDistance: 1000,
+  minPolarAngle: 0,
+  maxPolarAngle: Math.PI,
+  minAzimuthAngle: -Infinity,
+  maxAzimuthAngle: Infinity,
+};
+
 const VIEWS: Record<ViewMode, ViewConfig> = {
   overview: {
-    camPos: new THREE.Vector3(3.9, 3.3, 4.4),
-    target: new THREE.Vector3(-0.1, 0.9, -0.9),
-    minDistance: 3.6,
-    maxDistance: 7,
-    minPolarAngle: Math.PI * 0.25,
-    maxPolarAngle: Math.PI * 0.48,
-    minAzimuthAngle: -Math.PI * 0.28,
-    maxAzimuthAngle: Math.PI * 0.35,
+    camPos: new THREE.Vector3(4.6, 4.0, 5.2),
+    target: new THREE.Vector3(0, 1.0, -0.7),
+    minDistance: 3.2,
+    // 部屋全体(床・壁)が画面に収まる程度までズームアウトできるように余裕を持たせる
+    maxDistance: 13,
+    minPolarAngle: Math.PI * 0.18,
+    maxPolarAngle: Math.PI * 0.49,
+    minAzimuthAngle: -Math.PI * 0.5,
+    maxAzimuthAngle: Math.PI * 0.5,
   },
-  // デスクの上から見下ろすような俯瞰アングル
+  // デスクの上から見下ろすような俯瞰アングル。デスクをL字型に変更したため
+  // ターゲット/カメラ位置もそれに合わせて調整。
   desk: {
-    camPos: new THREE.Vector3(0.4, 2.55, -1.0),
-    target: new THREE.Vector3(0.4, 0.92, -1.7),
-    minDistance: 1.2,
-    maxDistance: 2.1,
+    camPos: new THREE.Vector3(1.05, 2.75, -1.85),
+    target: new THREE.Vector3(1.05, 0.95, -2.68),
+    minDistance: 1.3,
+    maxDistance: 2.4,
     minPolarAngle: Math.PI * 0.04,
-    maxPolarAngle: Math.PI * 0.34,
-    minAzimuthAngle: -Math.PI * 0.32,
-    maxAzimuthAngle: Math.PI * 0.32,
+    maxPolarAngle: Math.PI * 0.36,
+    minAzimuthAngle: -Math.PI * 0.35,
+    maxAzimuthAngle: Math.PI * 0.35,
   },
 };
 
 /**
  * 部屋全体(overview) <-> デスク(desk) のカメラ演出を制御。
- * 遷移中はOrbitControlsを無効化して自動でカメラをアニメーションさせ、
- * 到着後はマウスドラッグでの視点操作(範囲は各モードで制限)を再度有効にします。
+ * 遷移中はOrbitControlsの制限を一旦解除してカメラをアニメーションさせ、
+ * 到着後に目的のビューの制限(ズーム範囲・見回せる範囲)を適用します。
  */
 export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -58,7 +73,17 @@ export function CameraRig() {
 
   useEffect(() => {
     transitioning.current = true;
-    if (controlsRef.current) controlsRef.current.enabled = false;
+    const controls = controlsRef.current;
+    if (controls) {
+      // 遷移中は前のビューの制限に引っ張られないよう、制限を一旦解除する
+      controls.enabled = false;
+      controls.minDistance = UNRESTRICTED.minDistance;
+      controls.maxDistance = UNRESTRICTED.maxDistance;
+      controls.minPolarAngle = UNRESTRICTED.minPolarAngle;
+      controls.maxPolarAngle = UNRESTRICTED.maxPolarAngle;
+      controls.minAzimuthAngle = UNRESTRICTED.minAzimuthAngle;
+      controls.maxAzimuthAngle = UNRESTRICTED.maxAzimuthAngle;
+    }
   }, [viewMode]);
 
   useFrame((_, delta) => {

@@ -7,6 +7,8 @@ export function HUD() {
   const viewMode = useSceneStore((s) => s.viewMode);
   const activePanel = useSceneStore((s) => s.activePanel);
   const goToOverview = useSceneStore((s) => s.goToOverview);
+  const isEditMode = useSceneStore((s) => s.isEditMode);
+  const toggleEditMode = useSceneStore((s) => s.toggleEditMode);
 
   return (
     <div className="hud">
@@ -17,13 +19,20 @@ export function HUD() {
 
       <TimeToggle />
 
-      {viewMode === "desk" && (
+      <button
+        className={`hud__edit-toggle ${isEditMode ? "is-active" : ""}`}
+        onClick={toggleEditMode}
+      >
+        🛠 配置調整
+      </button>
+
+      {viewMode === "desk" && !isEditMode && (
         <button className="hud__back" onClick={goToOverview}>
           ← 部屋にもどる
         </button>
       )}
 
-      {!activePanel && (
+      {!activePanel && !isEditMode && (
         <div className="hud__hint">
           {viewMode === "overview"
             ? "デスクか椅子をクリックしてズームイン"

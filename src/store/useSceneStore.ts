@@ -13,11 +13,73 @@ export type PanelId = "about" | "skills" | "works" | "contact" | null;
 /** 部屋の時間帯(照明プリセット) */
 export type TimeOfDay = "day" | "night";
 
+/** デスク周りに配置している各素材の識別子 */
+export type DeskItemKey =
+  | "desk"
+  | "chair"
+  | "screen"
+  | "keyboard"
+  | "mouse"
+  | "paper"
+  | "laptop"
+  | "phone";
+
+export interface ItemTransform {
+  /** ローカル座標 [x, y, z] */
+  position: [number, number, number];
+  /** ラジアン単位の回転 [x, y, z] */
+  rotation: [number, number, number];
+  /** この素材だけにかかる追加の拡大率(deskScaleと掛け算される) */
+  scale: number;
+}
+
+export const DESK_ITEM_LABELS: Record<DeskItemKey, string> = {
+  desk: "デスク本体",
+  chair: "椅子",
+  screen: "PCモニター",
+  keyboard: "キーボード",
+  mouse: "マウス",
+  paper: "書類",
+  laptop: "ノートPC",
+  phone: "スマホ",
+};
+
+/** 初期配置(あくまで目安値。配置調整モードで微調整してください) */
+export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
+  desk: { position: [0.5, 0, -1], rotation: [0, -3.1416, 0], scale: 1 },
+  chair: { position: [-0.01, 0, -0.7], rotation: [0, -0.6981, 0], scale: 1 },
+  screen: { position: [0.21, 0.384, -0.17], rotation: [0, 3.1416, 0], scale: 1 },
+  keyboard: { position: [0.15, 0.384, -0.36], rotation: [0, 3.1416, 0], scale: 1 },
+  mouse: { position: [-0.2, 0.384, -0.2], rotation: [0, 0.1745, -6.2832], scale: 1 },
+  paper: { position: [0.3, 0.4, -0.24], rotation: [0, -1.5081, 0], scale: 1 },
+  laptop: { position: [-0.18, 0.384, -0.49], rotation: [0, 1.5708, 0], scale: 1 },
+  phone: { position: [-0.34, 0.384, -0.32], rotation: [-1.5708, 0, 2.5307], scale: 0.17 },
+};
+
+/** デスク一式全体にかける倍率の初期値(部屋に対して小さすぎたため引き上げ) */
+export const DEFAULT_DESK_SCALE = 2.5;
+
+function cloneLayout(layout: Record<DeskItemKey, ItemTransform>): Record<DeskItemKey, ItemTransform> {
+  const copy = {} as Record<DeskItemKey, ItemTransform>;
+  (Object.keys(layout) as DeskItemKey[]).forEach((key) => {
+    copy[key] = {
+      position: [...layout[key].position],
+      rotation: [...layout[key].rotation],
+      scale: layout[key].scale,
+    };
+  });
+  return copy;
+}
+
 interface SceneState {
   viewMode: ViewMode;
   activePanel: PanelId;
   hoveredId: string | null;
   timeOfDay: TimeOfDay;
+
+  isEditMode: boolean;
+  deskScale: number;
+  deskLayout: Record<DeskItemKey, ItemTransform>;
 
   goToDesk: () => void;
   goToOverview: () => void;
@@ -26,6 +88,11 @@ interface SceneState {
   setHovered: (id: string | null) => void;
   toggleTimeOfDay: () => void;
   setTimeOfDay: (t: TimeOfDay) => void;
+
+  toggleEditMode: () => void;
+  setDeskScale: (n: number) => void;
+  updateDeskItem: (key: DeskItemKey, patch: Partial<ItemTransform>) => void;
+  resetDeskLayout: () => void;
 }
 
 export const useSceneStore = create<SceneState>((set, get) => ({
@@ -34,6 +101,10 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   hoveredId: null,
   timeOfDay: "day",
 
+  isEditMode: false,
+  deskScale: DEFAULT_DESK_SCALE,
+  deskLayout: cloneLayout(DEFAULT_DESK_LAYOUT),
+
   goToDesk: () => set({ viewMode: "desk" }),
   goToOverview: () => set({ viewMode: "overview", activePanel: null }),
   openPanel: (id) => set({ activePanel: id }),
@@ -41,4 +112,21 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   setHovered: (id) => set({ hoveredId: id }),
   toggleTimeOfDay: () => set({ timeOfDay: get().timeOfDay === "day" ? "night" : "day" }),
   setTimeOfDay: (t) => set({ timeOfDay: t }),
+
+  toggleEditMode: () =>
+    set((state) => {
+      const next = !state.isEditMode;
+      // 調整モードを開いたら、見やすいようにデスクビューへ寄せる
+      return { isEditMode: next, viewMode: next ? "desk" : state.viewMode };
+    }),
+  setDeskScale: (n) => set({ deskScale: n }),
+  updateDeskItem: (key, patch) =>
+    set((state) => ({
+      deskLayout: {
+        ...state.deskLayout,
+        [key]: { ...state.deskLayout[key], ...patch },
+      },
+    })),
+  resetDeskLayout: () =>
+    set({ deskLayout: cloneLayout(DEFAULT_DESK_LAYOUT), deskScale: DEFAULT_DESK_SCALE }),
 }));
