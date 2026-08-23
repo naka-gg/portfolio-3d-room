@@ -1,0 +1,64 @@
+:root {
+  /* ---- Color tokens (cute low-poly palette) ---- */
+  --color-bg-top: #eaf4ff;
+  --color-bg-bottom: #fdf3e7;
+  --color-cream: #fff6ea;
+  --color-ink: #3e3a36;
+  --color-ink-soft: #6b6459;
+  --color-coral: #ff8c69;
+  --color-coral-deep: #ef7550;
+  --color-mint: #7fd1ae;
+  --color-mint-deep: #58b891;
+  --color-sky: #8ecae6;
+  --color-panel: rgba(255, 250, 242, 0.92);
+  --color-panel-border: rgba(62, 58, 54, 0.08);
+  --shadow-soft: 0 12px 30px rgba(80, 60, 40, 0.12);
+  --shadow-pop: 0 6px 16px rgba(80, 60, 40, 0.18);
+
+  /* ---- Type tokens ---- */
+  --font-display: "Baloo 2", "Hiragino Maru Gothic ProN", sans-serif;
+  --font-ui: "Quicksand", "Hiragino Sans", sans-serif;
+  --font-body: "Inter", "Hiragino Sans", sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+::selection {
+  background: var(--color-coral);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
