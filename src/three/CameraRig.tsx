@@ -18,24 +18,25 @@ interface ViewConfig {
 
 const VIEWS: Record<ViewMode, ViewConfig> = {
   overview: {
-    camPos: new THREE.Vector3(5.4, 4.3, 6.2),
-    target: new THREE.Vector3(0, 1.1, -1),
-    minDistance: 5,
-    maxDistance: 11,
+    camPos: new THREE.Vector3(3.9, 3.3, 4.4),
+    target: new THREE.Vector3(-0.1, 0.9, -0.9),
+    minDistance: 3.6,
+    maxDistance: 7,
     minPolarAngle: Math.PI * 0.25,
     maxPolarAngle: Math.PI * 0.48,
     minAzimuthAngle: -Math.PI * 0.28,
     maxAzimuthAngle: Math.PI * 0.35,
   },
+  // デスクの上から見下ろすような俯瞰アングル
   desk: {
-    camPos: new THREE.Vector3(0.6, 1.8, -0.85),
-    target: new THREE.Vector3(0.6, 0.95, -2.35),
+    camPos: new THREE.Vector3(0.4, 2.55, -1.0),
+    target: new THREE.Vector3(0.4, 0.92, -1.7),
     minDistance: 1.2,
-    maxDistance: 2.4,
-    minPolarAngle: Math.PI * 0.3,
-    maxPolarAngle: Math.PI * 0.52,
-    minAzimuthAngle: -Math.PI * 0.3,
-    maxAzimuthAngle: Math.PI * 0.3,
+    maxDistance: 2.1,
+    minPolarAngle: Math.PI * 0.04,
+    maxPolarAngle: Math.PI * 0.34,
+    minAzimuthAngle: -Math.PI * 0.32,
+    maxAzimuthAngle: Math.PI * 0.32,
   },
 };
 

@@ -1,5 +1,6 @@
 import { useSceneStore } from "../store/useSceneStore";
 import { aboutMe } from "../data/content";
+import { TimeToggle } from "./TimeToggle";
 import "./hud.css";
 
 export function HUD() {
@@ -13,6 +14,8 @@ export function HUD() {
         <span className="hud__brand-name">{aboutMe.name}</span>
         <span className="hud__brand-role">{aboutMe.role}</span>
       </div>
+
+      <TimeToggle />
 
       {viewMode === "desk" && (
         <button className="hud__back" onClick={goToOverview}>
