@@ -44,8 +44,8 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
   // デスクの上から見下ろすような俯瞰アングル。デスクをL字型に変更したため
   // ターゲット/カメラ位置もそれに合わせて調整。
   desk: {
-    camPos: new THREE.Vector3(1.05, 2.75, -1.85),
-    target: new THREE.Vector3(1.05, 0.95, -2.68),
+    camPos: new THREE.Vector3(1, 2.5, -1),
+    target: new THREE.Vector3(2, 1, -2.35),
     minDistance: 1.3,
     maxDistance: 2.4,
     minPolarAngle: Math.PI * 0.04,

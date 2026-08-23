@@ -7,6 +7,8 @@ interface InteractiveProps {
   id: string;
   onSelect: () => void;
   position?: [number, number, number];
+  /** モデルのpivotが視覚的な中心からズレている場合に、リングだけをその分ずらすためのオフセット */
+  ringOffset?: [number, number, number];
   ringRadius?: number;
   hoverScale?: number;
   children: ReactNode;
@@ -21,6 +23,7 @@ export function Interactive({
   id,
   onSelect,
   position = [0, 0, 0],
+  ringOffset = [0, 0, 0],
   ringRadius = 0.35,
   hoverScale = 1.08,
   children,
@@ -67,7 +70,11 @@ export function Interactive({
         onSelect();
       }}
     >
-      <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+      <mesh
+        ref={ringRef}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[ringOffset[0], 0.01 + ringOffset[1], ringOffset[2]]}
+       >
         <ringGeometry args={[ringRadius * 0.7, ringRadius, 32]} />
         <meshBasicMaterial color="#ff8c69" transparent opacity={0} depthWrite={false} />
       </mesh>

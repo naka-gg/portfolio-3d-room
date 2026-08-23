@@ -63,7 +63,13 @@ export function Desk() {
       </group>
 
       {/* --- PCモニター -> Works --- */}
-      <Interactive id="works" position={layout.screen.position} ringRadius={0.28} onSelect={() => handleObjectClick("works")}>
+      <Interactive 
+       id="works" 
+       position={layout.screen.position} 
+       ringOffset={[-0.1965, 0, 0.052]}
+       ringRadius={0.28} 
+       onSelect={() => handleObjectClick("works")}
+      >
         <GltfModel path="/models/computerScreen.glb" rotation={layout.screen.rotation} scale={layout.screen.scale} />
       </Interactive>
 
@@ -89,7 +95,13 @@ export function Desk() {
       </Interactive>
 
       {/* --- ノートPC -> Skills --- */}
-      <Interactive id="skills" position={layout.laptop.position} ringRadius={0.22} onSelect={() => handleObjectClick("skills")}>
+      <Interactive 
+        id="skills" 
+        position={layout.laptop.position} 
+        ringOffset={[-0.12, 0, -0.132]}
+        ringRadius={0.22} 
+        onSelect={() => handleObjectClick("skills")}
+       >
         <GltfModel path="/models/laptop.glb" rotation={layout.laptop.rotation} scale={layout.laptop.scale} />
       </Interactive>
 
