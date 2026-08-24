@@ -1,0 +1,194 @@
+/**
+ * デスク以外の家具・小物のレジストリ。
+ *
+ * 新しい.glbモデルを追加したいときは:
+ *   1. モデルファイルを public/models/ に置く
+ *   2. この配列に1件追加する(id, label, path, 初期position/rotation/scale)
+ * これだけで、3Dシーンに表示され、「🛠 配置調整」モードでも
+ * 自動的に調整対象として一覧に出るようになります。
+ *
+ * 初期値(position/rotation/scale)は目安です。配置調整モードで
+ * 実際に見ながら調整してください。
+ */
+export interface FurnitureConfig {
+  /** 一意なID(store内のキーにもなる) */
+  id: string;
+  /** 配置調整モードのタブに表示される名前 */
+  label: string;
+  /** public/models/ 以下のパス */
+  path: string;
+  defaultPosition: [number, number, number];
+  defaultRotation: [number, number, number];
+  defaultScale: number;
+}
+
+export const FURNITURE_REGISTRY: FurnitureConfig[] = [
+  {
+    id: "bed",
+    label: "ベッド",
+    path: "/models/bedSingle.glb",
+    defaultPosition: [-4.12, 0, 0.44],
+    defaultRotation: [0, 0, 0],
+    defaultScale: 3,
+  },
+  {
+    id: "cabinet",
+    label: "キャビネット",
+    path: "/models/cabinetBedDrawerTable.glb",
+    defaultPosition: [-1.12, 0, -2.47],
+    defaultRotation: [0, 0, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "table lamp",
+    label: "テーブルランプ",
+    path: "/models/lampSquareTable.glb",
+    defaultPosition: [-0.99, 0.53, -2.55],
+    defaultRotation: [0, 0, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "bone",
+    label: "骨",
+    path: "/models/Bone.glb",
+    defaultPosition: [2, 0.06, 2],
+    defaultRotation: [1.5708, 0, -0.8727],
+    defaultScale: 0.6,
+  },
+  {
+    id: "coffee",
+    label: "コーヒー",
+    path: "/models/Cup Of Tea.glb",
+    defaultPosition: [2.3, 0.96, -0.8],
+    defaultRotation: [0, -0.7854, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "headphone",
+    label: "ヘッドフォン",
+    path: "/models/Headphones.glb",
+    defaultPosition: [-1.9, 0.82, 0.02],
+    defaultRotation: [-0.349, -1.5708, 1.1345],
+    defaultScale: 0.3,
+  },
+  {
+    id: "guitar",
+    label: "ギター",
+    path: "/models/Acoustic Guitar.glb",
+    defaultPosition: [-2.4, 0, 1.34],
+    defaultRotation: [0, 1.5708, 0],
+    defaultScale: 0.04,
+  },
+  {
+    id: "wall_corkboard",
+    label: "コルクボード",
+    path: "/models/Wall Corkboard.glb",
+    defaultPosition: [-2.94, 2.24, -1.64],
+    defaultRotation: [0, 0, 0],
+    defaultScale: 0.8,
+  },
+  {
+    id: "wall_art_01",
+    label: "壁画1",
+    path: "/models/Wall Art 01.glb",
+    defaultPosition: [-2.96, 2, -0.36],
+    defaultRotation: [3.1416, -1.5708, 0],
+    defaultScale: 1,
+  },
+  {
+    id: "wall_art_02",
+    label: "壁画2",
+    path: "/models/Wall Art 02.glb",
+    defaultPosition: [-2.96, 2, 0.36],
+    defaultRotation: [3.1416, -1.5708, 0],
+    defaultScale: 1,
+  },
+  {
+    id: "polaroids",
+    label: "ポラロイド",
+    path: "/models/Polaroids.glb",
+    defaultPosition: [2.26, 1.94, -2.96],
+    defaultRotation: [0, -1.5708, 0],
+    defaultScale: 0.55,
+  },
+  {
+    id: "midi_controller",
+    label: "MIDIコントローラ",
+    path: "/models/Midi controller.glb",
+    defaultPosition: [-1.7, 0.76, -0.4],
+    defaultRotation: [0, 1.2217, 0],
+    defaultScale: 0.005,
+  },
+  {
+    id: "mp3_player",
+    label: "MP3プレイヤー",
+    path: "/models/MP3 player.glb",
+    defaultPosition: [-1.9, 0.6, 0.08],
+    defaultRotation: [0, 1.9199, 0],
+    defaultScale: 0.005,
+  },
+  {
+    id: "bookcase",
+    label: "本棚",
+    path: "/models/bookcaseOpen.glb",
+    defaultPosition: [-2.3, 0, 2.38],
+    defaultRotation: [0, 1.5708, 0],
+    defaultScale: 2.5,
+  },
+  {
+    id: "pottedPlant",
+    label: "植木鉢",
+    path: "/models/pottedPlant.glb",
+    defaultPosition: [-2.66, 2.14, 2.08],
+    defaultRotation: [0, 2.9671, 0],
+    defaultScale: 1,
+  },
+  {
+    id: "plantSmall1",
+    label: "小さな植物",
+    path: "/models/plantSmall1.glb",
+    defaultPosition: [2.18, 2.58, -2.9],
+    defaultRotation: [0, 1.9199, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "plantSmall2",
+    label: "小さな植物2",
+    path: "/models/plantSmall2.glb",
+    defaultPosition: [1.88, 2.58, -2.9],
+    defaultRotation: [0, 1.9199, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "plantSmall3",
+    label: "小さな植物3",
+    path: "/models/plantSmall3.glb",
+    defaultPosition: [1.58, 2.58, -2.9],
+    defaultRotation: [0, 1.9199, 0],
+    defaultScale: 2,
+  },
+  {
+    id: "coatRackStanding",
+    label: "コートラック",
+    path: "/models/coatRackStanding.glb",
+    defaultPosition: [-2.58, 0.02, 2.72],
+    defaultRotation: [0, 2.618, 0],
+    defaultScale: 2.5,
+  },
+  {
+    id: "radio",
+    label: "ラジオ",
+    path: "/models/Radio.glb",
+    defaultPosition: [-2.6, 2.14, 1.72],
+    defaultRotation: [0, 1.3963, 0],
+    defaultScale: 0.2,
+  },
+  {
+    id: "guitarAmp",
+    label: "ギターアンプ",
+    path: "/models/Guitar Amp.glb",
+    defaultPosition: [-2, 0.34, 2.22],
+    defaultRotation: [0, 1.7454, 0],
+    defaultScale: 0.002,
+  },
+];

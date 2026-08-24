@@ -41,8 +41,8 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
     minAzimuthAngle: -Math.PI * 0.5,
     maxAzimuthAngle: Math.PI * 0.5,
   },
-  // デスクの上から見下ろすような俯瞰アングル。デスクをL字型に変更したため
-  // ターゲット/カメラ位置もそれに合わせて調整。
+  // デスクの上から見下ろすような俯瞰アングル。
+  // L字デスクの内側角(ユーザーが配置調整モードで決めた新レイアウト)を中心に再計算。
   desk: {
     camPos: new THREE.Vector3(1, 2.5, -1),
     target: new THREE.Vector3(2, 1, -2.35),

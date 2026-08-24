@@ -1,5 +1,6 @@
 import { Room } from "./Room";
 import { Desk } from "./Desk";
+import { Furniture } from "./Furniture";
 import { Lighting } from "./Lighting";
 import { CameraRig } from "./CameraRig";
 import { Particles } from "./Particles";
@@ -19,6 +20,7 @@ export function Experience() {
       <Lighting />
       <Room />
       <Desk />
+      <Furniture />
       <Particles />
       <CameraRig />
     </>

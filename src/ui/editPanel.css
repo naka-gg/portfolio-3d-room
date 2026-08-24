@@ -40,6 +40,27 @@
   box-shadow: var(--shadow-pop);
 }
 
+.edit-panel__group-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  background: var(--color-cream);
+  padding: 4px;
+  border-radius: 999px;
+}
+.edit-panel__group-switch button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+.edit-panel__group-switch button.is-active {
+  background: var(--color-ink);
+  color: white;
+}
+
 .edit-panel__global {
   margin-bottom: 16px;
   padding: 12px 14px;

@@ -74,7 +74,7 @@ export function Interactive({
         ref={ringRef}
         rotation={[-Math.PI / 2, 0, 0]}
         position={[ringOffset[0], 0.01 + ringOffset[1], ringOffset[2]]}
-       >
+      >
         <ringGeometry args={[ringRadius * 0.7, ringRadius, 32]} />
         <meshBasicMaterial color="#ff8c69" transparent opacity={0} depthWrite={false} />
       </mesh>

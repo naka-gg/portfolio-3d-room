@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { FURNITURE_REGISTRY } from "../data/furniture";
 
 /**
  * ビュー全体の状態:
@@ -44,7 +45,7 @@ export const DESK_ITEM_LABELS: Record<DeskItemKey, string> = {
   phone: "スマホ",
 };
 
-/** 初期配置(あくまで目安値。配置調整モードで微調整してください) */
+/** 初期配置(配置調整モードでチューニング済みの値) */
 export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
   desk: { position: [0.5, 0, -1], rotation: [0, -3.1416, 0], scale: 1 },
   chair: { position: [-0.01, 0, -0.7], rotation: [0, -0.6981, 0], scale: 1 },
@@ -56,12 +57,20 @@ export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
   phone: { position: [-0.34, 0.384, -0.32], rotation: [-1.5708, 0, 2.5307], scale: 0.17 },
 };
 
-/** デスク一式全体にかける倍率の初期値(部屋に対して小さすぎたため引き上げ) */
+/** デスク一式全体にかける倍率の初期値 */
 export const DEFAULT_DESK_SCALE = 2.5;
 
-function cloneLayout(layout: Record<DeskItemKey, ItemTransform>): Record<DeskItemKey, ItemTransform> {
-  const copy = {} as Record<DeskItemKey, ItemTransform>;
-  (Object.keys(layout) as DeskItemKey[]).forEach((key) => {
+/** デスク以外の家具の初期配置(furniture.tsのレジストリから自動生成) */
+export const DEFAULT_FURNITURE_LAYOUT: Record<string, ItemTransform> = Object.fromEntries(
+  FURNITURE_REGISTRY.map((f) => [
+    f.id,
+    { position: [...f.defaultPosition], rotation: [...f.defaultRotation], scale: f.defaultScale },
+  ])
+);
+
+function cloneLayout<K extends string>(layout: Record<K, ItemTransform>): Record<K, ItemTransform> {
+  const copy = {} as Record<K, ItemTransform>;
+  (Object.keys(layout) as K[]).forEach((key) => {
     copy[key] = {
       position: [...layout[key].position],
       rotation: [...layout[key].rotation],
@@ -80,6 +89,8 @@ interface SceneState {
   isEditMode: boolean;
   deskScale: number;
   deskLayout: Record<DeskItemKey, ItemTransform>;
+  /** デスク以外の家具(id はfurniture.tsのFurnitureConfig.idに対応) */
+  furnitureLayout: Record<string, ItemTransform>;
 
   goToDesk: () => void;
   goToOverview: () => void;
@@ -93,6 +104,8 @@ interface SceneState {
   setDeskScale: (n: number) => void;
   updateDeskItem: (key: DeskItemKey, patch: Partial<ItemTransform>) => void;
   resetDeskLayout: () => void;
+  updateFurnitureItem: (id: string, patch: Partial<ItemTransform>) => void;
+  resetFurnitureLayout: () => void;
 }
 
 export const useSceneStore = create<SceneState>((set, get) => ({
@@ -104,6 +117,7 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   isEditMode: false,
   deskScale: DEFAULT_DESK_SCALE,
   deskLayout: cloneLayout(DEFAULT_DESK_LAYOUT),
+  furnitureLayout: cloneLayout(DEFAULT_FURNITURE_LAYOUT),
 
   goToDesk: () => set({ viewMode: "desk" }),
   goToOverview: () => set({ viewMode: "overview", activePanel: null }),
@@ -113,12 +127,8 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   toggleTimeOfDay: () => set({ timeOfDay: get().timeOfDay === "day" ? "night" : "day" }),
   setTimeOfDay: (t) => set({ timeOfDay: t }),
 
-  toggleEditMode: () =>
-    set((state) => {
-      const next = !state.isEditMode;
-      // 調整モードを開いたら、見やすいようにデスクビューへ寄せる
-      return { isEditMode: next, viewMode: next ? "desk" : state.viewMode };
-    }),
+  // 配置調整モードはoverview/desk両方で使うため、viewModeは自動で切り替えない
+  toggleEditMode: () => set((state) => ({ isEditMode: !state.isEditMode })),
   setDeskScale: (n) => set({ deskScale: n }),
   updateDeskItem: (key, patch) =>
     set((state) => ({
@@ -129,4 +139,12 @@ export const useSceneStore = create<SceneState>((set, get) => ({
     })),
   resetDeskLayout: () =>
     set({ deskLayout: cloneLayout(DEFAULT_DESK_LAYOUT), deskScale: DEFAULT_DESK_SCALE }),
+  updateFurnitureItem: (id, patch) =>
+    set((state) => ({
+      furnitureLayout: {
+        ...state.furnitureLayout,
+        [id]: { ...state.furnitureLayout[id], ...patch },
+      },
+    })),
+  resetFurnitureLayout: () => set({ furnitureLayout: cloneLayout(DEFAULT_FURNITURE_LAYOUT) }),
 }));

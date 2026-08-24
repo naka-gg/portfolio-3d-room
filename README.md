@@ -78,6 +78,42 @@ useGLTF.preload("/models/desk.glb");
    わかりやすい名前（例: `Screen`, `Document`）を付けておくと、`scene.getObjectByName()` で
    参照でき、ワンオブジェクト単位でのInteractive化がしやすくなります。
 
+## 3.5. デスク以外の家具・小物を追加する方法
+
+ベッドやキャビネットなど、デスク周り以外の家具は `src/data/furniture.ts` の
+`FURNITURE_REGISTRY` という配列で一元管理しています。新しい `.glb` を
+追加したいときは、**このファイルを編集するだけ**で反映されます。
+
+1. モデルファイルを `public/models/` に置く（例: `public/models/bookshelf.glb`）
+2. `src/data/furniture.ts` の `FURNITURE_REGISTRY` 配列に1件追加する
+
+```ts
+export const FURNITURE_REGISTRY: FurnitureConfig[] = [
+  // ...既存のbed, cabinet, lampはそのまま...
+  {
+    id: "bookshelf",              // 好きな一意な文字列
+    label: "本棚",                 // 配置調整モードのタブに出る名前
+    path: "/models/bookshelf.glb",
+    defaultPosition: [0, 0, 0],   // 最初はざっくりでOK
+    defaultRotation: [0, 0, 0],
+    defaultScale: 1,
+  },
+];
+```
+
+3. `npm run dev` で確認し、画面左上の「🛠 配置調整」→「その他の家具」タブに
+   自動的に追加されているので、そこで位置・回転・大きさを調整する
+4. 決まったら「コードをコピー」→ `FURNITURE_REGISTRY` を丸ごと置き換え
+
+この登録だけで、3Dシーンへの描画・配置調整モードでの調整対象への追加が
+自動的に行われます（`Furniture.tsx` や `EditPanel.tsx` 自体は触らなくてOK）。
+
+デスク上のクリックして情報パネルを開くタイプの素材（書類・PC・スマホなど）を
+追加したい場合は、`src/three/Desk.tsx` と `src/store/useSceneStore.ts` の
+`DeskItemKey` / `DEFAULT_DESK_LAYOUT` の方に手を加える形になります
+（クリック判定・情報パネルとのひも付けが必要なため、デスク以外の家具より
+一手間増えます）。
+
 ## 4. コンテンツ（文章）の編集
 
 すべてのテキストは `src/data/content.ts` にまとまっています。ここを書き換えるだけで、
