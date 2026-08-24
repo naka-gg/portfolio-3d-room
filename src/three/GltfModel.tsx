@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
+import { SkeletonUtils } from "three-stdlib";
 import type { Object3D } from "three";
 
 interface GltfModelProps {
@@ -26,7 +27,7 @@ export function GltfModel({
 }: GltfModelProps) {
   const { scene } = useGLTF(path);
   const cloned = useMemo(() => {
-    const c = scene.clone(true) as Object3D;
+    const c = SkeletonUtils.clone(scene) as Object3D;
     c.traverse((obj) => {
       // @ts-expect-error - isMesh exists on Mesh instances at runtime
       if (obj.isMesh) {

@@ -48,6 +48,14 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultScale: 2,
   },
   {
+     id: "pug",
+    label: "犬",
+    path: "/models/Pug.glb",
+    defaultPosition: [1.82, 0, 1.16],
+    defaultRotation: [0, 0.0873, 0],
+    defaultScale: 0.28,
+  },
+  {
     id: "bone",
     label: "骨",
     path: "/models/Bone.glb",
@@ -168,11 +176,11 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultScale: 2,
   },
   {
-    id: "coatRackStanding",
-    label: "コートラック",
-    path: "/models/coatRackStanding.glb",
-    defaultPosition: [-2.58, 0.02, 2.72],
-    defaultRotation: [0, 2.618, 0],
+    id: "lampRoundFloor",
+    label: "フロアランプ",
+    path: "/models/lampRoundFloor.glb",
+    defaultPosition: [-2.46, 0, 2.6],
+    defaultRotation: [0, 3.1416, 0],
     defaultScale: 2.5,
   },
   {
