@@ -1,7 +1,15 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
-import type { Object3D } from "three";
+import * as THREE from "three";
+import { useSceneStore } from "../store/useSceneStore";
+
+export interface NightGlowConfig {
+  /** 発光させたいマテリアル名の一覧(モデル内のマテリアル名と一致させる) */
+  materialNames: string[];
+  color?: string;
+  intensity?: number;
+}
 
 interface GltfModelProps {
   path: string;
@@ -10,12 +18,24 @@ interface GltfModelProps {
   scale?: number | [number, number, number];
   castShadow?: boolean;
   receiveShadow?: boolean;
+  /** 指定したマテリアル名の色を常時変更する(例: {carpet: "#ff9a76"}) */
+  recolor?: Record<string, string>;
+  /** 夜間のみ、指定したマテリアル名のパーツを発光させる */
+  nightGlow?: NightGlowConfig;
 }
 
 /**
  * .glb/.gltf モデルを読み込んで配置する共通コンポーネント。
  * キャッシュされたシーンをそのまま使うと複数箇所で使い回した際に
  * 干渉するため、cloneして独立したインスタンスとして扱います。
+ *
+ * 複製には three.js 標準の Object3D.clone() ではなく
+ * three-stdlib の SkeletonUtils.clone() を使っています(ボーン付き
+ * モデルでも安全に複製するため)。
+ *
+ * recolor / nightGlow で対象にするマテリアルは、複製時に
+ * (キャッシュされた元のシーンと共有されないよう)個別に複製してから
+ * 色を書き換えています。
  */
 export function GltfModel({
   path,
@@ -24,20 +44,48 @@ export function GltfModel({
   scale = 1,
   castShadow = true,
   receiveShadow = true,
+  recolor,
+  nightGlow,
 }: GltfModelProps) {
   const { scene } = useGLTF(path);
+  const isNight = useSceneStore((s) => s.timeOfDay === "night");
+
   const cloned = useMemo(() => {
-    const c = SkeletonUtils.clone(scene) as Object3D;
+    const c = SkeletonUtils.clone(scene) as THREE.Object3D;
     c.traverse((obj) => {
-      // @ts-expect-error - isMesh exists on Mesh instances at runtime
-      if (obj.isMesh) {
-        obj.castShadow = castShadow;
-        obj.receiveShadow = receiveShadow;
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = castShadow;
+      mesh.receiveShadow = receiveShadow;
+
+      const material = mesh.material as THREE.MeshStandardMaterial;
+      const matName = material?.name;
+      const needsRecolor = !!(recolor && matName && recolor[matName]);
+      const needsGlow = !!(nightGlow && matName && nightGlow.materialNames.includes(matName));
+      if (!needsRecolor && !needsGlow) return;
+
+      // 共有マテリアル(useGLTFがキャッシュしている元のシーンのマテリアル)を
+      // 直接書き換えないよう、対象パーツだけ複製してから変更する
+      mesh.material = material.clone();
+      if (needsRecolor) {
+        (mesh.material as THREE.MeshStandardMaterial).color = new THREE.Color(recolor![matName]);
       }
     });
     return c;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
+
+  useEffect(() => {
+    if (!nightGlow) return;
+    cloned.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const material = mesh.material as THREE.MeshStandardMaterial;
+      if (!material?.name || !nightGlow.materialNames.includes(material.name)) return;
+      material.emissive = new THREE.Color(nightGlow.color ?? "#ffffff");
+      material.emissiveIntensity = isNight ? nightGlow.intensity ?? 1 : 0;
+    });
+  }, [isNight, cloned, nightGlow]);
 
   return <primitive object={cloned} position={position} rotation={rotation} scale={scale} />;
 }

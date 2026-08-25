@@ -9,7 +9,8 @@ import { useSceneStore } from "../store/useSceneStore";
 /** Canvas内部に配置する3Dシーン全体 */
 export function Experience() {
   const isNight = useSceneStore((s) => s.timeOfDay === "night");
-  const bg = isNight ? "#1a1c2e" : "#eaf4ff";
+  // 部屋の領域外(Canvas背景)。昼は天井照明と同じオレンジに。夜はそのまま暗い紺色。
+  const bg = isNight ? "#1a1c2e" : "#d07b3e";
   const fogNear = isNight ? 5 : 9;
   const fogFar = isNight ? 12 : 18;
 

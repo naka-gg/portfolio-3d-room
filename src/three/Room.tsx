@@ -19,8 +19,6 @@ export function Room() {
 
   const wallColor = isNight ? "#3b3a4a" : "#fff6ea";
   const wallColorSide = isNight ? "#34333f" : "#f7ecd9";
-  const windowGlassColor = isNight ? "#1c2340" : "#8ecae6";
-  const windowGlow = isNight ? "#4a5cad" : "#8ecae6";
 
   return (
     <group>
@@ -40,7 +38,7 @@ export function Room() {
         <meshStandardMaterial color={wallColorSide} flatShading />
       </RoundedBox>
 
-      {/* 天井まわりのアクセントライン(発光) */}
+      {/* 天井まわりのアクセントライン(発光) — 奥の壁 */}
       <mesh position={[0, 4.05, -2.98]}>
         <boxGeometry args={[6.0, 0.06, 0.06]} />
         <meshStandardMaterial
@@ -51,61 +49,16 @@ export function Room() {
         />
       </mesh>
 
-      {/* 窓の枠 */}
-      <mesh position={[-1.2, 2.5, -2.97]}>
-        <boxGeometry args={[1.8, 1.3, 0.12]} />
-        <meshStandardMaterial color="#d9a066" flatShading />
-      </mesh>
-      <mesh position={[-1.2, 2.5, -2.95]}>
-        <boxGeometry args={[1.55, 1.05, 0.08]} />
+      {/* 天井まわりのアクセントライン(発光) — 左の壁 */}
+      <mesh position={[-2.98, 4.05, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[6.0, 0.06, 0.06]} />
         <meshStandardMaterial
-          color={windowGlassColor}
+          color={isNight ? "#ffe1b8" : "#ffffff"}
+          emissive={isNight ? "#ffcf8f" : "#ffffff"}
+          emissiveIntensity={isNight ? 0.9 : 0.15}
           flatShading
-          emissive={windowGlow}
-          emissiveIntensity={isNight ? 0.35 : 0.25}
         />
       </mesh>
-      {/* 窓枠の十字桟 */}
-      <mesh position={[-1.2, 2.5, -2.9]}>
-        <boxGeometry args={[0.07, 1.05, 0.05]} />
-        <meshStandardMaterial color="#d9a066" flatShading />
-      </mesh>
-      <mesh position={[-1.2, 2.5, -2.9]}>
-        <boxGeometry args={[1.55, 0.07, 0.05]} />
-        <meshStandardMaterial color="#d9a066" flatShading />
-      </mesh>
-
-      {/* 窓の外の雲(昼) / 星(夜) */}
-      {!isNight && (
-        <>
-          <mesh position={[-2.0, 2.85, -3.4]}>
-            <icosahedronGeometry args={[0.26, 0]} />
-            <meshStandardMaterial color="#ffffff" flatShading />
-          </mesh>
-          <mesh position={[-1.7, 2.7, -3.4]}>
-            <icosahedronGeometry args={[0.18, 0]} />
-            <meshStandardMaterial color="#ffffff" flatShading />
-          </mesh>
-        </>
-      )}
-      {isNight && (
-        <>
-          <mesh position={[-1.9, 2.9, -3.4]}>
-            <icosahedronGeometry args={[0.14, 0]} />
-            <meshStandardMaterial color="#f4ede0" emissive="#f4ede0" emissiveIntensity={0.6} flatShading />
-          </mesh>
-          {[
-            [-2.15, 2.6, -3.4],
-            [-1.55, 2.95, -3.4],
-            [-1.35, 2.55, -3.4],
-          ].map((p, i) => (
-            <mesh key={i} position={p as [number, number, number]}>
-              <sphereGeometry args={[0.02, 6, 6]} />
-              <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={1} />
-            </mesh>
-          ))}
-        </>
-      )}
 
       {/* 壁掛け棚(装飾) */}
       <mesh position={[1.9, 2.55, -2.93]} castShadow>
@@ -121,7 +74,7 @@ export function Room() {
         </mesh>
         <mesh position={[0, -0.5, 0]}>
           <coneGeometry args={[0.3, 0.25, 12, 1, true]} />
-          <meshStandardMaterial color="#ff9a76" flatShading side={2} />
+          <meshStandardMaterial color="#f5845b" flatShading side={2} />
         </mesh>
         <pointLight
           position={[0, -0.6, 0]}

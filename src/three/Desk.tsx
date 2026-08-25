@@ -59,6 +59,7 @@ export function Desk() {
           position={layout.chair.position}
           rotation={layout.chair.rotation}
           scale={layout.chair.scale}
+          recolor={{ carpet: "#ff9a76" }}
         />
       </group>
 
@@ -70,7 +71,12 @@ export function Desk() {
         ringRadius={0.28}
         onSelect={() => handleObjectClick("works")}
       >
-        <GltfModel path="/models/computerScreen.glb" rotation={layout.screen.rotation} scale={layout.screen.scale} />
+        <GltfModel
+          path="/models/computerScreen.glb"
+          rotation={layout.screen.rotation}
+          scale={layout.screen.scale}
+          nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
+        />
       </Interactive>
 
       {/* --- キーボード(装飾。クリック不可) --- */}
@@ -102,7 +108,12 @@ export function Desk() {
         ringRadius={0.22}
         onSelect={() => handleObjectClick("skills")}
       >
-        <GltfModel path="/models/laptop.glb" rotation={layout.laptop.rotation} scale={layout.laptop.scale} />
+        <GltfModel
+          path="/models/laptop.glb"
+          rotation={layout.laptop.rotation}
+          scale={layout.laptop.scale}
+          nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
+        />
       </Interactive>
 
       {/* --- スマホ -> GitHub/SNS/Contact --- */}

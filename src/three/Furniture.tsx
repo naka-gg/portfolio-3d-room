@@ -17,7 +17,15 @@ export function Furniture() {
         const t = layout[item.id];
         if (!t) return null;
         return (
-          <GltfModel key={item.id} path={item.path} position={t.position} rotation={t.rotation} scale={t.scale} />
+          <GltfModel
+            key={item.id}
+            path={item.path}
+            position={t.position}
+            rotation={t.rotation}
+            scale={t.scale}
+            recolor={item.recolor}
+            nightGlow={item.nightGlow}
+          />
         );
       })}
     </>

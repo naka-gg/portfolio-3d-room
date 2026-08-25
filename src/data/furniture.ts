@@ -7,6 +7,11 @@
  * これだけで、3Dシーンに表示され、「🛠 配置調整」モードでも
  * 自動的に調整対象として一覧に出るようになります。
  *
+ * recolor: 常時、指定したマテリアル名の色を変更したいときに指定
+ *          (例: 布地の"carpet"マテリアルをオレンジに)
+ * nightGlow: 夜間モードのときだけ、指定したマテリアル名のパーツを
+ *            発光させたいときに指定(例: ランプの傘だけ点灯させる)
+ *
  * 初期値(position/rotation/scale)は目安です。配置調整モードで
  * 実際に見ながら調整してください。
  */
@@ -20,6 +25,8 @@ export interface FurnitureConfig {
   defaultPosition: [number, number, number];
   defaultRotation: [number, number, number];
   defaultScale: number;
+  recolor?: Record<string, string>;
+  nightGlow?: { materialNames: string[]; color?: string; intensity?: number };
 }
 
 export const FURNITURE_REGISTRY: FurnitureConfig[] = [
@@ -30,6 +37,8 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultPosition: [-4.12, 0, 0.44],
     defaultRotation: [0, 0, 0],
     defaultScale: 3,
+    // 布団カバー・枕の"carpet"マテリアルを、天井照明と同じオレンジに変更
+    recolor: { carpet: "#f1845c" },
   },
   {
     id: "cabinet",
@@ -46,9 +55,11 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultPosition: [-0.99, 0.53, -2.55],
     defaultRotation: [0, 0, 0],
     defaultScale: 2,
+    // ランプの傘("lamp"マテリアル)だけを夜間発光させる(支柱の"metal"は対象外)
+    nightGlow: { materialNames: ["lamp"], color: "#e6aa56", intensity: 1.4 },
   },
   {
-     id: "pug",
+    id: "pug",
     label: "犬",
     path: "/models/Pug.glb",
     defaultPosition: [1.82, 0, 1.16],
@@ -182,6 +193,9 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultPosition: [-2.46, 0, 2.6],
     defaultRotation: [0, 3.1416, 0],
     defaultScale: 2.3,
+    // table lampと同じ命名規則の想定("lamp"マテリアル)。もし傘以外が
+    // 光ってしまう/傘が光らない場合は、このmaterialNamesを調整してください。
+    nightGlow: { materialNames: ["lamp"], color: "#e6aa56", intensity: 1.4 },
   },
   {
     id: "radio",
