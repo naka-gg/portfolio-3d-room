@@ -118,7 +118,7 @@ export function Desk() {
 
       {/* --- スマホ -> GitHub/SNS/Contact --- */}
       <Interactive id="contact" position={layout.phone.position} ringRadius={0.13} onSelect={() => handleObjectClick("contact")}>
-        <GltfModel path="/models/Phone.glb" rotation={layout.phone.rotation} scale={layout.phone.scale} />
+        <GltfModel path="/models/Cell phone.glb" rotation={layout.phone.rotation} scale={layout.phone.scale} />
       </Interactive>
     </group>
   );
