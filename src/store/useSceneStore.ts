@@ -51,10 +51,10 @@ export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
   chair: { position: [-0.01, 0, -0.7], rotation: [0, -0.6981, 0], scale: 1 },
   screen: { position: [0.21, 0.384, -0.17], rotation: [0, 3.1416, 0], scale: 1 },
   keyboard: { position: [0.15, 0.384, -0.36], rotation: [0, 3.1416, 0], scale: 1 },
-  mouse: { position: [-0.2, 0.384, -0.2], rotation: [0, 0.1745, -6.2832], scale: 1 },
+  mouse: { position: [-0.2, 0.384, -0.2], rotation: [0, 0.1745, -6.2832], scale: 0.85 },
   paper: { position: [0.3, 0.4, -0.24], rotation: [0, -1.5081, 0], scale: 1 },
   laptop: { position: [-0.18, 0.384, -0.49], rotation: [0, 1.5708, 0], scale: 1 },
-  phone: { position: [-0.34, 0.384, -0.32], rotation: [-1.5708, 0, 2.5307], scale: 0.17 },
+  phone: { position: [-0.3, 0.384, -0.36], rotation: [3.1416, 2.5307, 3.1416], scale: 0.002 },
 };
 
 /** デスク一式全体にかける倍率の初期値 */
