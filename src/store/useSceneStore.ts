@@ -54,7 +54,7 @@ export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
   mouse: { position: [-0.2, 0.384, -0.2], rotation: [0, 0.1745, -6.2832], scale: 0.85 },
   paper: { position: [0.3, 0.4, -0.24], rotation: [0, -1.5081, 0], scale: 1 },
   laptop: { position: [-0.18, 0.384, -0.49], rotation: [0, 1.5708, 0], scale: 1 },
-  phone: { position: [-0.3, 0.384, -0.36], rotation: [3.1416, 2.5307, 3.1416], scale: 0.002 },
+  phone: { position: [-0.3, 0.384, -0.36], rotation: [3.1416, 2.5307, 3.1416], scale: 0.0024 },
 };
 
 /** デスク一式全体にかける倍率の初期値 */
