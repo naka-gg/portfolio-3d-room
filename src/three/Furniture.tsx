@@ -25,6 +25,7 @@ export function Furniture() {
             scale={t.scale}
             recolor={item.recolor}
             nightGlow={item.nightGlow}
+            autoFit={item.autoFit}
           />
         );
       })}

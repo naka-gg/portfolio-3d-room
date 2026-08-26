@@ -27,6 +27,7 @@ export interface FurnitureConfig {
   defaultScale: number;
   recolor?: Record<string, string>;
   nightGlow?: { materialNames: string[]; color?: string; intensity?: number };
+  autoFit?: boolean;
 }
 
 export const FURNITURE_REGISTRY: FurnitureConfig[] = [
@@ -318,19 +319,21 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultScale: 0.01,
   },
   {
-    id: "DogBowl",
-    label: "ドッグフード",
-    path: "/models/Dog bowl.glb",
-    defaultPosition: [2.54, 0.98, -0.68],
-    defaultRotation: [0, 0.96, 0],
-    defaultScale: 0.035,
-  },
-  {
     id: "burger",
     label: "ハンバーガー",
     path: "/models/burger.glb",
     defaultPosition: [2.54, 0.98, -0.68],
     defaultRotation: [0, 0.96, 0],
     defaultScale: 0.035,
+  },
+  {
+    id: "dog_bowl",
+    label: "犬のお皿",
+    path: "/models/Dog bowl.glb",
+    defaultPosition: [1.6, 0, 1.9],
+    defaultRotation: [0, 0, 0],
+    // このモデルは原点が形状から大きく離れているためautoFitで自動補正
+    autoFit: true,
+    defaultScale: 0.0000007,
   },
 ];

@@ -23,6 +23,19 @@ interface GltfModelProps {
   recolor?: Record<string, string>;
   /** 夜間のみ、指定したマテリアル名のパーツを発光させる */
   nightGlow?: NightGlowConfig;
+  /**
+   * 素材によっては、原点(pivot)が実際の形状から大きく離れている
+   * (例: 数十万ユニット離れている)ことがあり、その場合はposition/scaleを
+   * いくら変えても意図した場所に表示されません。
+   * autoFitをtrueにすると、モデルの実寸を自動計測して
+   *  ・XZ方向: 形状の中心を原点に合わせる
+   *  ・Y方向: 形状の底面を原点(y=0)に合わせる(床に接地する想定)
+   *  ・最長辺が1ユニットになるよう自動でスケール補正する
+   * ため、position/scaleが直感的に効くようになります。
+   * 見え方がおかしい/どこにも表示されない新しい素材を追加したときに
+   * まず試してみてください。
+   */
+  autoFit?: boolean;
 }
 
 /**
@@ -47,6 +60,7 @@ export function GltfModel({
   receiveShadow = true,
   recolor,
   nightGlow,
+  autoFit,
 }: GltfModelProps) {
   const { scene } = useGLTF(path);
   const isNight = useSceneStore((s) => s.timeOfDay === "night");
@@ -55,8 +69,8 @@ export function GltfModel({
     // グローバル設定(MATERIAL_THEME)より、このコンポーネント個別のrecolorを優先
     const mergedRecolor = { ...MATERIAL_THEME, ...recolor };
     
-    const c = SkeletonUtils.clone(scene) as THREE.Object3D;
-    c.traverse((obj) => {
+    const raw = SkeletonUtils.clone(scene) as THREE.Object3D;
+    raw.traverse((obj) => {  
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
       mesh.castShadow = castShadow;
@@ -75,7 +89,22 @@ export function GltfModel({
         (mesh.material as THREE.MeshStandardMaterial).color = new THREE.Color(mergedRecolor[matName]);
       }
     });
-    return c;
+
+    if (!autoFit) return raw;
+
+    // 形状の実際のバウンディングボックスを計測し、中心・接地面・大きさを正規化する
+    const box = new THREE.Box3().setFromObject(raw);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    const maxDim = Math.max(size.x, size.y, size.z, 1e-6);
+
+    const wrapper = new THREE.Group();
+    raw.position.set(-center.x, -box.min.y, -center.z);
+    wrapper.add(raw);
+    wrapper.scale.setScalar(1 / maxDim);
+    return wrapper;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
