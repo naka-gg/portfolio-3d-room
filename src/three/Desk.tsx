@@ -59,7 +59,7 @@ export function Desk() {
           position={layout.chair.position}
           rotation={layout.chair.rotation}
           scale={layout.chair.scale}
-          recolor={{ carpet: "#ff9a76" }}
+          recolor={{ carpet: "#f1845c" }}
         />
       </group>
 

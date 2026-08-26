@@ -3,6 +3,7 @@ import { useGLTF } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useSceneStore } from "../store/useSceneStore";
+import { MATERIAL_THEME } from "../data/materialTheme";
 
 export interface NightGlowConfig {
   /** 発光させたいマテリアル名の一覧(モデル内のマテリアル名と一致させる) */
@@ -51,6 +52,9 @@ export function GltfModel({
   const isNight = useSceneStore((s) => s.timeOfDay === "night");
 
   const cloned = useMemo(() => {
+    // グローバル設定(MATERIAL_THEME)より、このコンポーネント個別のrecolorを優先
+    const mergedRecolor = { ...MATERIAL_THEME, ...recolor };
+    
     const c = SkeletonUtils.clone(scene) as THREE.Object3D;
     c.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
@@ -60,7 +64,7 @@ export function GltfModel({
 
       const material = mesh.material as THREE.MeshStandardMaterial;
       const matName = material?.name;
-      const needsRecolor = !!(recolor && matName && recolor[matName]);
+      const needsRecolor = !!(matName && mergedRecolor[matName]);
       const needsGlow = !!(nightGlow && matName && nightGlow.materialNames.includes(matName));
       if (!needsRecolor && !needsGlow) return;
 
@@ -68,7 +72,7 @@ export function GltfModel({
       // 直接書き換えないよう、対象パーツだけ複製してから変更する
       mesh.material = material.clone();
       if (needsRecolor) {
-        (mesh.material as THREE.MeshStandardMaterial).color = new THREE.Color(recolor![matName]);
+        (mesh.material as THREE.MeshStandardMaterial).color = new THREE.Color(mergedRecolor[matName]);
       }
     });
     return c;
