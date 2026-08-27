@@ -226,8 +226,8 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     id: "rubiksCube",
     label: "ルービックキューブ",
     path: "/models/Rubik's cube.glb",
-    defaultPosition: [1.04, 1.04, -2.8],
-    defaultRotation: [6.2832, 5.6723, -4.7124],
+    defaultPosition: [1.02, 1.04, -2.82],
+    defaultRotation: [6.2832, 5.4978, -4.7124],
     defaultScale: 0.002,
   },
   {
@@ -343,5 +343,13 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultPosition: [2.18, 1.1, -0.82],
     defaultRotation: [0, 0, 0],
     defaultScale: 0.2,
+  },
+  {
+    id: "T-Shirts",
+    label: "Tシャツ",
+    path: "/models/T-Shirts.glb",
+    defaultPosition: [-2.56, 0.82, 0],
+    defaultRotation: [0, -1.3963, 0],
+    defaultScale: 0.45,
   },
 ];
