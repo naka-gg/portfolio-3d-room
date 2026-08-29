@@ -72,7 +72,7 @@ export function Desk() {
         onSelect={() => handleObjectClick("works")}
       >
         <GltfModel
-          path="/models/computerScreen.glb"
+          path="/models/Monitor.glb"
           rotation={layout.screen.rotation}
           scale={layout.screen.scale}
           nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
@@ -81,7 +81,7 @@ export function Desk() {
 
       {/* --- キーボード(装飾。クリック不可) --- */}
       <GltfModel
-        path="/models/computerKeyboard.glb"
+        path="/models/Keyboard.glb"
         position={layout.keyboard.position}
         rotation={layout.keyboard.rotation}
         scale={layout.keyboard.scale}
@@ -89,7 +89,7 @@ export function Desk() {
 
       {/* --- マウス(装飾。クリック不可) --- */}
       <GltfModel
-        path="/models/computerMouse.glb"
+        path="/models/mouse.glb"
         position={layout.mouse.position}
         rotation={layout.mouse.rotation}
         scale={layout.mouse.scale}
@@ -109,7 +109,7 @@ export function Desk() {
         onSelect={() => handleObjectClick("skills")}
       >
         <GltfModel
-          path="/models/laptop.glb"
+          path="/models/notePC.glb"
           rotation={layout.laptop.rotation}
           scale={layout.laptop.scale}
           nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
@@ -118,7 +118,7 @@ export function Desk() {
 
       {/* --- スマホ -> GitHub/SNS/Contact --- */}
       <Interactive id="contact" position={layout.phone.position} ringRadius={0.13} onSelect={() => handleObjectClick("contact")}>
-        <GltfModel path="/models/Cell phone.glb" rotation={layout.phone.rotation} scale={layout.phone.scale} />
+        <GltfModel path="/models/Cell phone white.glb" rotation={layout.phone.rotation} scale={layout.phone.scale} receiveShadow={false} />
       </Interactive>
     </group>
   );

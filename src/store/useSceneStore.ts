@@ -49,12 +49,12 @@ export const DESK_ITEM_LABELS: Record<DeskItemKey, string> = {
 export const DEFAULT_DESK_LAYOUT: Record<DeskItemKey, ItemTransform> = {
   desk: { position: [0.5, 0, -1], rotation: [0, -3.1416, 0], scale: 1 },
   chair: { position: [-0.01, 0, -0.7], rotation: [0, -0.6981, 0], scale: 1 },
-  screen: { position: [0.21, 0.384, -0.17], rotation: [0, 3.1416, 0], scale: 1 },
-  keyboard: { position: [0.15, 0.384, -0.36], rotation: [0, 3.1416, 0], scale: 1 },
-  mouse: { position: [-0.2, 0.384, -0.2], rotation: [0, 0.1745, -6.2832], scale: 0.85 },
+  screen: { position: [0.01, 0.384, -0.15], rotation: [0, 1.5708, 0], scale: 0.005 },
+  keyboard: { position: [0.01, 0.39, -0.3], rotation: [0, 3.1416, 0], scale: 0.12 },
+  mouse: { position: [-0.18, 0.384, -0.26], rotation: [0, 0.1745, -6.2832], scale: 0.015 },
   paper: { position: [0.26, 0.4, -0.26], rotation: [0, -1.6826, 0], scale: 1 },
-  laptop: { position: [-0.18, 0.384, -0.49], rotation: [0, 1.5708, 0], scale: 1 },
-  phone: { position: [-0.3, 0.384, -0.36], rotation: [3.1416, 2.5307, 3.1416], scale: 0.0024 },
+  laptop: { position: [-0.28, 0.384, -0.59], rotation: [0, 1.5708, 0], scale: 0.0022 },
+  phone: { position: [-0.3, 0.384, -0.36], rotation: [3.1416, 2.5307, 3.1416], scale: 0.0023 },
 };
 
 /** デスク一式全体にかける倍率の初期値 */
