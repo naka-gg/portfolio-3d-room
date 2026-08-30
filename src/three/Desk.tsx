@@ -67,7 +67,6 @@ export function Desk() {
       <Interactive
         id="works"
         position={layout.screen.position}
-        ringOffset={[-0.1965, 0, 0.052]}
         ringRadius={0.28}
         onSelect={() => handleObjectClick("works")}
       >
@@ -104,7 +103,6 @@ export function Desk() {
       <Interactive
         id="skills"
         position={layout.laptop.position}
-        ringOffset={[-0.12, 0, -0.132]}
         ringRadius={0.22}
         onSelect={() => handleObjectClick("skills")}
       >
