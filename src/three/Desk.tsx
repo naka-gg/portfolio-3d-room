@@ -55,7 +55,7 @@ export function Desk() {
       {/* --- 椅子 --- */}
       <group onClick={handleFurnitureClick}>
         <GltfModel
-          path="/models/chairDesk.glb"
+          path="/models/Office Chair.glb"
           position={layout.chair.position}
           rotation={layout.chair.rotation}
           scale={layout.chair.scale}
