@@ -379,7 +379,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "Bicycle",
     label: "自転車",
-    path: "/models/Bicycle.glb",
+    path: "/models/Bicycle green.glb",
     defaultPosition: [-2.62, 2.28, 2.16],
     defaultRotation: [0, 2.0944, 0],
     defaultScale: 0.0003,
