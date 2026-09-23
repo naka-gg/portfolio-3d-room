@@ -1,5 +1,4 @@
 import { useSceneStore } from "../store/useSceneStore";
-import "./timeToggle.css";
 
 /** 画面右上に配置する朝/夜切り替えスイッチ */
 export function TimeToggle() {
@@ -9,13 +8,11 @@ export function TimeToggle() {
 
   return (
     <button
-      className={`time-toggle ${isNight ? "time-toggle--night" : "time-toggle--day"}`}
+      className="hud__icon-btn"
       onClick={toggleTimeOfDay}
       aria-label={isNight ? "昼モードに切り替え" : "夜モードに切り替え"}
     >
-      <span className="time-toggle__track">
-        <span className="time-toggle__thumb">{isNight ? "🌙" : "☀️"}</span>
-      </span>
+      {isNight ? "🌙"+ '\uFE0E' : "☀"+ '\uFE0E'}
     </button>
   );
 }

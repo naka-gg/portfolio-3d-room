@@ -5,7 +5,6 @@ import { HUD } from "./ui/HUD";
 import { InfoPanel } from "./ui/InfoPanel";
 import { LoadingOverlay } from "./ui/LoadingOverlay";
 import { EditPanel } from "./ui/EditPanel";
-import { BgmPlayer } from "./ui/BgmPlayer";
 import { useSceneStore } from "./store/useSceneStore";
 
 export default function App() {
@@ -28,7 +27,6 @@ export default function App() {
       <HUD />
       <InfoPanel />
       {isEditMode && <EditPanel />}
-      <BgmPlayer />
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import "./bgmPlayer.css";
 
 // public/audio/bgm.mp3 にBGMファイルを置いてください
 const BGM_SRC = "/audio/にゃるぱかBGM工房-ティータイム.mp3";
@@ -27,11 +26,11 @@ export function BgmPlayer() {
     <>
       <audio ref={audioRef} src={BGM_SRC} loop preload="auto" />
       <button
-        className={`bgm-toggle ${isPlaying ? "is-active" : ""}`}
+        className="hud__icon-btn"
         onClick={toggle}
         aria-label={isPlaying ? "BGMを止める" : "BGMを再生"}
       >
-        {isPlaying ? "🔊" : "🔇"}
+        {isPlaying ? "🔊"+ '\uFE0E' : "🔇"+ '\uFE0E'}
       </button>
     </>
   );
