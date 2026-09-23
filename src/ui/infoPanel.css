@@ -3,8 +3,8 @@
   inset: 0;
   z-index: 20;
   display: flex;
-  justify-content: flex-end;
-  background: rgba(62, 58, 54, 0.15);
+  justify-content: flex-start;
+  background: rgba(236, 132, 29, 0.15);
   backdrop-filter: blur(2px);
   animation: fade-in 0.2s ease;
   pointer-events: auto;
@@ -18,17 +18,22 @@
 .info-panel {
   width: min(420px, 92vw);
   height: 100%;
-  background: var(--color-panel);
+  background: rgba(233, 124, 15, 0.9);
   box-shadow: var(--shadow-soft);
   padding: 40px 32px;
   overflow-y: auto;
   position: relative;
   animation: slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  border-left: 1px solid var(--color-panel-border);
+  border-right: 1px solid var(--color-panel-border);
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧Edge/IE */
+}
+.info-panel::-webkit-scrollbar {
+  display: none; /* Chrome / Safari / 新Edge */
 }
 
 @keyframes slide-in {
-  from { transform: translateX(100%); }
+  from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
 
@@ -39,11 +44,10 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--color-cream);
+  background: rgba(233, 124, 15, 0.9);
   color: var(--color-ink);
   font-size: 20px;
   line-height: 1;
-  box-shadow: var(--shadow-pop);
   transition: transform 0.15s ease;
 }
 .info-panel__close:hover { transform: rotate(90deg); }
@@ -70,7 +74,7 @@
 .info-panel__intro {
   font-size: 15px;
   line-height: 1.8;
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
   white-space: pre-line;
 }
 
@@ -100,7 +104,7 @@
   flex-shrink: 0;
   width: 110px;
   font-weight: 700;
-  color: var(--color-mint-deep);
+  color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: 13px;
 }

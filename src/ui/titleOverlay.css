@@ -62,6 +62,14 @@
   transform: translateX(-4px);
 }
 
+/* 夜間モード */
+.title-overlay[data-time="night"] .title-overlay__nav-item {
+  color: var(--color-ink);
+}
+.title-overlay[data-time="night"] .title-overlay__nav-item:hover {
+  color: #cb6e2b; /* 夜・ホバー時: ご指定のオレンジ */
+}
+
 @media (max-width: 640px) {
   .title-overlay {
     padding: 0 16px;

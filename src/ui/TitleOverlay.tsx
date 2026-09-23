@@ -21,19 +21,19 @@ export function TitleOverlay() {
   const goToDesk = useSceneStore((s) => s.goToDesk);
   const openPanel = useSceneStore((s) => s.openPanel);
   const isEditMode = useSceneStore((s) => s.isEditMode);
+  const timeOfDay = useSceneStore((s) => s.timeOfDay);
 
   if (isEditMode) return null;
 
   const handleNavClick = (id: NavId) => {
-    if (viewMode === "overview") {
-      goToDesk();
-      return;
-    }
+    // overview/desk どちらの状態からでも、デスクへズームインしつつ
+    // 対応する詳細パネルを即座に開く
+    goToDesk();
     openPanel(id);
   };
 
   return (
-    <div className="title-overlay">
+    <div className="title-overlay" data-time={timeOfDay}>
       <div className="title-overlay__left">
         <h1 className="title-overlay__heading">
           My
