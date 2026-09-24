@@ -79,7 +79,7 @@
 
 .title-overlay__nav-item:hover {
   color: var(--color-ink);
-  transform: translateX(-4px);
+  transform: translateX(-20px);
 }
 
 /* 夜間モード */

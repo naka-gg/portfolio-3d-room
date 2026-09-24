@@ -10,7 +10,7 @@ import { useSceneStore } from "../store/useSceneStore";
 export function Experience() {
   const isNight = useSceneStore((s) => s.timeOfDay === "night");
   // 部屋の領域外(Canvas背景)。昼は天井照明と同じオレンジに。夜はそのまま暗い紺色。
-  const bg = isNight ? "#1a1c2e" : "#cb6e2b";
+  const bg = isNight ? "#2b2927" : "#d86e22";
 
   return (
     <>
