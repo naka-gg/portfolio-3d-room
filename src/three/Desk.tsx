@@ -74,7 +74,12 @@ export function Desk() {
           path="/models/Monitor.glb"
           rotation={layout.screen.rotation}
           scale={layout.screen.scale}
-          nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
+          nightGlow={{
+            materialNames: ["Mat"],
+            color: "#e6aa56",
+            intensity: 1.6,
+            emissiveMapPath: "/models/Monitor_screen_mask.png",
+          }}
         />
       </Interactive>
 
@@ -110,7 +115,7 @@ export function Desk() {
           path="/models/notePC.glb"
           rotation={layout.laptop.rotation}
           scale={layout.laptop.scale}
-          nightGlow={{ materialNames: ["metal"], color: "#e6aa56", intensity: 1.6 }}
+          nightGlow={{ materialNames: ["04___Default"], color: "#e6aa56", intensity: 1.6 }}
         />
       </Interactive>
 

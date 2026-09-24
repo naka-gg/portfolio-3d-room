@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useEffect, useMemo, useState } from "react";
+import { useGLTF, useTexture } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import { useSceneStore } from "../store/useSceneStore";
@@ -10,6 +10,13 @@ export interface NightGlowConfig {
   materialNames: string[];
   color?: string;
   intensity?: number;
+  /**
+   * 対象マテリアルの中でも特定パーツ(例: スクリーン部分)だけを光らせたい場合、
+   * その部分を白、それ以外を黒で塗った白黒マスク画像のパスを指定します。
+   * (対象メッシュのUVに対応する画像。白い部分だけがemissiveの影響を受けます)
+   * 指定しない場合はマテリアル全体が発光します。
+   */
+  emissiveMapPath?: string;
 }
 
 interface GltfModelProps {
@@ -38,6 +45,24 @@ interface GltfModelProps {
   autoFit?: boolean;
 }
 
+/** nightGlow.emissiveMapPathが指定されている場合だけテクスチャを読み込むための内部コンポーネント */
+function EmissiveMaskLoader({
+  path,
+  onLoaded,
+}: {
+  path: string;
+  onLoaded: (tex: THREE.Texture) => void;
+}) {
+  const texture = useTexture(path);
+  useEffect(() => {
+    // glTFのUV座標系に合わせる(three.jsのデフォルトテクスチャと上下が逆のため)
+    texture.flipY = false;
+    texture.needsUpdate = true;
+    onLoaded(texture);
+  }, [texture, onLoaded]);
+  return null;
+}
+
 /**
  * .glb/.gltf モデルを読み込んで配置する共通コンポーネント。
  * キャッシュされたシーンをそのまま使うと複数箇所で使い回した際に
@@ -64,6 +89,7 @@ export function GltfModel({
 }: GltfModelProps) {
   const { scene } = useGLTF(path);
   const isNight = useSceneStore((s) => s.timeOfDay === "night");
+  const [emissiveMap, setEmissiveMap] = useState<THREE.Texture | null>(null);
 
   const cloned = useMemo(() => {
     // グローバル設定(MATERIAL_THEME)より、このコンポーネント個別のrecolorを優先
@@ -117,8 +143,24 @@ export function GltfModel({
       if (!material?.name || !nightGlow.materialNames.includes(material.name)) return;
       material.emissive = new THREE.Color(nightGlow.color ?? "#ffffff");
       material.emissiveIntensity = isNight ? nightGlow.intensity ?? 1 : 0;
+      if (nightGlow.emissiveMapPath) {
+        if (emissiveMap) {
+          material.emissiveMap = emissiveMap;
+          material.needsUpdate = true;
+        }
+      } else if (material.emissiveMap) {
+        material.emissiveMap = null;
+        material.needsUpdate = true;
+      }
     });
-  }, [isNight, cloned, nightGlow]);
+  }, [isNight, cloned, nightGlow, emissiveMap]);
 
-  return <primitive object={cloned} position={position} rotation={rotation} scale={scale} />;
+  return (
+    <>
+      {nightGlow?.emissiveMapPath && (
+        <EmissiveMaskLoader path={nightGlow.emissiveMapPath} onLoaded={setEmissiveMap} />
+      )}
+      <primitive object={cloned} position={position} rotation={rotation} scale={scale} />
+    </>
+  );
 }
