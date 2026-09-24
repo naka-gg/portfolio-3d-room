@@ -17,8 +17,8 @@ export function Room() {
   const isNight = timeOfDay === "night";
   const floorTexture = useMemo(() => createWoodFloorTexture(), []);
 
-  const wallColor = isNight ? "#3b3a4a" : "#fff6ea";
-  const wallColorSide = isNight ? "#34333f" : "#f7ecd9";
+  const wallColor = isNight ? "#fff6ea" : "#fff6ea";
+  const wallColorSide = isNight ? "#f7ecd9" : "#f7ecd9";
 
   return (
     <group>

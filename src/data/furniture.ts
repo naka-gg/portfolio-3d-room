@@ -380,8 +380,8 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     id: "Bicycle",
     label: "自転車",
     path: "/models/Bicycle orange.glb",
-    defaultPosition: [-2.62, 1.68, 2.16],
-    defaultRotation: [0, 2.0944, 0],
+    defaultPosition: [-2.64, 1.68, 1.68],
+    defaultRotation: [0, 2.0071, 0],
     defaultScale: 0.0003,
   },
   {
@@ -451,14 +451,6 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultScale: 0.022,
   },
   {
-    id: "Water Cooler",
-    label: "ウォーターサーバー",
-    path: "/models/Water Cooler.glb",
-    defaultPosition: [-3.6, 0, -2.86],
-    defaultRotation: [0, -1.5709, 0],
-    defaultScale: 0.5,
-  },
-  {
     id: "Frog",
     label: "カエル",
     path: "/models/Frog orange.glb",
@@ -483,5 +475,13 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     // このモデルは原点が形状から大きく離れているためautoFitで自動補正
     autoFit: true,
     defaultScale: 0.0000005,
+  },
+  {
+    id: "vinyl stack",
+    label: "レコードスタック",
+    path: "/models/vinyl stack.glb",
+    defaultPosition: [-2.74, 1.7, 2.04],
+    defaultRotation: [0, -0.0001, 0],
+    defaultScale: 0.28,
   },
 ];

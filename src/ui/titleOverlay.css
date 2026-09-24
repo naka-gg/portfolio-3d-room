@@ -22,6 +22,8 @@
   font-size: clamp(48px, 6vw, 88px);
   line-height: 0.95;
   letter-spacing: 0.01em;
+  color: var(--color-ink); /* 昼・デフォルト */
+  transition: color 0.15s ease;
 }
 
 .title-overlay__sub {
@@ -29,12 +31,30 @@
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--color-ink); /* 昼・デフォルト */
+  transition: color 0.15s ease;
 }
 
 .title-overlay__credit {
   display: block;
   margin-top: clamp(140px, 24vh, 280px);
   font-size: clamp(32px, 3.4vw, 48px);
+  color: var(--color-ink); /* 昼・デフォルト */
+  transition: color 0.15s ease;
+}
+
+/* 夜間モード・デフォルト色*/
+.title-overlay[data-time="night"] .title-overlay__heading,
+.title-overlay[data-time="night"] .title-overlay__sub,
+.title-overlay[data-time="night"] .title-overlay__credit {
+  color: #cb6e2b;
+}
+
+/* 夜間モード・ホバー時 */
+.title-overlay[data-time="night"] .title-overlay__heading:hover,
+.title-overlay[data-time="night"] .title-overlay__sub:hover,
+.title-overlay[data-time="night"] .title-overlay__credit:hover {
+  color: #cb6e2b;
 }
 
 .title-overlay__right {
@@ -58,16 +78,16 @@
 }
 
 .title-overlay__nav-item:hover {
-  color: var(--color-coral);
+  color: var(--color-ink);
   transform: translateX(-4px);
 }
 
 /* 夜間モード */
 .title-overlay[data-time="night"] .title-overlay__nav-item {
-  color: var(--color-ink);
+  color: #cb6e2b;
 }
 .title-overlay[data-time="night"] .title-overlay__nav-item:hover {
-  color: #cb6e2b; /* 夜・ホバー時: ご指定のオレンジ */
+  color: #cb6e2b; /* 夜・ホバー時 */
 }
 
 @media (max-width: 640px) {
