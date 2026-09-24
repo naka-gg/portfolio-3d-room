@@ -47,14 +47,14 @@
 .title-overlay[data-time="night"] .title-overlay__heading,
 .title-overlay[data-time="night"] .title-overlay__sub,
 .title-overlay[data-time="night"] .title-overlay__credit {
-  color: #cb6e2b;
+  color: #d86e22;
 }
 
 /* 夜間モード・ホバー時 */
 .title-overlay[data-time="night"] .title-overlay__heading:hover,
 .title-overlay[data-time="night"] .title-overlay__sub:hover,
 .title-overlay[data-time="night"] .title-overlay__credit:hover {
-  color: #cb6e2b;
+  color: #d86e22;
 }
 
 .title-overlay__right {
@@ -84,10 +84,10 @@
 
 /* 夜間モード */
 .title-overlay[data-time="night"] .title-overlay__nav-item {
-  color: #cb6e2b;
+  color: #d86e22;
 }
 .title-overlay[data-time="night"] .title-overlay__nav-item:hover {
-  color: #cb6e2b; /* 夜・ホバー時 */
+  color: #d86e22; /* 夜・ホバー時 */
 }
 
 @media (max-width: 640px) {

@@ -39,7 +39,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultRotation: [0, 0, 0],
     defaultScale: 3,
     // 布団カバー・枕の"carpet"マテリアルを、天井照明と同じオレンジに変更
-    recolor: { carpet: "#f1845c" },
+    recolor: { carpet: "#e98335" },
   },
   {
     id: "cabinet",

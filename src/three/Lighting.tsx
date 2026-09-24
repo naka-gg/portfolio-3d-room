@@ -8,7 +8,7 @@ export function Lighting() {
     return (
       <>
         {/* 夜のほの暗い環境光(青みがかった色) */}
-        <ambientLight intensity={0.28} color="#39447a" />
+        <ambientLight intensity={0.28} color="#7a5439" />
         {/* 月明かり */}
         <directionalLight position={[4, 7, 3]} intensity={0.25} color="#df9359" castShadow shadow-mapSize={[1024, 1024]} />
         {/* テーブルランプ(キャビネット上)の周辺を照らす補助光 */}
@@ -16,7 +16,7 @@ export function Lighting() {
         {/* フロアランプ(部屋の手前左)の周辺を照らす補助光 */}
         <pointLight position={[-2.46, 1.6, 2.4]} intensity={0.8} color="#e6bb8e" distance={3.5} decay={2} />
         {/* 従来の補助光B(そのまま) */}
-        <pointLight position={[1.2, 2, -0.5]} intensity={1} color="#ff8c69" distance={10} />
+        <pointLight position={[1.2, 2, -0.5]} intensity={1} color="#ff8c69" distance={4} />
       </>
     );
   }
