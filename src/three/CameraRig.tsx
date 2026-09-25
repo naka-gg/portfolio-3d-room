@@ -14,6 +14,10 @@ interface ViewConfig {
   maxPolarAngle: number;
   minAzimuthAngle: number;
   maxAzimuthAngle: number;
+  /** 遷移アニメーションの速度係数(1に近いほどゆっくり動く)。省略時は0.0025を使用 */
+  transitionSpeedBase?: number;
+  /** 注視点(target)専用の速度係数。省略時はtransitionSpeedBaseを使用。カメラの向き(画角)が戻る速度だけを個別に調整したい場合に指定 */
+  targetTransitionSpeedBase?: number;
 }
 
 // 遷移アニメーション中は、この「制限なし」の値を使う。
@@ -31,7 +35,7 @@ const UNRESTRICTED = {
 
 const VIEWS: Record<ViewMode, ViewConfig> = {
   overview: {
-    camPos: new THREE.Vector3(4.6, 4.0, 5.2),
+    camPos: new THREE.Vector3(7.42, 5.84, 8.82), // maxDistance(13)まで押し出した最大ズームアウト位置
     target: new THREE.Vector3(0, 1.0, -0.7),
     minDistance: 3.2,
     // 部屋全体(床・壁)が画面に収まる程度までズームアウトできるように余裕を持たせる
@@ -40,6 +44,8 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
     maxPolarAngle: Math.PI * 0.49,
     minAzimuthAngle: -Math.PI * 0.5,
     maxAzimuthAngle: Math.PI * 0.5,
+    transitionSpeedBase: 0.08,
+    targetTransitionSpeedBase: 0.08,
   },
   // デスクの上から見下ろすような俯瞰アングル。
   // L字デスクの内側角(ユーザーが配置調整モードで決めた新レイアウト)を中心に再計算。
@@ -64,6 +70,7 @@ export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const viewMode = useSceneStore((s) => s.viewMode);
+  const setOverviewZoomT = useSceneStore((s) => s.setOverviewZoomT);
   const transitioning = useRef(true);
 
   // 初期位置をセット
@@ -74,16 +81,45 @@ export function CameraRig() {
   useEffect(() => {
     transitioning.current = true;
     const controls = controlsRef.current;
-    if (controls) {
-      // 遷移中は前のビューの制限に引っ張られないよう、制限を一旦解除する
-      controls.enabled = false;
-      controls.minDistance = UNRESTRICTED.minDistance;
-      controls.maxDistance = UNRESTRICTED.maxDistance;
-      controls.minPolarAngle = UNRESTRICTED.minPolarAngle;
-      controls.maxPolarAngle = UNRESTRICTED.maxPolarAngle;
-      controls.minAzimuthAngle = UNRESTRICTED.minAzimuthAngle;
-      controls.maxAzimuthAngle = UNRESTRICTED.maxAzimuthAngle;
+    if (!controls) return;
+
+    // 遷移開始直後は変な視点で固定されるのを防ぐため、一旦操作不可にしておく。
+    // overviewへの遷移(←クリック)時だけ、一定時間後に操作を解禁する。
+    controls.enabled = false;
+    controls.minDistance = UNRESTRICTED.minDistance;
+    controls.maxDistance = UNRESTRICTED.maxDistance;
+    controls.minPolarAngle = UNRESTRICTED.minPolarAngle;
+    controls.maxPolarAngle = UNRESTRICTED.maxPolarAngle;
+    controls.minAzimuthAngle = UNRESTRICTED.minAzimuthAngle;
+    controls.maxAzimuthAngle = UNRESTRICTED.maxAzimuthAngle;
+
+    // 遷移中にユーザーが操作(ドラッグ/ホイール)を始めたら、目的地への強制追従を中断し、
+    // そのままユーザー操作に委ねる(常に引き戻す処理を止める)
+    const handleUserInteractionStart = () => {
+      if (!transitioning.current) return;
+      transitioning.current = false;
+      const view = VIEWS[viewMode];
+      controls.minDistance = view.minDistance;
+      controls.maxDistance = view.maxDistance;
+      controls.minPolarAngle = view.minPolarAngle;
+      controls.maxPolarAngle = view.maxPolarAngle;
+      controls.minAzimuthAngle = view.minAzimuthAngle;
+      controls.maxAzimuthAngle = view.maxAzimuthAngle;
+    };
+    controls.addEventListener("start", handleUserInteractionStart);
+
+    // overviewへの遷移時のみ、約1秒後に操作を解禁する
+    let enableTimer: ReturnType<typeof setTimeout> | undefined;
+    if (viewMode === "overview") {
+      enableTimer = setTimeout(() => {
+        controls.enabled = true;
+      }, 1000);
     }
+
+    return () => {
+      controls.removeEventListener("start", handleUserInteractionStart);
+      if (enableTimer) clearTimeout(enableTimer);
+    };
   }, [viewMode]);
 
   useFrame((_, delta) => {
@@ -92,9 +128,12 @@ export function CameraRig() {
     const view = VIEWS[viewMode];
 
     if (transitioning.current) {
-      const speed = 1 - Math.pow(0.0025, delta);
-      camera.position.lerp(view.camPos, speed);
-      controls.target.lerp(view.target, speed);
+      const positionSpeedBase = view.transitionSpeedBase ?? 0.0025;
+      const targetSpeedBase = view.targetTransitionSpeedBase ?? positionSpeedBase;
+      const positionSpeed = 1 - Math.pow(positionSpeedBase, delta);
+      const targetSpeed = 1 - Math.pow(targetSpeedBase, delta);
+      camera.position.lerp(view.camPos, positionSpeed);
+      controls.target.lerp(view.target, targetSpeed);
 
       const closeEnough =
         camera.position.distanceTo(view.camPos) < 0.02 &&
@@ -114,6 +153,18 @@ export function CameraRig() {
       }
     }
     controls.update();
+
+    // overviewモード中のみ、ズーム進行度(0〜1)を算出してストアに反映
+   if (viewMode === "overview" && !transitioning.current) {
+     const dist = camera.position.distanceTo(controls.target);
+     const { minDistance, maxDistance } = VIEWS.overview;
+     const t = THREE.MathUtils.clamp(
+       (maxDistance - dist) / (maxDistance - minDistance),
+       0,
+       1
+     );
+     setOverviewZoomT(Math.round(t * 100) / 100);
+   }
   });
 
   return (

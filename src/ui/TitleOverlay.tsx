@@ -22,6 +22,13 @@ export function TitleOverlay() {
   const openPanel = useSceneStore((s) => s.openPanel);
   const isEditMode = useSceneStore((s) => s.isEditMode);
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
+  const overviewZoomT = useSceneStore((s) => s.overviewZoomT);
+
+  // 0〜1。この値以上ズームインしたら白文字に切り替え
+  const WHITE_TEXT_THRESHOLD = 0.5;
+  // deskモードは常に白文字(通常色に戻さない)。overviewモードはズーム進行度で判定。
+  // 昼夜どちらでも同じ挙動にするため timeOfDay の分岐は行わない。
+  const isCloseZoom = viewMode === "desk" || overviewZoomT >= WHITE_TEXT_THRESHOLD;
 
   if (isEditMode) return null;
 
@@ -33,7 +40,11 @@ export function TitleOverlay() {
   };
 
   return (
-    <div className="title-overlay" data-time={timeOfDay}>
+    <div
+     className="title-overlay"
+     data-time={timeOfDay}
+     data-zoom={isCloseZoom ? "close" : "far"}
+   >
       <div className="title-overlay__left">
         <h1 className="title-overlay__heading">
           My
@@ -42,7 +53,7 @@ export function TitleOverlay() {
         </h1>
         <p className="title-overlay__sub">portfolio site</p>
         <span className="title-overlay__credit">Credit</span>
-      </div>
+    </div>
 
       <nav className="title-overlay__right">
         {NAV_ITEMS.map((item) => (

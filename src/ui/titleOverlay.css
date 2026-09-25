@@ -90,6 +90,18 @@
   color: #d86e22; /* 夜・ホバー時 */
 }
 
+/* ズームイン時(desk モード or 部屋にMy Room/portfolio siteが収まった状態): 昼夜問わず白文字に */
+.title-overlay[data-zoom="close"] .title-overlay__heading,
+.title-overlay[data-zoom="close"] .title-overlay__sub,
+.title-overlay[data-zoom="close"] .title-overlay__credit,
+.title-overlay[data-zoom="close"] .title-overlay__nav-item {
+  color: #ffffff;
+}
+
+.title-overlay[data-zoom="close"] .title-overlay__nav-item:hover {
+  color: #ffffff;
+}
+
 @media (max-width: 640px) {
   .title-overlay {
     padding: 0 16px;

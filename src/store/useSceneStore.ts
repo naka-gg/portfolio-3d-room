@@ -86,6 +86,10 @@ interface SceneState {
   hoveredId: string | null;
   timeOfDay: TimeOfDay;
 
+  /** overviewモードでのズーム進行度 (0=最大ズームアウト 〜 1=最大ズームイン)。昼モードの文字色切り替えに使用 */
+  overviewZoomT: number;
+  setOverviewZoomT: (t: number) => void;
+
   isEditMode: boolean;
   deskScale: number;
   deskLayout: Record<DeskItemKey, ItemTransform>;
@@ -113,6 +117,9 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   activePanel: null,
   hoveredId: null,
   timeOfDay: "day",
+
+  overviewZoomT: 0,
+  setOverviewZoomT: (t) => set({ overviewZoomT: t }),
 
   isEditMode: false,
   deskScale: DEFAULT_DESK_SCALE,
