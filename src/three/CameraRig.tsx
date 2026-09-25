@@ -44,8 +44,8 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
     maxPolarAngle: Math.PI * 0.49,
     minAzimuthAngle: -Math.PI * 0.5,
     maxAzimuthAngle: Math.PI * 0.5,
-    transitionSpeedBase: 0.08,
-    targetTransitionSpeedBase: 0.08,
+    transitionSpeedBase: 0.09,
+    targetTransitionSpeedBase: 0.09,
   },
   // デスクの上から見下ろすような俯瞰アングル。
   // L字デスクの内側角(ユーザーが配置調整モードで決めた新レイアウト)を中心に再計算。
@@ -70,6 +70,7 @@ export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const viewMode = useSceneStore((s) => s.viewMode);
+  const cameraResetToken = useSceneStore((s) => s.cameraResetToken);
   const setOverviewZoomT = useSceneStore((s) => s.setOverviewZoomT);
   const transitioning = useRef(true);
 
@@ -120,7 +121,7 @@ export function CameraRig() {
       controls.removeEventListener("start", handleUserInteractionStart);
       if (enableTimer) clearTimeout(enableTimer);
     };
-  }, [viewMode]);
+  }, [viewMode, cameraResetToken]);
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;

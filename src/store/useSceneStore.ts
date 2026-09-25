@@ -91,6 +91,8 @@ interface SceneState {
   setOverviewZoomT: (t: number) => void;
 
   isEditMode: boolean;
+  /** リセットボタン用のトークン。値が変わるたびにCameraRigの遷移を強制再実行する */
+  cameraResetToken: number;
   deskScale: number;
   deskLayout: Record<DeskItemKey, ItemTransform>;
   /** デスク以外の家具(id はfurniture.tsのFurnitureConfig.idに対応) */
@@ -98,6 +100,8 @@ interface SceneState {
 
   goToDesk: () => void;
   goToOverview: () => void;
+  /** overviewへ戻しつつ、カメラの見回し位置(OrbitControlsの回転・ズーム)も初期状態に戻す */
+  resetCamera: () => void;
   openPanel: (id: PanelId) => void;
   closePanel: () => void;
   setHovered: (id: string | null) => void;
@@ -122,12 +126,19 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   setOverviewZoomT: (t) => set({ overviewZoomT: t }),
 
   isEditMode: false,
+  cameraResetToken: 0,
   deskScale: DEFAULT_DESK_SCALE,
   deskLayout: cloneLayout(DEFAULT_DESK_LAYOUT),
   furnitureLayout: cloneLayout(DEFAULT_FURNITURE_LAYOUT),
 
   goToDesk: () => set({ viewMode: "desk" }),
   goToOverview: () => set({ viewMode: "overview", activePanel: null }),
+  resetCamera: () =>
+    set((state) => ({
+      viewMode: "overview",
+      activePanel: null,
+      cameraResetToken: state.cameraResetToken + 1,
+    })),
   openPanel: (id) => set({ activePanel: id }),
   closePanel: () => set({ activePanel: null }),
   setHovered: (id) => set({ hoveredId: id }),

@@ -8,10 +8,12 @@ export function HUD() {
   const goToOverview = useSceneStore((s) => s.goToOverview);
   const isEditMode = useSceneStore((s) => s.isEditMode);
   const toggleEditMode = useSceneStore((s) => s.toggleEditMode);
+  const resetCamera = useSceneStore((s) => s.resetCamera);
+  const timeOfDay = useSceneStore((s) => s.timeOfDay);
 
   return (
     <div className="hud">
-      <div className="hud__control-bar">
+      <div className="hud__control-bar" data-time={timeOfDay}>
         <button
           className={`hud__icon-btn ${isEditMode ? "is-active" : ""}`}
           onClick={toggleEditMode}
@@ -19,13 +21,20 @@ export function HUD() {
         >
           🛠
         </button>
+        <button
+          className="hud__icon-btn"
+          onClick={resetCamera}
+          aria-label="視点をリセット"
+        >
+          {"🔃" + "\uFE0E"}
+        </button>
         <TimeToggle />
         <BgmPlayer />
       </div>
 
       {viewMode === "desk" && !isEditMode && (
         <button className="hud__back" onClick={goToOverview}>
-          ←
+         ← Back
         </button>
       )}
       
