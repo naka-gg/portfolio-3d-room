@@ -121,7 +121,18 @@ export function Desk() {
 
       {/* --- スマホ -> GitHub/SNS/Contact --- */}
       <Interactive id="contact" position={layout.phone.position} ringRadius={0.13} onSelect={() => handleObjectClick("contact")}>
-        <GltfModel path="/models/Cell phone white.glb" rotation={layout.phone.rotation} scale={layout.phone.scale} receiveShadow={false} />
+        <GltfModel
+          path="/models/Cell phone white.glb"
+          rotation={layout.phone.rotation}
+          scale={layout.phone.scale}
+          receiveShadow={false}
+          nightGlow={{
+            materialNames: ["Mat"],
+            color: "#e6aa56",
+            intensity: 1.6,
+            emissiveMapPath: "/models/Cell_phone_white_screen_mask.png",
+          }}
+        />
       </Interactive>
     </group>
   );
