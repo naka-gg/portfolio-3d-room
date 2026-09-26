@@ -32,6 +32,17 @@
   display: none; /* Chrome / Safari / 新Edge */
 }
 
+/* 文章量が多いパネルは個別に幅を広げる */
+.info-panel[data-panel="about"] {
+  width: min(520px, 92vw);
+}
+.info-panel[data-panel="guide"] {
+  width: min(560px, 92vw);
+}
+.info-panel[data-panel="credit"] {
+  width: min(500px, 92vw);
+}
+
 @keyframes slide-in {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }

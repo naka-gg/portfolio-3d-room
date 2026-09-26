@@ -1,5 +1,5 @@
 import { useSceneStore } from "../store/useSceneStore";
-import { aboutMe, skillList, works, contactLinks } from "../data/content";
+import { aboutMe, skillList, works, contactLinks, guideContent, creditContent } from "../data/content";
 import "./infoPanel.css";
 
 export function InfoPanel() {
@@ -10,7 +10,7 @@ export function InfoPanel() {
 
   return (
     <div className="info-panel__backdrop" onClick={closePanel}>
-      <aside className="info-panel" onClick={(e) => e.stopPropagation()}>
+      <aside className="info-panel" data-panel={activePanel} onClick={(e) => e.stopPropagation()}>
         <button className="info-panel__close" onClick={closePanel} aria-label="閉じる">
           ×
         </button>
@@ -19,6 +19,8 @@ export function InfoPanel() {
         {activePanel === "skills" && <SkillsContent />}
         {activePanel === "works" && <WorksContent />}
         {activePanel === "contact" && <ContactContent />}
+        {activePanel === "guide" && <GuideContent />}
+        {activePanel === "credit" && <CreditContent />}
       </aside>
     </div>
   );
@@ -118,6 +120,25 @@ function ContactContent() {
           </a>
         ))}
       </div>
+    </>
+  );
+}
+
+function GuideContent() {
+  return (
+    <>
+      <PanelHeader title={guideContent.title} />
+      <p className="info-panel__intro">{guideContent.intro}</p>
+    </>
+  );
+}
+
+function CreditContent() {
+  return (
+    <>
+      <PanelHeader title={creditContent.title} />
+      <p className="info-panel__intro">{creditContent.intro}</p>
+      <h3 className="info-panel__section-title">▼出典</h3>
     </>
   );
 }

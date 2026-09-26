@@ -52,8 +52,21 @@ export function TitleOverlay() {
           Room
         </h1>
         <p className="title-overlay__sub">portfolio site</p>
-        <span className="title-overlay__credit">Credit</span>
-    </div>
+        <button
+          type="button"
+          className="title-overlay__guide"
+          onClick={() => openPanel("guide")}
+        >
+          Guide
+        </button>
+        <button
+          type="button"
+          className="title-overlay__credit"
+          onClick={() => openPanel("credit")}
+        >
+          Credit
+        </button>
+      </div>
 
       <nav className="title-overlay__right">
         {NAV_ITEMS.map((item) => (

@@ -35,17 +35,27 @@
   transition: color 0.15s ease;
 }
 
+.title-overlay__guide,
 .title-overlay__credit {
   display: block;
-  margin-top: clamp(140px, 24vh, 280px);
+  text-align: left;
   font-size: clamp(32px, 3.4vw, 48px);
+  font-family: "Anton", var(--font-display), sans-serif;
   color: var(--color-ink); /* 昼・デフォルト */
-  transition: color 0.15s ease;
+}
+
+.title-overlay__guide {
+  margin-top: clamp(140px, 24vh, 280px);
+}
+
+.title-overlay__credit {
+  margin-top: 8px;
 }
 
 /* 夜間モード・デフォルト色*/
 .title-overlay[data-time="night"] .title-overlay__heading,
 .title-overlay[data-time="night"] .title-overlay__sub,
+.title-overlay[data-time="night"] .title-overlay__guide,
 .title-overlay[data-time="night"] .title-overlay__credit {
   color: #d86e22;
 }
@@ -53,6 +63,7 @@
 /* 夜間モード・ホバー時 */
 .title-overlay[data-time="night"] .title-overlay__heading:hover,
 .title-overlay[data-time="night"] .title-overlay__sub:hover,
+.title-overlay[data-time="night"] .title-overlay__guide:hover,
 .title-overlay[data-time="night"] .title-overlay__credit:hover {
   color: #d86e22;
 }
@@ -93,6 +104,7 @@
 /* ズームイン時(desk モード or 部屋にMy Room/portfolio siteが収まった状態): 昼夜問わず白文字に */
 .title-overlay[data-zoom="close"] .title-overlay__heading,
 .title-overlay[data-zoom="close"] .title-overlay__sub,
+.title-overlay[data-zoom="close"] .title-overlay__guide,
 .title-overlay[data-zoom="close"] .title-overlay__credit,
 .title-overlay[data-zoom="close"] .title-overlay__nav-item {
   color: #ffffff;

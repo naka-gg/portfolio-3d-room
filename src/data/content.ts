@@ -64,3 +64,22 @@ export const contactLinks = [
   { label: "X (Twitter)", value: "@yourname", url: "https://x.com/yourname" },
   { label: "Email", value: "your@email.com", url: "mailto:your@email.com" },
 ];
+
+export const guideContent = {
+  title: "Guide",
+  intro:
+    "「My Room」は、3Dの部屋を舞台にしたインタラクティブなポートフォリオサイトです。\n" +
+    "マウスドラッグで部屋の中を見回すことができます。\n\n" +
+    "◆ 使い方\n" +
+    "・部屋全体が見える状態で、デスクまたは椅子をクリックするとデスク上にズームインします。\n" +
+    "・デスク上の書類 / PCモニター / ノートPC / スマホをクリックすると、それぞれ About Me / Works / Skills / Contact の情報が表示されます。\n" +
+    "・画面右下の「🛠\uFE0E」ボタンから、素材の配置を調整できます。\n" +
+    "・画面右下の「🔃\uFE0E」ボタンで視点をリセットできます。\n" +
+    "・画面右下の「☀\uFE0E」ボタンで昼/夜モードを切り替えられます。\n" +
+    "・画面右下の「🔊\uFE0E/🔇\uFE0E」ボタンでBGMの再生/停止を切り替えられます。",
+};
+
+export const creditContent = {
+  title: "Credit",
+  intro: "本サイト(My Room)の制作に際し、使用させていただいた素材の出典を下記へ記載しています。",
+};

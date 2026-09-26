@@ -8,8 +8,8 @@ import { FURNITURE_REGISTRY } from "../data/furniture";
  */
 export type ViewMode = "overview" | "desk";
 
-/** デスク上のクリック可能オブジェクトの識別子 */
-export type PanelId = "about" | "skills" | "works" | "contact" | null;
+/** クリック可能な文字列の識別子 */
+export type PanelId = "about" | "skills" | "works" | "contact" | "guide" | "credit" | null;
 
 /** 部屋の時間帯(照明プリセット) */
 export type TimeOfDay = "day" | "night";
