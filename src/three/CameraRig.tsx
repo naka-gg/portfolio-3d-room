@@ -73,6 +73,7 @@ export function CameraRig() {
   const cameraResetToken = useSceneStore((s) => s.cameraResetToken);
   const setOverviewZoomT = useSceneStore((s) => s.setOverviewZoomT);
   const transitioning = useRef(true);
+  const isFirstRender = useRef(true);
 
   // 初期位置をセット
   useEffect(() => {
@@ -121,7 +122,31 @@ export function CameraRig() {
       controls.removeEventListener("start", handleUserInteractionStart);
       if (enableTimer) clearTimeout(enableTimer);
     };
-  }, [viewMode, cameraResetToken]);
+  }, [viewMode]);
+
+  // リセットボタン専用: ゆるやかな遷移をせず、瞬時にoverview初期位置へスナップする
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const controls = controlsRef.current;
+    const view = VIEWS.overview;
+    camera.position.copy(view.camPos);
+    if (controls) {
+      controls.target.copy(view.target);
+      transitioning.current = false;
+      controls.enabled = true;
+      controls.minDistance = view.minDistance;
+      controls.maxDistance = view.maxDistance;
+      controls.minPolarAngle = view.minPolarAngle;
+      controls.maxPolarAngle = view.maxPolarAngle;
+      controls.minAzimuthAngle = view.minAzimuthAngle;
+      controls.maxAzimuthAngle = view.maxAzimuthAngle;
+      controls.update();
+    }
+  }, [cameraResetToken]);
+
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;
