@@ -12,7 +12,7 @@ export function HUD() {
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
 
   return (
-    <div className="hud">
+    <div className="hud" data-time={timeOfDay}>
       <div className="hud__control-bar" data-time={timeOfDay}>
         <button
           className={`hud__icon-btn ${isEditMode ? "is-active" : ""}`}

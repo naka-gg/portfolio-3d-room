@@ -56,7 +56,7 @@
 .title-overlay[data-time="night"] .title-overlay__sub,
 .title-overlay[data-time="night"] .title-overlay__guide,
 .title-overlay[data-time="night"] .title-overlay__credit {
-  color: #d86e22;
+  color: #cccccc;
 }
 
 /* 夜間モード・ホバー時 */
@@ -96,7 +96,7 @@
 
 /* 夜間モード */
 .title-overlay[data-time="night"] .title-overlay__nav-item {
-  color: #d86e22;
+  color: #cccccc;
 }
 .title-overlay[data-time="night"] .title-overlay__nav-item:hover {
   color: #d86e22; /* 夜・ホバー時 */
