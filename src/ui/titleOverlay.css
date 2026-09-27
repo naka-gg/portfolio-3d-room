@@ -1,7 +1,6 @@
 .title-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 5; /* Canvasより手前・HUD(z-index:10)より奥 */
   pointer-events: none;
   display: flex;
   justify-content: space-between;
@@ -74,6 +73,8 @@
   align-items: flex-end;
   gap: clamp(20px, 4vh, 48px);
   pointer-events: auto;
+  position: relative;
+  z-index: 22; /* 情報パネルの半透明幕(z-index:20)より前面に出し、パネルを閉じずにAbout Me/Works/Skills/Contactを直接クリックできるようにする */
 }
 
 .title-overlay__nav-item {

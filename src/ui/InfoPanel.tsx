@@ -150,10 +150,10 @@ function MusicContent() {
     <>
       <PanelHeader title="Music" />
       <p>My Room内のBGM選曲・操作ができます。</p>
+      <MusicPlayerPanel />
       <p>
   　　　楽曲出典：<a href="https://nyalpacabgm.com/" target="_blank" rel="noopener noreferrer">にゃるぱかBGM工房</a> 様
 　　　</p>
-      <MusicPlayerPanel />
     </>
   );
 }
