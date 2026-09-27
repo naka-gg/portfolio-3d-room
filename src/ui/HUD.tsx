@@ -19,7 +19,7 @@ export function HUD() {
           onClick={toggleEditMode}
           aria-label="配置調整モード切り替え"
         >
-          🛠
+          {"🛠" + "\uFE0E"}
         </button>
         <button
           className="hud__icon-btn"

@@ -3,6 +3,9 @@ import { GltfModel } from "./GltfModel";
 import { FURNITURE_REGISTRY } from "../data/furniture";
 import { useSceneStore } from "../store/useSceneStore";
 
+/** クリックすると音楽プレイヤーパネルを開く家具のid一覧(レコードプレーヤー一式) */
+const MUSIC_CLICKABLE_IDS = new Set(["Record player", "Record"]);
+
 /**
  * デスク以外の家具・小物をまとめて描画するコンポーネント。
  * 中身は src/data/furniture.ts のレジストリから自動生成されるので、
@@ -10,23 +13,52 @@ import { useSceneStore } from "../store/useSceneStore";
  */
 export function Furniture() {
   const layout = useSceneStore((s) => s.furnitureLayout);
+  const openPanel = useSceneStore((s) => s.openPanel);
 
   return (
     <>
       {FURNITURE_REGISTRY.map((item) => {
         const t = layout[item.id];
         if (!t) return null;
-        return (
+
+        const model = (
           <GltfModel
-            key={item.id}
             path={item.path}
-            position={t.position}
             rotation={t.rotation}
             scale={t.scale}
             recolor={item.recolor}
             nightGlow={item.nightGlow}
             autoFit={item.autoFit}
           />
+        );
+
+        if (MUSIC_CLICKABLE_IDS.has(item.id)) {
+          return (
+            <group
+              key={item.id}
+              position={t.position}
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                document.body.style.cursor = "pointer";
+              }}
+              onPointerOut={(e) => {
+                e.stopPropagation();
+                document.body.style.cursor = "auto";
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                openPanel("music");
+              }}
+            >
+              {model}
+            </group>
+          );
+        }
+
+        return (
+          <group key={item.id} position={t.position}>
+            {model}
+          </group>
         );
       })}
     </>

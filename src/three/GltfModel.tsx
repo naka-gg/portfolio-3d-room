@@ -55,7 +55,6 @@ function EmissiveMaskLoader({
 }) {
   const texture = useTexture(path);
   useEffect(() => {
-    // glTFのUV座標系に合わせる(three.jsのデフォルトテクスチャと上下が逆のため)
     texture.flipY = false;
     texture.needsUpdate = true;
     onLoaded(texture);
@@ -92,11 +91,10 @@ export function GltfModel({
   const [emissiveMap, setEmissiveMap] = useState<THREE.Texture | null>(null);
 
   const cloned = useMemo(() => {
-    // グローバル設定(MATERIAL_THEME)より、このコンポーネント個別のrecolorを優先
     const mergedRecolor = { ...MATERIAL_THEME, ...recolor };
-    
+
     const raw = SkeletonUtils.clone(scene) as THREE.Object3D;
-    raw.traverse((obj) => {  
+    raw.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
       mesh.castShadow = castShadow;
@@ -108,8 +106,6 @@ export function GltfModel({
       const needsGlow = !!(nightGlow && matName && nightGlow.materialNames.includes(matName));
       if (!needsRecolor && !needsGlow) return;
 
-      // 共有マテリアル(useGLTFがキャッシュしている元のシーンのマテリアル)を
-      // 直接書き換えないよう、対象パーツだけ複製してから変更する
       mesh.material = material.clone();
       if (needsRecolor) {
         (mesh.material as THREE.MeshStandardMaterial).color = new THREE.Color(mergedRecolor[matName]);
@@ -118,7 +114,6 @@ export function GltfModel({
 
     if (!autoFit) return raw;
 
-    // 形状の実際のバウンディングボックスを計測し、中心・接地面・大きさを正規化する
     const box = new THREE.Box3().setFromObject(raw);
     const size = new THREE.Vector3();
     box.getSize(size);

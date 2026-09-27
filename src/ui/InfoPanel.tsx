@@ -1,5 +1,6 @@
 import { useSceneStore } from "../store/useSceneStore";
 import { aboutMe, skillList, works, contactLinks, guideContent, creditContent } from "../data/content";
+import { MusicPlayerPanel } from "./MusicPlayerPanel";
 import "./infoPanel.css";
 
 export function InfoPanel() {
@@ -21,6 +22,7 @@ export function InfoPanel() {
         {activePanel === "contact" && <ContactContent />}
         {activePanel === "guide" && <GuideContent />}
         {activePanel === "credit" && <CreditContent />}
+        {activePanel === "music" && <MusicContent />}
       </aside>
     </div>
   );
@@ -139,6 +141,15 @@ function CreditContent() {
       <PanelHeader title={creditContent.title} />
       <p className="info-panel__intro">{creditContent.intro}</p>
       <h3 className="info-panel__section-title">▼出典</h3>
+    </>
+  );
+}
+
+function MusicContent() {
+  return (
+    <>
+      <PanelHeader title="Music" />
+      <MusicPlayerPanel />
     </>
   );
 }

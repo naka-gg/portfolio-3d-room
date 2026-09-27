@@ -9,7 +9,7 @@ import { FURNITURE_REGISTRY } from "../data/furniture";
 export type ViewMode = "overview" | "desk";
 
 /** クリック可能な文字列の識別子 */
-export type PanelId = "about" | "skills" | "works" | "contact" | "guide" | "credit" | null;
+export type PanelId = "about" | "skills" | "works" | "contact" | "guide" | "credit" | "music" | null;
 
 /** 部屋の時間帯(照明プリセット) */
 export type TimeOfDay = "day" | "night";

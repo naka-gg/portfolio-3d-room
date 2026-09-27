@@ -1,0 +1,110 @@
+.music-panel {
+  margin-top: 8px;
+  border-radius: 28px;
+  background: linear-gradient(var(--color-ink));
+  padding: 20px;
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.music-panel__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.music-panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.music-panel__artist {
+  margin: 0;
+  font-size: 13px;
+  color: #9a9aa0;
+}
+
+.music-panel__progress input[type="range"] {
+  width: 100%;
+  accent-color: #f4f4f5;
+}
+.music-panel__time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9a9aa0;
+  font-family: var(--font-ui);
+}
+
+.music-panel__transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.music-panel__transport button {
+  color: #f4f4f5;
+  font-size: 22px;
+  line-height: 1;
+  background: none;
+  border: none;
+}
+.music-panel__play {
+  font-size: 34px !important;
+}
+
+.music-panel__volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.music-panel__volume input[type="range"] {
+  flex: 1;
+  accent-color: #f4f4f5;
+}
+
+.music-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.music-panel__list-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: transparent;
+  color: #d5d5d8;
+  font-size: 13px;
+  text-align: left;
+}
+.music-panel__list-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.music-panel__list-item.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.music-panel__list-index {
+  font-size: 12px;
+  color: #9a9aa0;
+  text-align: center;
+}
+.music-panel__list-title {
+  font-weight: 600;
+}
+.music-panel__list-artist {
+  font-size: 11px;
+  color: #9a9aa0;
+}

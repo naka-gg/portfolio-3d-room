@@ -1,37 +1,23 @@
-import { useRef, useState } from "react";
+import { useEffect } from "react";
+import { useMusicStore } from "../store/useMusicStore";
 
-// public/audio/bgm.mp3 にBGMファイルを置いてください
-const BGM_SRC = "/audio/にゃるぱかBGM工房-ティータイム.mp3";
-
-/** 画面右下のボタンでON/OFFするBGMプレイヤー(ブラウザの自動再生制限のため、ユーザー操作起点で再生) */
+/** 画面右下のボタンでBGMのON/OFFを切り替える(実体はuseMusicStoreが一元管理する単一のAudio) */
 export function BgmPlayer() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const isPlaying = useMusicStore((s) => s.isPlaying);
+  const init = useMusicStore((s) => s.init);
+  const toggle = useMusicStore((s) => s.toggle);
 
-  const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (isPlaying) {
-      audio.pause();
-    } else {
-      audio.volume = 0.5;
-      audio.play().catch(() => {
-        /* 自動再生制限で失敗した場合はボタン操作なので基本発生しない */
-      });
-    }
-    setIsPlaying(!isPlaying);
-  };
+  useEffect(() => {
+    init();
+  }, [init]);
 
   return (
-    <>
-      <audio ref={audioRef} src={BGM_SRC} loop preload="auto" />
-      <button
-        className="hud__icon-btn"
-        onClick={toggle}
-        aria-label={isPlaying ? "BGMを止める" : "BGMを再生"}
-      >
-        {isPlaying ? "🔊"+ '\uFE0E' : "🔇"+ '\uFE0E'}
-      </button>
-    </>
+    <button
+      className="hud__icon-btn"
+      onClick={toggle}
+      aria-label={isPlaying ? "BGMを止める" : "BGMを再生"}
+    >
+      {isPlaying ? "🔊" + "\uFE0E" : "🔇" + "\uFE0E"}
+    </button>
   );
 }
