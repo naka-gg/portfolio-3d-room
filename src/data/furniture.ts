@@ -119,7 +119,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     id: "mp3_player",
     label: "MP3プレイヤー",
     path: "/models/MP3 player.glb",
-    defaultPosition: [-2.4, 0.6, 0.08],
+    defaultPosition: [-2.4, 0.6, 0],
     defaultRotation: [0, 1.9199, 0],
     defaultScale: 0.005,
   },

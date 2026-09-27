@@ -4,7 +4,15 @@ import { FURNITURE_REGISTRY } from "../data/furniture";
 import { useSceneStore } from "../store/useSceneStore";
 
 /** クリックすると音楽プレイヤーパネルを開く家具のid一覧(レコードプレーヤー一式) */
-const MUSIC_CLICKABLE_IDS = new Set(["Record player", "Record"]);
+const MUSIC_CLICKABLE_IDS = new Set([
+   "Record player",
+   "Record",
+   "guitarAmp",
+   "guitar",
+   "midi_controller",
+   "mp3_player",
+   "headphone",
+ ]);
 
 /**
  * デスク以外の家具・小物をまとめて描画するコンポーネント。

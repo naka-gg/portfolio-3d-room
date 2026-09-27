@@ -14,6 +14,7 @@ import { useSceneStore } from "../store/useSceneStore";
  */
 export function Room() {
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
+  const toggleTimeOfDay = useSceneStore((s) => s.toggleTimeOfDay);
   const isNight = timeOfDay === "night";
   const floorTexture = useMemo(() => createWoodFloorTexture(), []);
 
@@ -67,7 +68,21 @@ export function Room() {
       </mesh>
 
       {/* 天井のペンダントライト */}
-      <group position={[0.3, 3.95, -1]}>
+      <group
+       position={[0.3, 3.95, -1]}
+       onPointerOver={(e) => {
+         e.stopPropagation();
+         document.body.style.cursor = "pointer";
+       }}
+       onPointerOut={(e) => {
+         e.stopPropagation();
+         document.body.style.cursor = "auto";
+       }}
+       onClick={(e) => {
+         e.stopPropagation();
+         toggleTimeOfDay();
+       }}
+     >
         <mesh>
           <cylinderGeometry args={[0.02, 0.02, 0.9, 6]} />
           <meshStandardMaterial color="#c9c2b4" />
