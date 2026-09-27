@@ -20,4 +20,22 @@ export const MUSIC_TRACKS: MusicTrack[] = [
   },
   // 今後追加する場合はここに続けてください
   // { id: "xxx", title: "曲名", artist: "アーティスト名", src: "/audio/xxx.mp3" },
+  {
+    id: "secret-lofi-cafe",
+    title: "秘密のLo-Fiカフェ",
+    artist: "にゃるぱかBGM工房",
+    src: "/audio/にゃるぱかBGM工房-秘密のLo-Fiカフェ.mp3",
+  },
+  {
+    id: "rainy-day-chill",
+    title: "雨の日のチル",
+    artist: "にゃるぱかBGM工房",
+    src: "/audio/にゃるぱかBGM工房-雨の日のチル.mp3",
+  },
+  {
+    id: "moonlight-walker",
+    title: "月を歩く少年",
+    artist: "にゃるぱかBGM工房",
+    src: "/audio/にゃるぱかBGM工房-月を歩く少年.mp3",
+  },
 ];
