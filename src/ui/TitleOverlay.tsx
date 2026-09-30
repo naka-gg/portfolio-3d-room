@@ -46,23 +46,26 @@ export function TitleOverlay() {
      data-zoom={isCloseZoom ? "close" : "far"}
    >
       <div className="title-overlay__left">
-        <h1 className="title-overlay__heading">
+        {/* ロゴ扱い: title-overlay__text のみ付与(クリック・ホバー演出なし) */}
+        <h1 className="title-overlay__heading title-overlay__text">
           My
-          <br />
+         <br />
           Room
         </h1>
-        <p className="title-overlay__sub">portfolio site</p>
+        <p className="title-overlay__sub title-overlay__text">portfolio site</p>
+
+        {/* Guide/Credit: About Me等と同じ扱いに title-overlay__link を追加 */}
         <button
           type="button"
-          className="title-overlay__guide"
+          className="title-overlay__guide title-overlay__text title-overlay__link"
           onClick={() => openPanel("guide")}
         >
           Guide
         </button>
         <button
-          type="button"
-          className="title-overlay__credit"
-          onClick={() => openPanel("credit")}
+           type="button"
+           className="title-overlay__credit title-overlay__text title-overlay__link"
+           onClick={() => openPanel("credit")}
         >
           Credit
         </button>
@@ -73,7 +76,7 @@ export function TitleOverlay() {
           <button
             key={item.id}
             type="button"
-            className="title-overlay__nav-item"
+            className="title-overlay__nav-item title-overlay__text title-overlay__link"
             onClick={() => handleNavClick(item.id)}
           >
             {item.label}

@@ -27,6 +27,12 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     src: "/audio/にゃるぱかBGM工房-秘密のLo-Fiカフェ.mp3",
   },
   {
+    id: "night-balcony",
+    title: "夜のベランダ",
+    artist: "にゃるぱかBGM工房",
+    src: "/audio/にゃるぱかBGM工房-夜のベランダ.mp3",
+  },
+  {
     id: "rainy-day-chill",
     title: "雨の日のチル",
     artist: "にゃるぱかBGM工房",

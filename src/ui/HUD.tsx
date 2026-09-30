@@ -3,6 +3,9 @@ import { TimeToggle } from "./TimeToggle";
 import { BgmPlayer } from "./BgmPlayer";
 import "./hud.css";
 
+// ズームイン判定のしきい値(TitleOverlay.tsxと同一基準)
+const WHITE_ICON_THRESHOLD = 0.5;
+
 export function HUD() {
   const viewMode = useSceneStore((s) => s.viewMode);
   const goToOverview = useSceneStore((s) => s.goToOverview);
@@ -10,10 +13,17 @@ export function HUD() {
   const toggleEditMode = useSceneStore((s) => s.toggleEditMode);
   const resetCamera = useSceneStore((s) => s.resetCamera);
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
+  const overviewZoomT = useSceneStore((s) => s.overviewZoomT);
+
+  const isCloseZoom = viewMode === "desk" || overviewZoomT >= WHITE_ICON_THRESHOLD;
 
   return (
     <div className="hud" data-time={timeOfDay}>
-      <div className="hud__control-bar" data-time={timeOfDay}>
+      <div
+        className="hud__control-bar"
+        data-time={timeOfDay}
+        data-zoom={isCloseZoom ? "close" : "far"}
+      >
         <button
           className={`hud__icon-btn ${isEditMode ? "is-active" : ""}`}
           onClick={toggleEditMode}

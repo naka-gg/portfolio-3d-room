@@ -113,6 +113,12 @@
   color: #cccccc;
 }
 
+/* ズームイン時: 昼夜問わず白に(部屋の背景色が濃くなるため視認性を優先) */
+.hud__control-bar[data-zoom="close"] .hud__icon-btn {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
 @keyframes hint-bob {
   0%, 100% { transform: translate(-50%, 0); }
   50% { transform: translate(-50%, -6px); }

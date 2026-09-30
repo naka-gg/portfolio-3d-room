@@ -21,8 +21,6 @@
   font-size: clamp(48px, 6vw, 88px);
   line-height: 0.95;
   letter-spacing: 0.01em;
-  color: var(--color-ink); /* 昼・デフォルト */
-  transition: color 0.15s ease;
 }
 
 .title-overlay__sub {
@@ -30,8 +28,6 @@
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: clamp(16px, 1.4vw, 20px);
-  color: var(--color-ink); /* 昼・デフォルト */
-  transition: color 0.15s ease;
 }
 
 .title-overlay__guide,
@@ -40,7 +36,6 @@
   text-align: left;
   font-size: clamp(32px, 3.4vw, 48px);
   font-family: "Anton", var(--font-display), sans-serif;
-  color: var(--color-ink); /* 昼・デフォルト */
 }
 
 .title-overlay__guide {
@@ -49,22 +44,6 @@
 
 .title-overlay__credit {
   margin-top: 8px;
-}
-
-/* 夜間モード・デフォルト色*/
-.title-overlay[data-time="night"] .title-overlay__heading,
-.title-overlay[data-time="night"] .title-overlay__sub,
-.title-overlay[data-time="night"] .title-overlay__guide,
-.title-overlay[data-time="night"] .title-overlay__credit {
-  color: #cccccc;
-}
-
-/* 夜間モード・ホバー時 */
-.title-overlay[data-time="night"] .title-overlay__heading:hover,
-.title-overlay[data-time="night"] .title-overlay__sub:hover,
-.title-overlay[data-time="night"] .title-overlay__guide:hover,
-.title-overlay[data-time="night"] .title-overlay__credit:hover {
-  color: #d86e22;
 }
 
 .title-overlay__right {
@@ -81,38 +60,46 @@
   font-family: inherit;
   font-size: clamp(28px, 3.6vw, 52px);
   font-weight: 400;
-  color: var(--color-ink);
   background: none;
   border: none;
-  cursor: pointer;
   line-height: 1;
+}
+
+/* ============================================
+   追加: 文字色ロジック(昼/夜・ズームイン)
+   → ロゴ・Guide/Credit・ナビ全てに共通適用
+   ============================================ */
+.title-overlay__text {
+  color: var(--color-ink); /* 昼・デフォルト */
+  transition: color 0.15s ease;
+}
+
+.title-overlay[data-time="night"] .title-overlay__text {
+  color: #cccccc; /* 夜・デフォルト */
+}
+
+.title-overlay[data-zoom="close"] .title-overlay__text {
+  color: #ffffff; /* ズームイン時(昼夜問わず) */
+}
+
+/* ============================================
+   追加: ホバー演出ロジック(ロゴ以外に共通適用)
+   ============================================ */
+.title-overlay__link {
+  cursor: pointer;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.title-overlay__nav-item:hover {
-  color: var(--color-ink);
-  transform: translateX(-20px);
+.title-overlay__link:hover {
+  transform: translateX(-10px);
 }
 
-/* 夜間モード */
-.title-overlay[data-time="night"] .title-overlay__nav-item {
-  color: #cccccc;
-}
-.title-overlay[data-time="night"] .title-overlay__nav-item:hover {
+.title-overlay[data-time="night"] .title-overlay__link:hover {
   color: #d86e22; /* 夜・ホバー時 */
 }
 
-/* ズームイン時(desk モード or 部屋にMy Room/portfolio siteが収まった状態): 昼夜問わず白文字に */
-.title-overlay[data-zoom="close"] .title-overlay__heading,
-.title-overlay[data-zoom="close"] .title-overlay__sub,
-.title-overlay[data-zoom="close"] .title-overlay__guide,
-.title-overlay[data-zoom="close"] .title-overlay__credit,
-.title-overlay[data-zoom="close"] .title-overlay__nav-item {
-  color: #ffffff;
-}
-
-.title-overlay[data-zoom="close"] .title-overlay__nav-item:hover {
-  color: #ffffff;
+.title-overlay[data-zoom="close"] .title-overlay__link:hover {
+  color: #ffffff; /* ズームイン時・ホバー時 */
 }
 
 @media (max-width: 640px) {
