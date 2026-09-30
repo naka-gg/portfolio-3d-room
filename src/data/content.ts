@@ -1,7 +1,7 @@
-/**
- * ここに実際のプロフィール内容を入力してください。
- * 各オブジェクトをクリックすると、このデータがInfoPanelに表示されます。
- */
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import {
+  faScrewdriverWrench, faArrowsRotate, faSun, faVolumeHigh,
+} from "@fortawesome/free-solid-svg-icons";
 
 export const aboutMe = {
   name: "Your Name",
@@ -65,18 +65,26 @@ export const contactLinks = [
   { label: "Email", value: "your@email.com", url: "mailto:your@email.com" },
 ];
 
-export const guideContent = {
+export const guideContent: {
+  title: string;
+  intro: string;
+  usage: string[];
+  buttons: { icon: IconDefinition; text: string }[];
+} = {
   title: "Guide",
   intro:
     "「My Room」は、3Dの部屋を舞台にしたインタラクティブなポートフォリオサイトです。\n" +
-    "マウスドラッグで部屋の中を見回すことができます。\n\n" +
-    "◆ 使い方\n" +
-    "・部屋全体が見える状態で、デスクまたは椅子をクリックするとデスク上にズームインします。\n" +
-    "・デスク上の書類 / PCモニター / ノートPC / スマホをクリックすると、それぞれ About Me / Works / Skills / Contact の情報が表示されます。\n" +
-    "・画面右下の「🛠\uFE0E」ボタンから、素材の配置を調整できます。\n" +
-    "・画面右下の「🔃\uFE0E」ボタンで視点をリセットできます。\n" +
-    "・画面右下の「☀\uFE0E」ボタンで昼/夜モードを切り替えられます。\n" +
-    "・画面右下の「🔊\uFE0E/🔇\uFE0E」ボタンでBGMの再生/停止を切り替えられます。",
+    "マウスドラッグで部屋の中を見回すことができます。",
+  usage: [
+    "デスクまたは椅子をクリックするとデスク上にズームインします。",
+    "デスク上の書類 / PCモニター / ノートPC / スマホをクリックすると、それぞれ About Me / Works / Skills / Contact の情報が表示されます。",
+  ],
+  buttons: [
+    { icon: faScrewdriverWrench, text: "素材の配置を調整できます。" },
+    { icon: faArrowsRotate, text: "視点をリセットできます。" },
+    { icon: faSun, text: "昼/夜モードを切り替えられます。" },
+    { icon: faVolumeHigh, text: "BGMの再生/停止を切り替えられます。" },
+  ],
 };
 
 export const creditContent = {

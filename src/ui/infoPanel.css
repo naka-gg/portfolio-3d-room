@@ -234,6 +234,16 @@
   color: var(--color-ink-soft);
 }
 
+.info-panel__icon-list {
+  list-style: none;
+  padding-left: 0;
+}
+.info-panel__icon-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 @media (max-width: 640px) {
   .info-panel { padding: 32px 22px; }
   .info-panel__title { font-size: 26px; }

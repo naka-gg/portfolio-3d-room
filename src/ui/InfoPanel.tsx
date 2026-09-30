@@ -2,6 +2,7 @@ import { useSceneStore } from "../store/useSceneStore";
 import { aboutMe, skillList, works, contactLinks, guideContent, creditContent } from "../data/content";
 import { MusicPlayerPanel } from "./MusicPlayerPanel";
 import "./infoPanel.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function InfoPanel() {
   const activePanel = useSceneStore((s) => s.activePanel);
@@ -131,6 +132,23 @@ function GuideContent() {
     <>
       <PanelHeader title={guideContent.title} />
       <p className="info-panel__intro">{guideContent.intro}</p>
+
+      <h3 className="info-panel__section-title">使い方</h3>
+      <ul className="info-panel__list">
+        {guideContent.usage.map((u) => (
+          <li key={u}>{u}</li>
+        ))}
+      </ul>
+
+      <h3 className="info-panel__section-title">画面右下のボタン</h3>
+      <ul className="info-panel__list info-panel__icon-list">
+        {guideContent.buttons.map((b) => (
+          <li key={b.text}>
+            <FontAwesomeIcon icon={b.icon} fixedWidth />
+            <span>{b.text}</span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

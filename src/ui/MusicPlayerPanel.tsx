@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 import { useMusicStore } from "../store/useMusicStore";
 import "./musicPlayerPanel.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBackwardStep, faForwardStep, faPlay, faPause,
+  faVolumeLow, faVolumeHigh, faMusic,
+} from "@fortawesome/free-solid-svg-icons";
 
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -54,19 +59,15 @@ export function MusicPlayerPanel() {
       </div>
 
       <div className="music-panel__transport">
-        <button onClick={prev} aria-label="前の曲">⏮</button>
-        <button
-          className="music-panel__play"
-          onClick={toggle}
-          aria-label={isPlaying ? "一時停止" : "再生"}
-        >
-          {isPlaying ? "⏸" : "▶"}
+        <button onClick={prev} aria-label="前の曲"><FontAwesomeIcon icon={faBackwardStep} /></button>
+        <button className="music-panel__play" onClick={toggle} aria-label={isPlaying ? "一時停止" : "再生"}>
+          <FontAwesomeIcon icon={isPlaying ? faPause : faPlay} fixedWidth />
         </button>
-        <button onClick={next} aria-label="次の曲">⏭</button>
+        <button onClick={next} aria-label="次の曲"><FontAwesomeIcon icon={faForwardStep} /></button>
       </div>
 
       <div className="music-panel__volume">
-        <span>🔈</span>
+        <FontAwesomeIcon icon={faVolumeLow} />
         <input
           type="range"
           min={0}
@@ -75,7 +76,7 @@ export function MusicPlayerPanel() {
           value={volume}
           onChange={(e) => setVolume(Number(e.target.value))}
         />
-        <span>🔊</span>
+        <FontAwesomeIcon icon={faVolumeHigh} />
       </div>
 
       <ul className="music-panel__list">
@@ -86,7 +87,7 @@ export function MusicPlayerPanel() {
               onClick={() => selectTrack(i)}
             >
               <span className="music-panel__list-index">
-                {i === currentIndex && isPlaying ? "♪" : i + 1}
+                {i === currentIndex && isPlaying ? <FontAwesomeIcon icon={faMusic} /> : i + 1}
               </span>
               <span className="music-panel__list-title">{t.title}</span>
               <span className="music-panel__list-artist">{t.artist}</span>
