@@ -81,5 +81,11 @@ export const guideContent = {
 
 export const creditContent = {
   title: "Credit",
-  intro: "本サイト(My Room)の制作に際し、使用させていただいた素材の出典を下記へ記載しています。",
+  intro: "本サイト(My Room)の制作に際し、使用させていただいた素材の出典を下記へ記載しています。\n" +
+    "各素材の著作権はそれぞれの作者に帰属します。\n\n" +
+    "◆ 使用させていただいた素材\n" +
+    "・BGM: 『音楽素材MusMus』様 (https://musmus.main.jp/)\n" +
+    "・フォント: Google Fonts『Anton』(https://fonts.google.com/specimen/Anton)\n" +
+    "・3Dモデル: Sketchfab『Free 3D Models』(https://sketchfab.com/feed) など",
+  
 };
