@@ -15,7 +15,7 @@ export default function App() {
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
       <Canvas
         shadows
-        camera={{ fov: 42, near: 0.1, far: 50 }}
+        camera={{ fov: 42, near: 0.1, far: 250 }}
         dpr={[1, 2]}
         gl={{ antialias: true }}
       >

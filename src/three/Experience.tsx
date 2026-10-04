@@ -4,7 +4,7 @@ import { Furniture } from "./Furniture";
 import { Lighting } from "./Lighting";
 import { CameraRig } from "./CameraRig";
 import { Particles } from "./Particles";
-import { Constellation } from "./Constellation";
+import { StarField } from "./StarField";
 import { useSceneStore } from "../store/useSceneStore";
 
 /** Canvas内部に配置する3Dシーン全体 */
@@ -21,7 +21,7 @@ export function Experience() {
       <Desk />
       <Furniture />
       <Particles />
-      <Constellation />
+      <StarField />
       <CameraRig />
     </>
   );
