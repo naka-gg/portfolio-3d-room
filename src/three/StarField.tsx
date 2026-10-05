@@ -4,27 +4,68 @@ import * as THREE from "three";
 
 /* ================= 調整用パラメータ ================= */
 /** 星の数 */
-const STAR_COUNT = 5000;
+const STAR_COUNT = 10000;
 /** 星が分布する球殻の半径(部屋の中心からの距離) */
 const STAR_RADIUS_MIN = 40;
 const STAR_RADIUS_MAX = 90;
-/** 星座の数 */
-const CONSTELLATION_COUNT = 9;
-/** 星座の線の濃さ(0〜1) */
-const LINE_ALPHA = 0.4;
 /** 星空全体の自転の速さ(rad/秒)。0にすると止まります */
 const SPIN_SPEED = 0.004;
-/** カーソルに合わせて傾く量 */
-const POINTER_TILT = 0.05;
+
+/** 星座の線の濃さ(0〜1) */
+const LINE_ALPHA = 0.6;
+/** 星座の星の大きさ(px) */
+const NODE_SIZE: [number, number] = [4, 6];
+/** 星座1つの大きさ(1 = 画面の高さの半分) */
+const CONSTELLATION_SIZE = 0.12;
+/** 星座までのカメラからの距離(星の分布と同じ「遠方」の距離帯) */
+const CONSTELLATION_DEPTH = 75;
+
+/** 初期視点(CameraRig.tsx の VIEWS.overview と同じ値)。星座の初期位置はこの視点の画面を基準に決める */
+const VIEW_CAMERA = new THREE.Vector3(7.42, 5.84, 8.82);
+const VIEW_TARGET = new THREE.Vector3(0, 1.0, -0.7);
+/** App.tsx の camera fov と同じ値 */
+const CAMERA_FOV_Y = 42;
+/** 想定する画面の横縦比 */
+const SCREEN_ASPECT = 2.2;
 /* ==================================================== */
 
-/** 星座を配置してよい範囲(部屋の背景側に広く取る) */
-const CONSTELLATION_BOUNDS = {
-  min: new THREE.Vector3(-24, -6, -36),
-  max: new THREE.Vector3(24, 18, 6),
-};
-/** 星座を置かない範囲(部屋の周辺) */
-const ROOM_KEEP_OUT = { x: 5, z: 5, yMin: -1, yMax: 6 };
+const VIEW_FORWARD = VIEW_TARGET.clone().sub(VIEW_CAMERA).normalize();
+const VIEW_RIGHT = new THREE.Vector3().crossVectors(VIEW_FORWARD, new THREE.Vector3(0, 1, 0)).normalize();
+const VIEW_UP = new THREE.Vector3().crossVectors(VIEW_RIGHT, VIEW_FORWARD);
+
+/**
+ * 星座の定義(3つ)。
+ * at    : 初期画面上の中心位置(-1〜1)。x: 左-1〜右+1 / y: 下-1〜上+1
+ * stars : 星の位置(中心からの相対。1 = CONSTELLATION_SIZE)
+ * links : 線で結ぶ星の組(starsのインデックス)
+ * 向きは、読み込みのたびに完全ランダムに回転します。
+ */
+interface ConstellationDef {
+  at: [number, number];
+  stars: [number, number][];
+  links: [number, number][];
+}
+
+const CONSTELLATIONS: ConstellationDef[] = [
+  {
+    // ロゴ「My Room」の斜め左下: W字型
+    at: [-0.96, 0.08],
+    stars: [[-1, 0.3], [-0.5, -0.4], [0, 0.2], [0.5, -0.5], [1, 0.4]],
+    links: [[0, 1], [1, 2], [2, 3], [3, 4]],
+  },
+  {
+    // 右上: ひしゃく型
+    at: [0.55, 0.68],
+    stars: [[-1.1, 0.45], [-0.65, 0.3], [-0.2, 0.2], [0.2, 0.05], [0.25, -0.5], [0.9, -0.45], [0.95, 0.1]],
+    links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+  },
+  {
+    // 右下のボタン群の後ろ: 凧型
+    at: [0.84, -0.85],
+    stars: [[0, 0.9], [-0.5, 0.2], [0.5, 0.2], [0, -0.2], [-0.3, -0.9], [0.35, -0.85]],
+    links: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5]],
+  },
+];
 
 const vertexShader = /* glsl */ `
   attribute float aSize;
@@ -51,7 +92,7 @@ const fragmentShader = /* glsl */ `
   varying vec3 vColor;
   void main() {
     float d = length(gl_PointCoord - 0.5);
-    float soft = pow(smoothstep(0.5, 0.0, d), 1.6);
+    float soft = pow(1.0 - smoothstep(0.0, 0.5, d), 1.6);
     float twinkle = 0.8 + 0.2 * sin(uTime * 1.5 + vPhase);
     gl_FragColor = vec4(vColor, soft * vBright * twinkle);
   }
@@ -82,18 +123,9 @@ function randomStarColor(out: Float32Array, index: number) {
   out.set(c, index * 3);
 }
 
-function isInsideKeepOut(p: THREE.Vector3) {
-  return (
-    Math.abs(p.x) < ROOM_KEEP_OUT.x &&
-    Math.abs(p.z) < ROOM_KEEP_OUT.z &&
-    p.y > ROOM_KEEP_OUT.yMin &&
-    p.y < ROOM_KEEP_OUT.yMax
-  );
-}
-
 /**
- * 星空(大量の点の星) + 少数の小さな星座(線で結んだ星)。
- * 部屋を中心に、宇宙空間に浮かんでいるような見た目にします。
+ * 星空(大量の点の星) + 3つの小さな星座。
+ * 星も星座も同じグループに入れ、ゆっくり自転させる。
  */
 export function StarField() {
   const gl = useThree((s) => s.gl);
@@ -114,53 +146,47 @@ export function StarField() {
       stars.positions.set([dir.x, dir.y, dir.z], i * 3);
 
       // 大半は小さく暗い星、ごく少数だけ大きく明るい星
-      const big = Math.random() < 0.08;
+      const big = Math.random() < 0.03;
       stars.sizes[i] = big ? THREE.MathUtils.randFloat(4, 7) : THREE.MathUtils.randFloat(1, 2.4);
       stars.brights[i] = big ? 1 : THREE.MathUtils.randFloat(0.25, 0.9);
       stars.phases[i] = Math.random() * Math.PI * 2;
       randomStarColor(stars.colors, i);
     }
 
-    // ---------- 星座(少数) ----------
+    // ---------- 星座(3つ) ----------
+    // 初期視点の画面上の位置(-1〜1)を、奥行き CONSTELLATION_DEPTH の「ワールド座標」に換算して固定する。
+    const tanY = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV_Y / 2));
+    const tanX = tanY * SCREEN_ASPECT;
     const nodePositions: number[] = [];
     const linePositions: number[] = [];
-    const center = new THREE.Vector3();
 
-    for (let c = 0; c < CONSTELLATION_COUNT; c++) {
-      do {
-        center.set(
-          THREE.MathUtils.randFloat(CONSTELLATION_BOUNDS.min.x, CONSTELLATION_BOUNDS.max.x),
-          THREE.MathUtils.randFloat(CONSTELLATION_BOUNDS.min.y, CONSTELLATION_BOUNDS.max.y),
-          THREE.MathUtils.randFloat(CONSTELLATION_BOUNDS.min.z, CONSTELLATION_BOUNDS.max.z)
-        );
-      } while (isInsideKeepOut(center));
+    CONSTELLATIONS.forEach((c) => {
+      // 向きは読み込みのたびにランダム(画面上で 0〜360° 回転。逆さまになることもある)
+      const angle = Math.random() * Math.PI * 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
 
-      // 遠くにある星座ほど少し大きくして、画面上の見た目の大きさをそろえる
-      const scale = Math.max(1, center.length() / 15);
-      const nodeCount = THREE.MathUtils.randInt(5, 8);
-      const nodes: THREE.Vector3[] = [center.clone()];
-
-      for (let n = 1; n < nodeCount; n++) {
-        const parent = nodes[THREE.MathUtils.randInt(0, nodes.length - 1)];
-        const next = parent
-          .clone()
-          .add(new THREE.Vector3().randomDirection().multiplyScalar(THREE.MathUtils.randFloat(1.0, 2.2) * scale));
-        nodes.push(next);
-        linePositions.push(parent.x, parent.y, parent.z, next.x, next.y, next.z);
-
-        // たまに別の星ともつないで、枝分かれだけでなく輪っかも作る
-        if (nodes.length > 3 && Math.random() < 0.3) {
-          const other = nodes[THREE.MathUtils.randInt(0, nodes.length - 2)];
-          if (other !== parent) linePositions.push(other.x, other.y, other.z, next.x, next.y, next.z);
-        }
-      }
-      nodes.forEach((p) => nodePositions.push(p.x, p.y, p.z));
-    }
+      const points = c.stars.map(([sx, sy]) => {
+        const rx = sx * cos - sy * sin;
+        const ry = sx * sin + sy * cos;
+        const nx = c.at[0] + (rx * CONSTELLATION_SIZE) / SCREEN_ASPECT;
+        const ny = c.at[1] + ry * CONSTELLATION_SIZE;
+        return new THREE.Vector3()
+          .copy(VIEW_CAMERA)
+          .addScaledVector(VIEW_FORWARD, CONSTELLATION_DEPTH)
+          .addScaledVector(VIEW_RIGHT, nx * tanX * CONSTELLATION_DEPTH)
+          .addScaledVector(VIEW_UP, ny * tanY * CONSTELLATION_DEPTH);
+      });
+      points.forEach((p) => nodePositions.push(p.x, p.y, p.z));
+      c.links.forEach(([a, b]) => {
+        linePositions.push(points[a].x, points[a].y, points[a].z, points[b].x, points[b].y, points[b].z);
+      });
+    });
 
     const nodeCount = nodePositions.length / 3;
     const nodes: PointData = {
       positions: new Float32Array(nodePositions),
-      sizes: new Float32Array(nodeCount).map(() => THREE.MathUtils.randFloat(4, 6)),
+      sizes: new Float32Array(nodeCount).map(() => THREE.MathUtils.randFloat(NODE_SIZE[0], NODE_SIZE[1])),
       brights: new Float32Array(nodeCount).fill(1),
       phases: new Float32Array(nodeCount).map(() => Math.random() * Math.PI * 2),
       colors: new Float32Array(nodeCount * 3).fill(1),
@@ -193,18 +219,14 @@ export function StarField() {
     };
   }, []);
 
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.05);
-    data.material.uniforms.uTime.value = state.clock.elapsedTime;
+  useFrame((state) => {
+    const { clock } = state;
+    data.material.uniforms.uTime.value = clock.elapsedTime;
     data.material.uniforms.uPixelRatio.value = gl.getPixelRatio();
 
-    // 星空全体を、ゆっくり自転 + カーソル方向にわずかに傾ける
-    const g = groupRef.current;
-    if (!g) return;
-    const targetY = state.clock.elapsedTime * SPIN_SPEED + state.pointer.x * POINTER_TILT;
-    const targetX = -state.pointer.y * POINTER_TILT;
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 2, dt);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetX, 2, dt);
+    // 星も星座も、同じグループごとゆっくり自転
+    const group = groupRef.current;
+    if (group) group.rotation.y = clock.elapsedTime * SPIN_SPEED;
   });
 
   return (

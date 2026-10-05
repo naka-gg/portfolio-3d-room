@@ -6,6 +6,7 @@ import { InfoPanel } from "./ui/InfoPanel";
 import { LoadingOverlay } from "./ui/LoadingOverlay";
 import { EditPanel } from "./ui/EditPanel";
 import { TitleOverlay } from "./ui/TitleOverlay";
+import { ShootingStarA } from "./ui/ShootingStarA";
 import { useSceneStore } from "./store/useSceneStore";
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
       <HUD />
       <InfoPanel />
       {isEditMode && <EditPanel />}
+      <ShootingStarA />
     </div>
   );
 }

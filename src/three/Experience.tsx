@@ -5,6 +5,7 @@ import { Lighting } from "./Lighting";
 import { CameraRig } from "./CameraRig";
 import { Particles } from "./Particles";
 import { StarField } from "./StarField";
+import { ShootingStarB, ShootingStarC } from "./ShootingStar";
 import { useSceneStore } from "../store/useSceneStore";
 
 /** Canvas内部に配置する3Dシーン全体 */
@@ -22,6 +23,8 @@ export function Experience() {
       <Furniture />
       <Particles />
       <StarField />
+      <ShootingStarB />
+      <ShootingStarC />
       <CameraRig />
     </>
   );
