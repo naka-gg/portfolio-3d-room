@@ -37,7 +37,7 @@ html, body, #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+  background: #d86e22;
   font-family: var(--font-body);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
