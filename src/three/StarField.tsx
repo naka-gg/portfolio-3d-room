@@ -12,7 +12,7 @@ const STAR_RADIUS_MAX = 90;
 const SPIN_SPEED = 0.004;
 
 /** 星座の線の濃さ(0〜1) */
-const LINE_ALPHA = 0.6;
+const LINE_ALPHA = 0.3;
 /** 星座の星の大きさ(px) */
 const NODE_SIZE: [number, number] = [4, 6];
 /** 星座1つの大きさ(1 = 画面の高さの半分) */
