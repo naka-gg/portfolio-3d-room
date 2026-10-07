@@ -170,7 +170,7 @@ function MusicContent() {
       <p>My Room内のBGMを選曲・操作できます。</p>
       <MusicPlayerPanel />
       <p>
-  　　　使用楽曲：<a href="https://nyalpacabgm.com/" target="_blank" rel="noopener noreferrer">にゃるぱかBGM工房</a> 様
+  　　　使用楽曲：<a href="https://moerumusic.com/freebgm" target="_blank" rel="noopener noreferrer">MOERU MUSIC</a> 様
 　　　</p>
     </>
   );
