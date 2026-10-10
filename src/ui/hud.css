@@ -35,7 +35,7 @@
 .hud__back {
   position: absolute;
   z-index: 22;
-  top: 76px;
+  top: 40px;
   right: 32px;
   pointer-events: auto;
   font-family: var(--font-ui);
