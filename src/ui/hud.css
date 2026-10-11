@@ -36,7 +36,7 @@
   position: absolute;
   z-index: 22;
   top: 40px;
-  right: 32px;
+  right: 60px;
   pointer-events: auto;
   font-family: var(--font-ui);
   font-weight: 700;
@@ -96,7 +96,7 @@
   font-size: 18px;
   color: var(--color-ink);
   background: transparent;
-  border: 1px solid var(--color-ink);
+  border: 2px solid var(--color-ink);
   transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .hud__icon-btn:hover {
