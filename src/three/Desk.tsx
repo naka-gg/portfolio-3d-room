@@ -43,17 +43,14 @@ export function Desk() {
   return (
     <group position={DESK_POSITION} rotation={DESK_ROTATION} scale={deskScale}>
       {/* --- L字デスク本体 --- */}
-      <group onClick={handleFurnitureClick}>
         <GltfModel
           path="/models/deskCorner.glb"
           position={layout.desk.position}
           rotation={layout.desk.rotation}
           scale={layout.desk.scale}
         />
-      </group>
 
       {/* --- 椅子 --- */}
-      <group onClick={handleFurnitureClick}>
         <GltfModel
           path="/models/Office Chair.glb"
           position={layout.chair.position}
@@ -61,7 +58,6 @@ export function Desk() {
           scale={layout.chair.scale}
           recolor={{ carpet: "#f1845c" }}
         />
-      </group>
 
       {/* --- PCモニター -> Works --- */}
       <Interactive
