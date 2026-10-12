@@ -26,7 +26,7 @@ export function Desk() {
   const deskScale = useSceneStore((s) => s.deskScale);
   const layout = useSceneStore((s) => s.deskLayout);
 
-  // 部屋全体を見ている間は、デスク/椅子クリックでズームインさせる
+  // 部屋全体を見ている間は、デスク/椅子クリックでズームインさせる（一旦廃止したが念のため残す）
   const handleFurnitureClick = () => {
     if (viewMode === "overview") goToDesk();
   };

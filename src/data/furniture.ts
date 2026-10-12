@@ -199,6 +199,22 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
     defaultScale: 1.8,
   },
   {
+    id: "astronaut",
+    label: "宇宙飛行士",
+    path: "/models/Astronaut.glb",
+    defaultPosition: [-2.6, 0.92, 1.6],
+    defaultRotation: [0, 1.2217, 0],
+    defaultScale: 0.075,
+  },
+  {
+    id: "spaceShuttle",
+    label: "スペースシャトル",
+    path: "/models/Space Shuttle.glb",
+    defaultPosition: [-2.58, 1.14, 2.12],
+    defaultRotation: [0, 1.8326, 0],
+    defaultScale: 0.009,
+  },
+  {
     id: "alarm",
     label: "アラーム",
     path: "/models/Alarm.glb",
