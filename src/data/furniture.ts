@@ -86,7 +86,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "wall_art_01",
     label: "壁画1",
-    path: "/models/Wall Art 01.glb",
+    path: "/models/Wall Art 01_deep_orange.glb",
     defaultPosition: [-2.96, 2, -0.2],
     defaultRotation: [3.1416, -1.5708, 0],
     defaultScale: 0.8,
@@ -94,7 +94,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "wall_art_02",
     label: "壁画2",
-    path: "/models/Wall Art 02.glb",
+    path: "/models/Wall Art 02_deep_orange.glb",
     defaultPosition: [-2.96, 2, 0.4],
     defaultRotation: [3.1416, -1.5708, 0],
     defaultScale: 0.8,
@@ -249,7 +249,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "WindowSlide",
     label: "窓",
-    path: "/models/Window Blinds.glb",
+    path: "/models/Window Blinds3.glb",
     defaultPosition: [-2, 2.4, -2.92],
     defaultRotation: [0, 3.1417, 0],
     defaultScale: 0.65,
@@ -257,7 +257,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "WindowSlide2",
     label: "窓2",
-    path: "/models/Window Blinds2.glb",
+    path: "/models/Window Blinds3.glb",
     defaultPosition: [-0.5, 2.4, -2.92],
     defaultRotation: [0, 3.1417, 0],
     defaultScale: 0.65,
