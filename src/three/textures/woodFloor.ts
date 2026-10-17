@@ -11,10 +11,11 @@ export function createWoodFloorTexture(): THREE.CanvasTexture {
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
 
-  const baseColors = ["#c89f7c", "#c09672", "#cfa683", "#bc9370", "#c59c79"];
+  const baseColors = ["#bc8a67", "#b3815c", "#c3916e", "#af7d58", "#b98763"];
   /**
    白系　 ["#c4bdb8", "#c2bdb9", "#c5c1bd", "#b2aeab", "#b4aeaa"];
    濃茶色 ["#bc8a67", "#b3815c", "#c3916e", "#af7d58", "#b98763"];
+   薄茶色 ["#c89f7c", "#c09672", "#cfa683", "#bc9370", "#c59c79"];
   */
 
   ctx.fillStyle = "#c59c79";
@@ -35,12 +36,12 @@ export function createWoodFloorTexture(): THREE.CanvasTexture {
       ctx.fillRect(x, y, plankWidth, plankHeight);
 
       // 板と板の継ぎ目のライン
-      ctx.strokeStyle = "rgba(78, 47, 24, 0.37)";
+      ctx.strokeStyle = "rgba(92, 58, 30, 0.36)";
       ctx.lineWidth = 2;
       ctx.strokeRect(x + 0.5, y + 0.5, plankWidth - 1, plankHeight - 1);
 
       // 木目の筋(シンプルな曲線)
-      ctx.strokeStyle = "rgba(75, 45, 23, 0.17)";
+      ctx.strokeStyle = "rgba(90, 56, 29, 0.16)";
       ctx.lineWidth = 1;
       for (let g = 0; g < 3; g++) {
         const gy = y + plankHeight * (0.22 + g * 0.28);

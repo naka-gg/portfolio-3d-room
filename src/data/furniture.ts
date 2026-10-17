@@ -70,7 +70,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "guitar",
     label: "ギター",
-    path: "/models/Acoustic Guitar.glb",
+    path: "/models/Acoustic Guitar black_stand.glb",
     defaultPosition: [-2.4, 0, 1.34],
     defaultRotation: [0, 1.5708, 0],
     defaultScale: 0.04,
@@ -249,7 +249,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "WindowSlide",
     label: "窓",
-    path: "/models/Window Blinds3.glb",
+    path: "/models/Window Blinds7.glb",
     defaultPosition: [-2, 2.4, -2.92],
     defaultRotation: [0, 3.1417, 0],
     defaultScale: 0.65,
@@ -257,7 +257,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "WindowSlide2",
     label: "窓2",
-    path: "/models/Window Blinds3.glb",
+    path: "/models/Window Blinds7.glb",
     defaultPosition: [-0.5, 2.4, -2.92],
     defaultRotation: [0, 3.1417, 0],
     defaultScale: 0.65,
@@ -289,7 +289,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "pug",
     label: "犬",
-    path: "/models/Pug.glb",
+    path: "/models/Pug2.glb",
     defaultPosition: [1.94, 0, 1.64],
     defaultRotation: [0, -0.1745, 0],
     defaultScale: 0.22,
