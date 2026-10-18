@@ -1,18 +1,24 @@
 import { useGLTF } from "@react-three/drei";
 import { GltfModel } from "./GltfModel";
 import { FURNITURE_REGISTRY } from "../data/furniture";
-import { useSceneStore } from "../store/useSceneStore";
+import { useSceneStore, type PanelId } from "../store/useSceneStore";
 
-/** クリックすると音楽プレイヤーパネルを開く家具のid一覧(レコードプレーヤー一式) */
-const MUSIC_CLICKABLE_IDS = new Set([
-   "Record player",
-   "Record",
-   "guitarAmp",
-   "guitar",
-   "midi_controller",
-   "mp3_player",
-   "headphone",
- ]);
+/** クリックでパネルを開く家具のid → 開くパネルの対応表 */
+const PANEL_BY_FURNITURE_ID: Record<string, PanelId> = {
+  // 音楽プレイヤー(レコードプレーヤー一式)
+  "Record player": "music",
+  "Record": "music",
+  "guitarAmp": "music",
+  "guitar": "music",
+  "midi_controller": "music",
+  "mp3_player": "music",
+  "headphone": "music",
+  // Guide
+  "wall_corkboard": "guide",
+  // Credit
+  "wall_art_01": "credit",
+  "wall_art_02": "credit",
+};
 
 /**
  * デスク以外の家具・小物をまとめて描画するコンポーネント。
@@ -40,7 +46,8 @@ export function Furniture() {
           />
         );
 
-        if (MUSIC_CLICKABLE_IDS.has(item.id)) {
+        const panelId = PANEL_BY_FURNITURE_ID[item.id];
+        if (panelId) {
           return (
             <group
               key={item.id}
@@ -55,7 +62,7 @@ export function Furniture() {
               }}
               onClick={(e) => {
                 e.stopPropagation();
-                openPanel("music");
+                openPanel(panelId);
               }}
             >
               {model}
