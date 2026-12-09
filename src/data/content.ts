@@ -89,8 +89,8 @@ export const guideContent: {
     "　ノートPC ⇔ Skills",
     "　スマートフォン ⇔ Contact",
     "その他にも、部屋内の下記アイテムが各種項目に連動しています。",
-    "　コルクボード ⇔ Credit",
-    "　ポスター ⇔ Guide",
+    "　コルクボード ⇔ Guide",
+    "　ポスター ⇔ Credit",
     "　楽器、レコード類 ⇔ Music",
   ],
   buttons: [
