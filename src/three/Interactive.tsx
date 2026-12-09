@@ -55,6 +55,8 @@ export function Interactive({
       position={position}
       onPointerOver={(e) => {
         e.stopPropagation();
+        // タッチ操作ではホバー解除(pointerout)が来ず拡大表示が残るため、ホバー演出はマウス等のみ
+        if (e.nativeEvent.pointerType === "touch") return;
         setHovered(true);
         setHovered_(id);
         document.body.style.cursor = "pointer";

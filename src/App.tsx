@@ -14,7 +14,7 @@ export default function App() {
   // const isEditMode = useSceneStore((s) => s.isEditMode);
 
   return (
-    <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
+    <div className="app-root">
       <Canvas
         shadows
         camera={{ fov: 42, near: 0.1, far: 250 }}

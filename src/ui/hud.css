@@ -49,9 +49,11 @@
   transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.hud__back:hover {
-  transform: translateY(-2px);
-  opacity: 0.75;
+@media (hover: hover) {
+  .hud__back:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+  }
 }
 
 /* 夜モード: 右下ボタン群と同じく枠線・文字色を黒→グレーに反転 */
@@ -99,9 +101,15 @@
   border: 2px solid var(--color-ink);
   transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.hud__icon-btn:hover {
-  transform: translateY(-2px);
-  opacity: 0.75;
+@media (hover: hover) {
+  .hud__icon-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+  }
+}
+.hud__icon-btn,
+.hud__back {
+  touch-action: manipulation; /* ダブルタップでの画面拡大を防ぐ */
 }
 .hud__icon-btn.is-active {
   background: color-mix(in srgb, currentColor 15%, transparent);
@@ -124,11 +132,25 @@
   50% { transform: translate(-50%, -6px); }
 }
 
-@media (max-width: 640px) {
-  .hud__brand { top: 16px; left: 16px; padding: 10px 14px; }
-  .hud__brand-name { font-size: 15px; }
-  .hud__back { top: 62px; right: 16px; padding: 10px 16px; font-size: 13px; }
+/* スマホ・タブレット(src/hooks/useMediaQuery.ts の MQ_COMPACT と同じ条件)
+   - 右下ボタン: ホームバー等の安全領域を避けて配置し、指で押しやすい大きさにする
+   - Backボタン: 右上はハンバーガーメニューが使うため、左上(デスク表示中はロゴが消えている位置)へ */
+@media (max-width: 1024px), (max-height: 500px) {
+  .hud__control-bar {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    right: calc(env(safe-area-inset-right, 0px) + 20px);
+    gap: 12px;
+  }
+  .hud__icon-btn { width: 48px; height: 48px; font-size: 19px; }
+  .hud__back {
+    top: calc(env(safe-area-inset-top, 0px) + 20px);
+    left: calc(env(safe-area-inset-left, 0px) + 20px);
+    right: auto;
+    height: 48px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  /* パネル表示中は左上がパネルと重なるため隠す(パネルの×で閉じれば再表示) */
+  .hud[data-panel-open="true"] .hud__back { display: none; }
   .hud__hint { bottom: 20px; font-size: 12px; padding: 8px 16px; }
-  .hud__control-bar { bottom: 16px; right: 16px; gap: 8px; }
-  .hud__icon-btn { width: 38px; height: 38px; font-size: 16px; }
 }

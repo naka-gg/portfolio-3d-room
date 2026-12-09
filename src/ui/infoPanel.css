@@ -61,7 +61,9 @@
   line-height: 1;
   transition: transform 0.15s ease;
 }
-.info-panel__close:hover { transform: rotate(90deg); }
+@media (hover: hover) {
+  .info-panel__close:hover { transform: rotate(90deg); }
+}
 
 .info-panel__header {
   margin-bottom: 20px;
@@ -184,9 +186,11 @@
   color: var(--color-ink);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.work-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-pop);
+@media (hover: hover) {
+  .work-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-pop);
+  }
 }
 .work-card h4 {
   margin: 0 0 6px;
@@ -230,9 +234,11 @@
   color: var(--color-ink);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.contact-row:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-pop);
+@media (hover: hover) {
+  .contact-row:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-pop);
+  }
 }
 .contact-row__label {
   font-weight: 700;
@@ -255,9 +261,64 @@
   gap: 10px;
 }
 
-@media (max-width: 640px) {
-  .info-panel { padding: 32px 22px; }
-  .info-panel__title { font-size: 26px; }
+/* タブレット: 右上のハンバーガーメニューと重ならない幅に収める */
+@media (max-width: 1024px) {
+  .info-panel,
+  .info-panel[data-panel] {
+    width: min(560px, calc(100vw - 96px));
+  }
+}
+
+/* スマホ(src/hooks/useMediaQuery.ts の MQ_PHONE と同じ条件):
+   メニュー選択中はパネルを画面いっぱいに表示する */
+@media (max-width: 767px), (max-height: 500px) {
+  .info-panel__backdrop {
+    z-index: 45; /* ハンバーガーボタン(41)・流れ星(23)より前面 */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .info-panel,
+  .info-panel[data-panel] {
+    width: 100%;
+    height: 100%;
+    background: rgba(233, 124, 15, 0.97);
+    border-right: none;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 28px)
+      calc(env(safe-area-inset-right, 0px) + 22px)
+      calc(env(safe-area-inset-bottom, 0px) + 40px)
+      calc(env(safe-area-inset-left, 0px) + 22px);
+    animation: panel-fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .info-panel__header {
+    padding-right: 56px; /* 閉じるボタンとタイトルが重ならないように */
+  }
+  .info-panel__title { font-size: 28px; }
+  .info-panel__close {
+    position: fixed;
+    z-index: 1;
+    top: calc(env(safe-area-inset-top, 0px) + 20px);
+    right: calc(env(safe-area-inset-right, 0px) + 20px);
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    border: 2px solid var(--color-ink);
+    touch-action: manipulation;
+  }
+  .info-panel__skills {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+  .contact-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
+
+@keyframes panel-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Credit内のMarkdown表示 */

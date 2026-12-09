@@ -19,11 +19,12 @@ export function HUD() {
   const resetCamera = useSceneStore((s) => s.resetCamera);
   const timeOfDay = useSceneStore((s) => s.timeOfDay);
   const overviewZoomT = useSceneStore((s) => s.overviewZoomT);
+  const activePanel = useSceneStore((s) => s.activePanel);
 
   const isCloseZoom = viewMode === "desk" || overviewZoomT >= WHITE_ICON_THRESHOLD;
 
   return (
-    <div className="hud" data-time={timeOfDay}>
+    <div className="hud" data-time={timeOfDay} data-panel-open={activePanel ? "true" : "false"}>
       <div
         className="hud__control-bar"
         data-time={timeOfDay}

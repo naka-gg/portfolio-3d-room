@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { OrbitControls } from "@react-three/drei";
@@ -61,6 +61,43 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
   },
 };
 
+/* ============ 縦長画面(スマホ等)向けのカメラ距離補正 ============ */
+/** 画面の横縦比(幅÷高さ)がこれより縦長になったら、カメラを後ろに下げて部屋の横幅を収める */
+const PORTRAIT_REF_ASPECT = 0.85;
+/** overview(部屋全体)で下げる倍率の上限 */
+const PORTRAIT_MAX_SCALE_OVERVIEW = 1.8;
+/** desk(デスクにズームイン)で下げる倍率の上限 */
+const PORTRAIT_MAX_SCALE_DESK = 1.5;
+
+/** 横縦比に応じて、各ビューのカメラ位置・最大ズームアウト距離を後ろに伸ばしたものを返す */
+function buildViews(aspect: number): Record<ViewMode, ViewConfig> {
+  const base = Math.max(PORTRAIT_REF_ASPECT / aspect, 1);
+  const scaleView = (view: ViewConfig, maxScale: number): ViewConfig => {
+    const k = Math.min(base, maxScale);
+    if (k === 1) return view;
+    const offset = view.camPos.clone().sub(view.target).multiplyScalar(k);
+    return {
+      ...view,
+      camPos: view.target.clone().add(offset),
+      // 最大ズームインの距離はそのまま(スマホでも近くまで寄れるように)
+      maxDistance: view.maxDistance * k,
+    };
+  };
+  return {
+    overview: scaleView(VIEWS.overview, PORTRAIT_MAX_SCALE_OVERVIEW),
+    desk: scaleView(VIEWS.desk, PORTRAIT_MAX_SCALE_DESK),
+  };
+}
+
+function applyLimits(controls: OrbitControlsImpl, view: ViewConfig) {
+  controls.minDistance = view.minDistance;
+  controls.maxDistance = view.maxDistance;
+  controls.minPolarAngle = view.minPolarAngle;
+  controls.maxPolarAngle = view.maxPolarAngle;
+  controls.minAzimuthAngle = view.minAzimuthAngle;
+  controls.maxAzimuthAngle = view.maxAzimuthAngle;
+}
+
 /**
  * 部屋全体(overview) <-> デスク(desk) のカメラ演出を制御。
  * 遷移中はOrbitControlsの制限を一旦解除してカメラをアニメーションさせ、
@@ -75,10 +112,25 @@ export function CameraRig() {
   const transitioning = useRef(true);
   const isFirstRender = useRef(true);
 
+  // 画面の横縦比に合わせて補正したビュー設定(画面回転・リサイズで更新)
+  const aspect = useThree((s) => s.size.width / Math.max(s.size.height, 1));
+  const views = useMemo(() => buildViews(aspect), [aspect]);
+  const viewsRef = useRef(views);
+  useLayoutEffect(() => {
+    viewsRef.current = views;
+  }, [views]);
+
   // 初期位置をセット
   useEffect(() => {
-    camera.position.copy(VIEWS.overview.camPos);
+    camera.position.copy(viewsRef.current.overview.camPos);
   }, [camera]);
+
+  // 画面回転などで補正値が変わったら、遷移中でなければ操作範囲だけ更新する
+  useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls || transitioning.current) return;
+    applyLimits(controls, views[useSceneStore.getState().viewMode]);
+  }, [views]);
 
   useEffect(() => {
     transitioning.current = true;
@@ -100,13 +152,7 @@ export function CameraRig() {
     const handleUserInteractionStart = () => {
       if (!transitioning.current) return;
       transitioning.current = false;
-      const view = VIEWS[viewMode];
-      controls.minDistance = view.minDistance;
-      controls.maxDistance = view.maxDistance;
-      controls.minPolarAngle = view.minPolarAngle;
-      controls.maxPolarAngle = view.maxPolarAngle;
-      controls.minAzimuthAngle = view.minAzimuthAngle;
-      controls.maxAzimuthAngle = view.maxAzimuthAngle;
+      applyLimits(controls, viewsRef.current[viewMode]);
     };
     controls.addEventListener("start", handleUserInteractionStart);
 
@@ -131,18 +177,13 @@ export function CameraRig() {
       return;
     }
     const controls = controlsRef.current;
-    const view = VIEWS.overview;
+    const view = viewsRef.current.overview;
     camera.position.copy(view.camPos);
     if (controls) {
       controls.target.copy(view.target);
       transitioning.current = false;
       controls.enabled = true;
-      controls.minDistance = view.minDistance;
-      controls.maxDistance = view.maxDistance;
-      controls.minPolarAngle = view.minPolarAngle;
-      controls.maxPolarAngle = view.maxPolarAngle;
-      controls.minAzimuthAngle = view.minAzimuthAngle;
-      controls.maxAzimuthAngle = view.maxAzimuthAngle;
+      applyLimits(controls, view);
       controls.update();
     }
   }, [cameraResetToken]);
@@ -151,7 +192,7 @@ export function CameraRig() {
   useFrame((_, delta) => {
     const controls = controlsRef.current;
     if (!controls) return;
-    const view = VIEWS[viewMode];
+    const view = viewsRef.current[viewMode];
 
     if (transitioning.current) {
       const positionSpeedBase = view.transitionSpeedBase ?? 0.0025;
@@ -170,12 +211,7 @@ export function CameraRig() {
         controls.target.copy(view.target);
         transitioning.current = false;
         controls.enabled = true;
-        controls.minDistance = view.minDistance;
-        controls.maxDistance = view.maxDistance;
-        controls.minPolarAngle = view.minPolarAngle;
-        controls.maxPolarAngle = view.maxPolarAngle;
-        controls.minAzimuthAngle = view.minAzimuthAngle;
-        controls.maxAzimuthAngle = view.maxAzimuthAngle;
+        applyLimits(controls, view);
       }
     }
     controls.update();
@@ -183,7 +219,7 @@ export function CameraRig() {
     // overviewモード中のみ、ズーム進行度(0〜1)を算出してストアに反映
    if (viewMode === "overview" && !transitioning.current) {
      const dist = camera.position.distanceTo(controls.target);
-     const { minDistance, maxDistance } = VIEWS.overview;
+     const { minDistance, maxDistance } = viewsRef.current.overview;
      const t = THREE.MathUtils.clamp(
        (maxDistance - dist) / (maxDistance - minDistance),
        0,

@@ -41,6 +41,22 @@ html, body, #root {
   font-family: var(--font-body);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  /* iOSで横向きにした際の文字の自動拡大を防ぐ */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* 画面全体のコンテナ。
+   100vh はiOS Safariではツールバーの裏まで含んだ高さになり、右下のボタンが隠れて押せなくなるため、
+   実際に見えている高さ(dvh)を使う。dvh非対応ブラウザは 100% にフォールバック */
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 button {
