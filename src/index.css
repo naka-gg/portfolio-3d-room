@@ -37,9 +37,7 @@ html, body, #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* 3Dシーンの背景色(昼/夜)。App.tsx が --scene-bg を切り替える。
-     iOS Safariは上下のバーの色をこの背景色から決めるため、シーンと全く同じ色にしておく */
-  background-color: var(--scene-bg, #db6816);
+  background: #db6816;
   font-family: var(--font-body);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
@@ -59,33 +57,7 @@ html, body, #root {
   height: 100%;
   height: 100dvh;
   overflow: hidden;
-  background-color: var(--scene-bg, #db6816);
 }
-
-/* 3Dキャンバスだけは、iOS Safariの上下のバーの裏まで含めた画面全体(lvh)に広げて没入感を出す */
-.app-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
-  /* 画面端に接する固定要素の背景色もバーの色決定に使われるため、透明にせずシーンと同色に */
-  background-color: var(--scene-bg, #db6816);
-}
-
-/* 画面上下の端に置く、シーン背景色と同色の細い帯(App.tsx参照)。
-   Safariが端の要素を判定できるよう、流れ星のcanvas(z-index:23)より前面に置く */
-.edge-tint {
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 24;
-  height: 6px;
-  background-color: var(--scene-bg, #db6816);
-}
-.edge-tint--top { top: 0; }
-.edge-tint--bottom { bottom: 0; }
 
 button {
   font-family: var(--font-ui);
