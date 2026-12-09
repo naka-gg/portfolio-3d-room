@@ -71,6 +71,7 @@ const ROOM_BOUNDS = new THREE.Box3(new THREE.Vector3(-3.15, -0.1, -3.15), new TH
 const PORTRAIT_FIT_RATIO = 0.92;
 /** App.tsx の camera fov と同じ値 */
 const CAMERA_FOV = 42;
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
 /** desk: 横縦比がこれより縦長になったら、カメラを後ろに下げてデスク全体を収める(大きいほど遠くなる) */
 const PORTRAIT_REF_ASPECT_DESK = 1.25;
 /** desk で下げる倍率の上限 */
@@ -87,11 +88,9 @@ function pushBack(view: ViewConfig, k: number): ViewConfig {
   };
 }
 
-/** 現在の向きのまま、box全体が画面内(PORTRAIT_FIT_RATIO の範囲)に収まる最小のカメラ距離を求める */
-function fitDistance(view: ViewConfig, aspect: number, box: THREE.Box3): number {
-  const cam = new THREE.PerspectiveCamera(CAMERA_FOV, aspect, 0.1, 1000);
-  const dir = view.camPos.clone().sub(view.target).normalize();
-  const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(
+/** box の8つの角 */
+function boxCorners(box: THREE.Box3): THREE.Vector3[] {
+  return [0, 1, 2, 3, 4, 5, 6, 7].map(
     (i) =>
       new THREE.Vector3(
         i & 1 ? box.max.x : box.min.x,
@@ -99,15 +98,37 @@ function fitDistance(view: ViewConfig, aspect: number, box: THREE.Box3): number 
         i & 4 ? box.max.z : box.min.z
       )
   );
+}
+
+/** カメラを注視点から距離 d に置いたとき、box が画面上(-1〜1)のどの範囲に映るか */
+function projectBox(view: ViewConfig, aspect: number, corners: THREE.Vector3[], d: number) {
+  const cam = new THREE.PerspectiveCamera(CAMERA_FOV, aspect, 0.1, 1000);
+  const dir = view.camPos.clone().sub(view.target).normalize();
+  cam.position.copy(view.target).addScaledVector(dir, d);
+  cam.lookAt(view.target);
+  cam.updateMatrixWorld();
   const p = new THREE.Vector3();
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, behind = false;
+  corners.forEach((c) => {
+    p.copy(c).project(cam);
+    if (p.z >= 1) behind = true;
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+  });
+  return { minX, maxX, minY, maxY, behind };
+}
+
+/** 現在の向きのまま、box全体が画面内(PORTRAIT_FIT_RATIO の範囲)に収まる最小のカメラ距離を求める */
+function fitDistance(view: ViewConfig, aspect: number, corners: THREE.Vector3[]): number {
   const fits = (d: number) => {
-    cam.position.copy(view.target).addScaledVector(dir, d);
-    cam.lookAt(view.target);
-    cam.updateMatrixWorld();
-    return corners.every((c) => {
-      p.copy(c).project(cam);
-      return p.z < 1 && Math.abs(p.x) <= PORTRAIT_FIT_RATIO && Math.abs(p.y) <= PORTRAIT_FIT_RATIO;
-    });
+    const r = projectBox(view, aspect, corners, d);
+    return (
+      !r.behind &&
+      Math.max(-r.minX, r.maxX) <= PORTRAIT_FIT_RATIO &&
+      Math.max(-r.minY, r.maxY) <= PORTRAIT_FIT_RATIO
+    );
   };
   // 距離を二分探索
   let lo = 1;
@@ -120,13 +141,41 @@ function fitDistance(view: ViewConfig, aspect: number, box: THREE.Box3): number 
   return hi;
 }
 
+/**
+ * 縦長画面用: 部屋全体が収まる距離までカメラを下げ、さらに部屋の左右の余白が均等になるよう
+ * カメラと注視点を一緒に横へずらす(見下ろす角度・向きは変えない)。
+ * 横にずらすと収まる距離も変わるため、「距離を合わせる→左右を揃える」を数回繰り返して収束させる。
+ */
+function fitAndCenter(base: ViewConfig, aspect: number, box: THREE.Box3): ViewConfig {
+  const corners = boxCorners(box);
+  const baseDist = base.camPos.distanceTo(base.target);
+  const dir = base.camPos.clone().sub(base.target).normalize();
+  const right = new THREE.Vector3().crossVectors(dir.clone().negate(), WORLD_UP).normalize();
+  const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
+
+  let target = base.target.clone();
+  let d = baseDist;
+  for (let i = 0; i < 6; i++) {
+    const view = { ...base, target, camPos: target.clone().addScaledVector(dir, baseDist) };
+    d = fitDistance(view, aspect, corners);
+    const r = projectBox(view, aspect, corners, d);
+    // 画面上で部屋の中心が左右どちらにずれているか(-1〜1)を、注視点の奥行きでの横幅に換算してずらす
+    const offsetX = (r.minX + r.maxX) / 2;
+    const halfWidth = d * tanHalfFov * aspect;
+    target = target.clone().addScaledVector(right, offsetX * halfWidth);
+  }
+  const view = { ...base, target, camPos: target.clone().addScaledVector(dir, baseDist) };
+  d = fitDistance(view, aspect, corners);
+  return {
+    ...view,
+    camPos: target.clone().addScaledVector(dir, d),
+    maxDistance: base.maxDistance * Math.max(d / baseDist, 1),
+  };
+}
+
 /** 横縦比に応じて補正した各ビューの設定を返す(横長のPC画面では元の値のまま) */
 function buildViews(aspect: number): Record<ViewMode, ViewConfig> {
-  let overview = VIEWS.overview;
-  if (aspect < 1) {
-    const baseDist = overview.camPos.distanceTo(overview.target);
-    overview = pushBack(overview, fitDistance(overview, aspect, ROOM_BOUNDS) / baseDist);
-  }
+  const overview = aspect < 1 ? fitAndCenter(VIEWS.overview, aspect, ROOM_BOUNDS) : VIEWS.overview;
   const kDesk = Math.min(Math.max(PORTRAIT_REF_ASPECT_DESK / aspect, 1), PORTRAIT_MAX_SCALE_DESK);
 
   return {

@@ -38,6 +38,11 @@ export default function App() {
         </Canvas>
       </div>
 
+      {/* iOS Safari(26〜)は、画面の上端・下端にある固定要素の背景色を見てバーの色を決めるため、
+          シーンと同色の細い帯を上下の端に置いておく(3Dのcanvasは色を判定できず無視されるため) */}
+      <div className="edge-tint edge-tint--top" aria-hidden="true" />
+      <div className="edge-tint edge-tint--bottom" aria-hidden="true" />
+
       <LoadingOverlay />
       <TitleOverlay />
       <HUD />

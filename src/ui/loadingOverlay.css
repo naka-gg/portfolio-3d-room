@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #db6816;
+  background: var(--scene-bg, #db6816);
 }
 .loading-overlay__card {
   display: flex;

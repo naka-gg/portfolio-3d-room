@@ -74,6 +74,19 @@ html, body, #root {
   background-color: var(--scene-bg, #db6816);
 }
 
+/* 画面上下の端に置く、シーン背景色と同色の細い帯(App.tsx参照)。
+   Safariが端の要素を判定できるよう、流れ星のcanvas(z-index:23)より前面に置く */
+.edge-tint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 24;
+  height: 6px;
+  background-color: var(--scene-bg, #db6816);
+}
+.edge-tint--top { top: 0; }
+.edge-tint--bottom { bottom: 0; }
+
 button {
   font-family: var(--font-ui);
   cursor: pointer;
