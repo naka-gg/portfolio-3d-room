@@ -50,7 +50,7 @@ export const works: WorkItem[] = [
     title: "My Room",
     description: "React Three Fiberを用いたインタラクティブなポートフォリオ紹介サイト。",
     tags: ["React Three Fiber", "Three.js"],
-    url: "https://example.com",
+    url: "https://naka-gg-room.vercel.app/",
   },
   {
     title: "mogmon",

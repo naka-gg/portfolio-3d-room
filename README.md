@@ -3,7 +3,7 @@
 3Dの部屋を舞台にした、インタラクティブなポートフォリオサイトです。
 部屋の中を見回し、デスクや小物をクリックすると、自己紹介・制作物・スキル・連絡先などの情報が表示されます。
 
-**🔗 Demo:** https://xxxx.vercel.app <!-- デプロイ後にURLを差し替え -->
+**🔗 Demo:** https://naka-gg-room.vercel.app/
 
 <!-- スクリーンショットを追加する場合: ![My Room](docs/screenshot.png) -->
 
