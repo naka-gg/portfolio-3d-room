@@ -61,31 +61,61 @@ const VIEWS: Record<ViewMode, ViewConfig> = {
   },
 };
 
-/* ============ 縦長画面(スマホ等)向けのカメラ距離補正 ============ */
-/** 画面の横縦比(幅÷高さ)がこれより縦長になったら、カメラを後ろに下げて部屋の横幅を収める */
+/* ============ 縦長画面(スマホ等)向けのカメラ補正 ============ */
+/** overview: 画面の横縦比(幅÷高さ)がこれより縦長になったら、カメラを後ろに下げて部屋の横幅を収める */
 const PORTRAIT_REF_ASPECT = 0.85;
-/** overview(部屋全体)で下げる倍率の上限 */
+/** overview で下げる倍率の上限 */
 const PORTRAIT_MAX_SCALE_OVERVIEW = 1.8;
-/** desk(デスクにズームイン)で下げる倍率の上限 */
-const PORTRAIT_MAX_SCALE_DESK = 1.5;
+/** desk: 横縦比がこれより縦長になったら、カメラを後ろに下げてデスク全体を収める(大きいほど遠くなる) */
+const PORTRAIT_REF_ASPECT_DESK = 1.25;
+/** desk で下げる倍率の上限 */
+const PORTRAIT_MAX_SCALE_DESK = 2.4;
+/**
+ * 縦長画面のoverviewで、画面の左右中央に来るようにする点(部屋の奥の角)。
+ * 奥の2枚の壁(x=-3.05 / z=-3.05)の内側の角。
+ */
+const PORTRAIT_CENTER_POINT = new THREE.Vector3(-2.98, 2, -2.98);
 
-/** 横縦比に応じて、各ビューのカメラ位置・最大ズームアウト距離を後ろに伸ばしたものを返す */
-function buildViews(aspect: number): Record<ViewMode, ViewConfig> {
-  const base = Math.max(PORTRAIT_REF_ASPECT / aspect, 1);
-  const scaleView = (view: ViewConfig, maxScale: number): ViewConfig => {
-    const k = Math.min(base, maxScale);
-    if (k === 1) return view;
-    const offset = view.camPos.clone().sub(view.target).multiplyScalar(k);
-    return {
-      ...view,
-      camPos: view.target.clone().add(offset),
-      // 最大ズームインの距離はそのまま(スマホでも近くまで寄れるように)
-      maxDistance: view.maxDistance * k,
-    };
-  };
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+/** カメラ位置を、注視点からの距離だけ k 倍に伸ばす(最大ズームインの距離はそのまま) */
+function pushBack(view: ViewConfig, k: number): ViewConfig {
+  if (k <= 1) return view;
+  const offset = view.camPos.clone().sub(view.target).multiplyScalar(k);
   return {
-    overview: scaleView(VIEWS.overview, PORTRAIT_MAX_SCALE_OVERVIEW),
-    desk: scaleView(VIEWS.desk, PORTRAIT_MAX_SCALE_DESK),
+    ...view,
+    camPos: view.target.clone().add(offset),
+    maxDistance: view.maxDistance * k,
+  };
+}
+
+/**
+ * カメラと注視点を一緒に水平方向へずらし、point が画面の左右中央に来るようにする。
+ * (カメラの右方向成分だけを打ち消すので、見下ろす角度や距離は変わらない)
+ */
+function centerHorizontallyOn(view: ViewConfig, point: THREE.Vector3): ViewConfig {
+  const forward = view.target.clone().sub(view.camPos);
+  const right = new THREE.Vector3().crossVectors(forward, WORLD_UP).normalize();
+  const shift = right.multiplyScalar(point.clone().sub(view.target).dot(right));
+  return {
+    ...view,
+    camPos: view.camPos.clone().add(shift),
+    target: view.target.clone().add(shift),
+  };
+}
+
+/** 横縦比に応じて補正した各ビューの設定を返す(横長のPC画面では元の値のまま) */
+function buildViews(aspect: number): Record<ViewMode, ViewConfig> {
+  const isPortrait = aspect < 1;
+  const kOverview = Math.min(Math.max(PORTRAIT_REF_ASPECT / aspect, 1), PORTRAIT_MAX_SCALE_OVERVIEW);
+  const kDesk = Math.min(Math.max(PORTRAIT_REF_ASPECT_DESK / aspect, 1), PORTRAIT_MAX_SCALE_DESK);
+
+  let overview = pushBack(VIEWS.overview, kOverview);
+  if (isPortrait) overview = centerHorizontallyOn(overview, PORTRAIT_CENTER_POINT);
+
+  return {
+    overview,
+    desk: pushBack(VIEWS.desk, kDesk),
   };
 }
 

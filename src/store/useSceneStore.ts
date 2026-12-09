@@ -14,6 +14,12 @@ export type PanelId = "about" | "skills" | "works" | "contact" | "guide" | "cred
 /** 部屋の時間帯(照明プリセット) */
 export type TimeOfDay = "day" | "night";
 
+/** 部屋の領域外(Canvas背景)の色。昼は天井照明と同じオレンジ、夜は暗い色 */
+export const SCENE_BG: Record<TimeOfDay, string> = {
+  day: "#db6816",
+  night: "#2b2927",
+};
+
 /** デスク周りに配置している各素材の識別子 */
 export type DeskItemKey =
   | "desk"
