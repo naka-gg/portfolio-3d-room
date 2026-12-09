@@ -18,8 +18,7 @@ export default function App() {
   // (iOS Safariでは、ページ背景色や theme-color がバーの色として使われるため)
   useEffect(() => {
     const color = SCENE_BG[timeOfDay];
-    document.documentElement.style.backgroundColor = color;
-    document.body.style.backgroundColor = color;
+    document.documentElement.style.setProperty("--scene-bg", color);
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
   }, [timeOfDay]);
 
