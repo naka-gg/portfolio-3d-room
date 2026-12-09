@@ -3,6 +3,8 @@ import { aboutMe, skillList, works, contactLinks, guideContent, creditContent } 
 import { MusicPlayerPanel } from "./MusicPlayerPanel";
 import "./infoPanel.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 
 export function InfoPanel() {
   const activePanel = useSceneStore((s) => s.activePanel);
@@ -43,7 +45,7 @@ function AboutContent() {
       <PanelHeader title="About Me" />
       <p className="info-panel__intro">{aboutMe.intro}</p>
 
-      <h3 className="info-panel__section-title">経歴</h3>
+      {/* <h3 className="info-panel__section-title">経歴</h3>
       <ul className="info-panel__timeline">
         {aboutMe.history.map((h) => (
           <li key={h.period}>
@@ -58,7 +60,7 @@ function AboutContent() {
         {aboutMe.strengths.map((s) => (
           <li key={s}>{s}</li>
         ))}
-      </ul>
+      </ul> */}
     </>
   );
 }
@@ -69,14 +71,9 @@ function SkillsContent() {
       <PanelHeader title="Skills" />
       <div className="info-panel__skills">
         {skillList.map((s) => (
-          <div key={s.name} className="skill-bar">
-            <div className="skill-bar__label">
-              <span>{s.name}</span>
-              <span>{s.level}%</span>
-            </div>
-            <div className="skill-bar__track">
-              <div className="skill-bar__fill" style={{ width: `${s.level}%` }} />
-            </div>
+          <div key={s.name} className="skill-item">
+            <FontAwesomeIcon icon={s.icon} className="skill-item__icon" fixedWidth />
+            <span className="skill-item__name">{s.name}</span>
           </div>
         ))}
       </div>
@@ -133,14 +130,23 @@ function GuideContent() {
       <PanelHeader title={guideContent.title} />
       <p className="info-panel__intro">{guideContent.intro}</p>
 
-      <h3 className="info-panel__section-title">使い方</h3>
+      <h3 className="info-panel__section-title">▼使い方</h3>
       <ul className="info-panel__list">
-        {guideContent.usage.map((u) => (
-          <li key={u}>{u}</li>
-        ))}
+        {guideContent.usage.map((u) => {
+          // 文頭が空白（全角・半角）の項目は小項目として扱う
+          const isSub = /^[\s　]/.test(u);
+          return (
+            <li
+              key={u}
+              className={isSub ? "info-panel__list-item--sub" : "info-panel__list-item--main"}
+            >
+              {u.replace(/^[\s　]+/, "")}
+            </li>
+          );
+        })}
       </ul>
 
-      <h3 className="info-panel__section-title">画面右下のボタン</h3>
+      <h3 className="info-panel__section-title">▼画面右下のボタン</h3>
       <ul className="info-panel__list info-panel__icon-list">
         {guideContent.buttons.map((b) => (
           <li key={b.text}>
@@ -153,15 +159,34 @@ function GuideContent() {
   );
 }
 
+
 function CreditContent() {
   return (
     <>
       <PanelHeader title={creditContent.title} />
-      <p className="info-panel__intro">{creditContent.intro}</p>
-      <h3 className="info-panel__section-title"></h3>
+
+      <div className="info-panel__intro credit-content">
+        <ReactMarkdown
+          remarkPlugins={[remarkBreaks]}
+          components={{
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {children}
+              </a>
+            ),
+          }}
+        >
+          {creditContent.intro}
+        </ReactMarkdown>
+      </div>
     </>
   );
 }
+
 
 function MusicContent() {
   return (

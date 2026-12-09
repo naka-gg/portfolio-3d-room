@@ -1,10 +1,46 @@
 # My Room — 3D Interactive Portfolio
 
-React / TypeScript / React Three Fiber (Three.js) で作られた、3Dの部屋を舞台にしたポートフォリオサイトです。
-部屋全体を見渡す状態から、デスクをクリックしてズームイン → デスク上のアイテムをクリックすると
-自己紹介・スキル・実績・連絡先の各情報が表示されます。
+3Dの部屋を舞台にした、インタラクティブなポートフォリオサイトです。
+部屋の中を見回し、デスクや小物をクリックすると、自己紹介・制作物・スキル・連絡先などの情報が表示されます。
 
-## 1. セットアップ
+**🔗 Demo:** https://xxxx.vercel.app <!-- デプロイ後にURLを差し替え -->
+
+<!-- スクリーンショットを追加する場合: ![My Room](docs/screenshot.png) -->
+
+## 主な機能
+
+- **3Dの部屋の探索**：マウスのドラッグとホイールで、部屋の中を見回したりズームしたりできます
+- **デスクへの自動ズームイン**：デスク上のアイテムをクリックすると、カメラがデスクに寄ります
+- **アイテムと情報パネルの連動**
+
+  | 部屋のアイテム | 表示されるパネル |
+  | --- | --- |
+  | 書類 | About Me |
+  | PCモニター | Works |
+  | ノートPC | Skills |
+  | スマートフォン | Contact |
+  | コルクボード | Credit |
+  | ポスター | Guide |
+  | 楽器・レコード類 | Music |
+
+- **昼/夜モードの切り替え**：照明が切り替わり、夜には星空と流れ星を楽しめます
+- **BGM・音楽プレイヤー**：BGMの再生/停止ができ、プレイリストから曲を選べます
+- **視点のリセット**：ボタン1つで初期視点に戻れます
+
+## 使用技術
+
+| 分類 | 技術 |
+| --- | --- |
+| フレームワーク | React 19 / TypeScript |
+| 3D | Three.js / React Three Fiber / @react-three/drei |
+| 状態管理 | Zustand |
+| ビルド | Vite |
+| その他 | Font Awesome / react-markdown / oxlint |
+| ホスティング | Vercel |
+
+## セットアップ
+
+Node.js 20.19 以上（または 22.12 以上）が必要です（Vite 8 の動作要件）。
 
 ```bash
 # 依存関係をインストール
@@ -13,180 +49,174 @@ npm install
 # 開発サーバーを起動 (http://localhost:5173)
 npm run dev
 
-# 本番ビルド
+# 本番ビルド (dist/ に出力)
 npm run build
 
-# ビルド後のプレビュー
+# ビルド結果をローカルで確認
 npm run preview
+
+# Lint
+npm run lint
 ```
 
-Node.js 18 以上を推奨します。
-
-## 2. 現在の状態について（重要）
-
-デスク一式（L字デスク・椅子・モニター・キーボード・マウス・ノートPC・スマホ・書類）は、
-いただいた実際の `.glb` モデル（`public/models/`）を読み込んで配置しています。
-部屋の床・壁・窓・天井照明などは、引き続きThree.jsのプリミティブ形状で構成したシンプルな
-プレースホルダーです。
-
-### 配置座標の調整について(重要)
-
-モデルの実寸(バウンディングボックス)をもとに初期配置していますが、**モデルの
-どちらが「正面」かはコードから判別できないため、あくまで最初の目安値**です。
-向きや位置がおかしい場合は、下記の「配置調整モード」を使って画面上で直接
-調整するのが一番早くて確実です。
-
-### 配置調整モードについて(重要・おすすめ)
-
-画面左上の「🛠 配置調整」ボタンを押すと、デスク上の各素材（デスク本体・椅子・
-モニター・キーボード・マウス・書類・ノートPC・スマホ）の位置・回転・大きさを、
-コードを直接書き換えずにスライダーでその場調整できるパネルが開きます。
-
-1. パネル上部のタブで動かしたい素材を選ぶ
-2. 位置(X/Y/Z)・回転(度)・その素材だけの倍率のスライダーで調整
-3. 気に入ったら「コードをコピー」を押す
-4. コピーされた内容を `src/store/useSceneStore.ts` の
-   `DEFAULT_DESK_LAYOUT` と `DEFAULT_DESK_SCALE` にそのまま貼り替える
-
-これで、次回起動時からその配置がデフォルトになります。
-「初期値に戻す」でいつでもやり直せます。
-
-
-
-## 3. 実際の3Dモデルに差し替える手順
-
-1. Kenney等からダウンロードした `.glb` / `.gltf` ファイルを `public/models/` に配置
-   （例: `public/models/desk.glb`）
-2. `@react-three/drei` の `useGLTF` でモデルを読み込みます。
-
-```tsx
-// 例: src/three/Desk.tsx の一部を置き換える場合
-import { useGLTF } from "@react-three/drei";
-
-function DeskModel() {
-  const { scene } = useGLTF("/models/desk.glb");
-  return <primitive object={scene} scale={0.5} />;
-}
-
-useGLTF.preload("/models/desk.glb");
-```
-
-3. 既存の `<mesh>` ブロックを `<DeskModel />` のようなコンポーネントに置き換えるだけでOKです。
-   `Interactive` コンポーネントでラップしている部分（クリック判定・ホバー演出）はそのまま使えます。
-4. モデルの向き・サイズが合わない場合は `position` / `rotation` / `scale` を調整してください。
-5. GLTFの階層内にある特定パーツだけをクリック可能にしたい場合は、Blender等で該当メッシュに
-   わかりやすい名前（例: `Screen`, `Document`）を付けておくと、`scene.getObjectByName()` で
-   参照でき、ワンオブジェクト単位でのInteractive化がしやすくなります。
-
-## 3.5. デスク以外の家具・小物を追加する方法
-
-ベッドやキャビネットなど、デスク周り以外の家具は `src/data/furniture.ts` の
-`FURNITURE_REGISTRY` という配列で一元管理しています。新しい `.glb` を
-追加したいときは、**このファイルを編集するだけ**で反映されます。
-
-1. モデルファイルを `public/models/` に置く（例: `public/models/bookshelf.glb`）
-2. `src/data/furniture.ts` の `FURNITURE_REGISTRY` 配列に1件追加する
-
-```ts
-export const FURNITURE_REGISTRY: FurnitureConfig[] = [
-  // ...既存のbed, cabinet, lampはそのまま...
-  {
-    id: "bookshelf",              // 好きな一意な文字列
-    label: "本棚",                 // 配置調整モードのタブに出る名前
-    path: "/models/bookshelf.glb",
-    defaultPosition: [0, 0, 0],   // 最初はざっくりでOK
-    defaultRotation: [0, 0, 0],
-    defaultScale: 1,
-  },
-];
-```
-
-3. `npm run dev` で確認し、画面左上の「🛠 配置調整」→「その他の家具」タブに
-   自動的に追加されているので、そこで位置・回転・大きさを調整する
-4. 決まったら「コードをコピー」→ `FURNITURE_REGISTRY` を丸ごと置き換え
-
-この登録だけで、3Dシーンへの描画・配置調整モードでの調整対象への追加が
-自動的に行われます（`Furniture.tsx` や `EditPanel.tsx` 自体は触らなくてOK）。
-
-デスク上のクリックして情報パネルを開くタイプの素材（書類・PC・スマホなど）を
-追加したい場合は、`src/three/Desk.tsx` と `src/store/useSceneStore.ts` の
-`DeskItemKey` / `DEFAULT_DESK_LAYOUT` の方に手を加える形になります
-（クリック判定・情報パネルとのひも付けが必要なため、デスク以外の家具より
-一手間増えます）。
-
-## 4. コンテンツ（文章）の編集
-
-すべてのテキストは `src/data/content.ts` にまとまっています。ここを書き換えるだけで、
-自己紹介・経歴・強み・スキル一覧・実績・連絡先リンクがサイト全体に反映されます。
+## ディレクトリ構成
 
 ```
-src/data/content.ts
-├─ aboutMe        … 📄 書類 → About Me パネルの内容
-├─ skillList      … 💻 PC   → Skills パネルの内容
-├─ works          … 📚 本   → Works パネルの内容
-└─ contactLinks   … 📱 スマホ → GitHub/SNS/Contact パネルの内容
-```
-
-## 5. プロジェクト構成
-
-```
+public/
+├─ models/                  … 3Dモデル(.glb)・発光用マスク画像
+└─ audio/                   … BGM音源(.mp3)
 src/
-├─ App.tsx                  … Canvas とUIオーバーレイの組み立て
+├─ App.tsx                  … Canvas と UI オーバーレイの組み立て
 ├─ main.tsx                 … エントリーポイント
 ├─ index.css                … デザイントークン(配色・フォント等)
-├─ store/
-│  └─ useSceneStore.ts      … 画面状態(overview/desk, 開いているパネル)をZustandで管理
 ├─ data/
-│  └─ content.ts            … ポートフォリオの文章データ(ここを編集)
+│  ├─ content.ts            … 各パネルの文章(About/Skills/Works/Contact/Guide/Credit)
+│  ├─ furniture.ts          … デスク以外の家具・小物の登録と配置
+│  ├─ music.ts              … 音楽プレイヤーのプレイリスト
+│  └─ materialTheme.ts      … マテリアルの配色テーマ
+├─ store/
+│  ├─ useSceneStore.ts      … 視点・開いているパネル・昼夜・デスク配置などの状態
+│  └─ useMusicStore.ts      … 音楽再生の状態
 ├─ three/
 │  ├─ Experience.tsx        … 3Dシーン全体の組み立て
-│  ├─ Room.tsx               … 床・壁・窓・植物・棚などの部屋シェル
-│  ├─ Desk.tsx                … デスク・椅子・クリック可能なオブジェクト
-│  ├─ Interactive.tsx         … クリック可能オブジェクトの共通ラッパー(ホバー演出・リング表示)
-│  ├─ CameraRig.tsx           … overview⇄deskのカメラズーム演出 + OrbitControls制御
-│  ├─ Lighting.tsx            … ライティング
-│  └─ Particles.tsx           … 浮遊する光の粒(雰囲気演出)
+│  ├─ Room.tsx              … 床・壁などの部屋の外枠
+│  ├─ Desk.tsx              … デスク一式とクリック可能なアイテム
+│  ├─ Furniture.tsx         … furniture.ts に登録した家具の描画
+│  ├─ GltfModel.tsx         … .glb 読み込みの共通コンポーネント
+│  ├─ Interactive.tsx       … クリック可能なオブジェクトの共通ラッパー(ホバー演出)
+│  ├─ CameraRig.tsx         … 部屋全体 ⇄ デスク のカメラ移動と操作制御
+│  ├─ Lighting.tsx          … 昼/夜の照明
+│  ├─ StarField.tsx / ShootingStar.tsx / Particles.tsx … 星空・流れ星・光の粒の演出
+│  └─ textures/             … 床のテクスチャ生成
 └─ ui/
-   ├─ HUD.tsx / hud.css               … 名前・肩書き・戻るボタン・ヒント表示
-   ├─ InfoPanel.tsx / infoPanel.css   … About/Skills/Works/Contactの情報パネル
-   └─ LoadingOverlay.tsx / loadingOverlay.css … アセット読み込み中の表示
+   ├─ HUD.tsx               … 操作ボタン(視点リセット・昼夜切替・BGM)と戻るボタン
+   ├─ TitleOverlay.tsx      … タイトルと画面上のナビゲーション
+   ├─ InfoPanel.tsx         … 各情報パネル
+   ├─ MusicPlayerPanel.tsx  … 音楽プレイヤー
+   ├─ LoadingOverlay.tsx    … 読み込み中の表示
+   └─ EditPanel.tsx         … 配置調整モード(開発用・本番では無効)
 ```
 
-## 6. カメラ・視点操作の仕様
+## カスタマイズ
 
-- **overview（初期状態）**: 部屋全体を見渡せる視点。マウスドラッグで一定範囲内を見回せます（`CameraRig.tsx`の`VIEWS.overview`）。
-- デスクまたは椅子をクリックすると、`desk` モードに遷移し、カメラが自動でデスク上にズームインします。
-- **desk（ズーム状態）**: マウスドラッグで机の上を狭い範囲で見回せます。書類・PC・本・スマホをクリックすると対応する情報パネルが右からスライドインします。
-- 画面右上の「← 部屋にもどる」ボタンで overview に戻れます。
-- カメラの位置・見る範囲・ズーム制限は `src/three/CameraRig.tsx` の `VIEWS` オブジェクトで調整できます。
+### 文章を編集する
 
-## 7. デザインについて
+表示する文章はすべて [src/data/content.ts](src/data/content.ts) にまとめてあり、このファイルを書き換えるとサイト全体に反映されます。
 
-「かわいい・シンプルなローポリ」をテーマに、以下のトークンで統一しています（`src/index.css`）。
+| データ | 内容 |
+| --- | --- |
+| `aboutMe` | About Me |
+| `skillList` | Skills |
+| `works` | Works |
+| `contactLinks` | Contact |
+| `guideContent` | Guide |
+| `creditContent` | Credit |
 
-- カラー: クリーム背景 + コーラル(`#ff8c69`)・ミント(`#7fd1ae`)・スカイブルー(`#8ecae6`)のアクセント
-- フォント: 見出し = `Baloo 2`（丸ゴシック調で親しみやすい）、UI = `Quicksand`、本文 = `Inter`
-- 3Dオブジェクトは `flatShading` を有効にし、`icosahedronGeometry` などファセットの効いたジオメトリを使うことで
-  ローポリらしい質感を表現しています。
+### 家具・小物を追加する
 
-## 8. デプロイ
+1. `.glb` ファイルを `public/models/` に置きます
+2. [src/data/furniture.ts](src/data/furniture.ts) の `FURNITURE_REGISTRY` に1件追加します
 
-Vercel / Netlify いずれも `npm run build` の成果物 (`dist/`) をそのままデプロイ可能です。
-
-```bash
-npm i -g vercel
-vercel
+```ts
+{
+  id: "bookshelf",               // 一意なID
+  label: "本棚",                  // 配置調整モードのタブに表示される名前
+  path: "/models/bookshelf.glb",
+  defaultPosition: [0, 0, 0],
+  defaultRotation: [0, 0, 0],
+  defaultScale: 1,
+},
 ```
 
-## 9. 参考にしたサイト
+登録するだけで、シーンに描画され、配置調整モードでも調整できるようになります。
 
-- https://filbert-fernandes-portfolio.vercel.app/
-- https://my-room-in-3d.vercel.app/
+### 曲を追加する
 
-## 10. 今後の改善アイデア
+音源を `public/audio/` に置き、[src/data/music.ts](src/data/music.ts) の `MUSIC_TRACKS` に1件追加します。
 
-- Kenney等の実素材への差し替え（本README 3章参照）
-- モバイル向けのタッチ操作最適化（ピンチズーム、タップでの視点固定など）
-- ページロード時のカメラフライインアニメーション
-- デスク以外の家具（本棚・ベッドなど）へのインタラクション追加
-- `React.lazy` + `Suspense` によるコード分割（現状バンドルサイズがやや大きいため）
+### 配置調整モード（開発用）
+
+家具の位置・回転・大きさを、画面上のスライダーで調整できるモードです。
+本番では無効にしているため、使うときは [src/App.tsx](src/App.tsx) と [src/ui/HUD.tsx](src/ui/HUD.tsx) のコメントアウトを外してください。
+調整が終わったら「コードをコピー」を押し、出力された内容を `useSceneStore.ts` または `furniture.ts` の初期値に貼り付けます。
+
+## デプロイ
+
+Vercel で公開しています。`main` ブランチにプッシュすると自動でデプロイされます。
+
+| 設定 | 値 |
+| --- | --- |
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+## 参考にしたサイト
+
+- [Filbert Fernandes Portfolio](https://filbert-fernandes-portfolio.vercel.app/)
+- [My Room in 3D](https://my-room-in-3d.vercel.app/)
+
+## クレジット
+
+本サイトでは、以下の素材を使用しています。各素材の著作権は、それぞれの作者に帰属します。
+
+### BGM
+
+| 曲名 | アーティスト | 出典 |
+| --- | --- | --- |
+| Aquarium | もえるごみ | [MOERU MUSIC](https://moerumusic.com/freebgm) |
+| Sept. | もえるごみ | [MOERU MUSIC](https://moerumusic.com/freebgm) |
+| swim offVocal | もえるごみ | [MOERU MUSIC](https://moerumusic.com/freebgm) |
+
+### 3Dモデル
+
+[Poly Pizza](https://poly.pizza/) で配布されている素材を使用しています。
+以下のモデルは [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) のライセンスで提供されています（クレジット表記が不要な素材は記載を省略しています）。
+
+| 使用箇所 | モデル | 作者 |
+| --- | --- | --- |
+| モニター | [Monitor](https://poly.pizza/m/5qZ5IaClHHw) | Poly by Google |
+| キーボード | [Keyboard](https://poly.pizza/m/fOy2zvPJAj-) | Alex Safayan |
+| マウス | [Computer mouse](https://poly.pizza/m/6ikB7PIRVyd) | Poly by Google |
+| ノートPC | [Laptop](https://poly.pizza/m/6eBS-C3E33W) | Poly by Google |
+| スマートフォン | [Cell phone](https://poly.pizza/m/3oGDGMrc6rm) | Poly by Google |
+| 書類 | [Small Stack of Paper](https://poly.pizza/m/aiBozYlPe--) | Jarlan Perez |
+| オフィスチェア | [Office Chair](https://poly.pizza/m/dCEsSsJJ1Md) | CMHT Oculus |
+| コルクボード | [Cork Board](https://poly.pizza/m/5Ql0Sdq6fmy) | Jarlan Perez |
+| ポラロイド写真 | [Polaroids](https://poly.pizza/m/6BgcoF0LL6y) | Jarlan Perez |
+| ポスター1 | [Wall Art 06](https://poly.pizza/m/1U5roiXQZAM) | Jarlan Perez |
+| ポスター2 | [Wall Art 02](https://poly.pizza/m/8jLn8Mvk8v2) | Jarlan Perez |
+| ギター | [Acoustic Guitar](https://poly.pizza/m/bf6_h_1wp2D) | Dave Edwards |
+| MP3プレイヤー | [MP3 player](https://poly.pizza/m/1-LS9YxIN5A) | Poly by Google |
+| MIDIコントローラ | [Midi controller](https://poly.pizza/m/155LOgjwUy2) | Gabriel Ibias |
+| ヘッドフォン | [Headphones](https://poly.pizza/m/EwlPidEswV) | J-Toastie |
+| ギターアンプ | [Guitar Amp](https://poly.pizza/m/3FiWjHDj0Zf) | Poly by Google |
+| ルービックキューブ | [Rubik's cube](https://poly.pizza/m/fOzaoeVGlG9) | Poly by Google |
+| ペンギン | [Penguin](https://poly.pizza/m/fBXvsC6pe_V) | Poly by Google |
+| アヒル | [Rubber Duck](https://poly.pizza/m/9pffFcv7LSm) | Poly by Google |
+| 宇宙飛行士 | [Astronaut](https://poly.pizza/m/dLHpzNdygsg) | Poly by Google |
+| 五重塔 | [Pagoda](https://poly.pizza/m/1zS7ucaAd4J) | Poly by Google |
+| 盆栽 | [Bonsai](https://poly.pizza/m/44XK5UHTd4Q) | Don Carson |
+| ドッグフード | [Dog bowl](https://poly.pizza/m/eA4LSFu4lj1) | Poly by Google |
+| ハンバーガー | [Cheeseburger](https://poly.pizza/m/eke7qcu_FR2) | Poly by Google |
+| ポテト | [French fries](https://poly.pizza/m/4hpYt9IW-1k) | Poly by Google |
+| コーヒー | [Coffee cup](https://poly.pizza/m/fIuM_PW5prV) | Poly by Google |
+| スペースシャトル | [Space Shuttle](https://poly.pizza/m/djxolbz_CYC) | Poly by Google |
+| 自転車 | [Bicycle](https://poly.pizza/m/b6USSQA731J) | Poly by Google |
+| 観葉植物 | [House plant](https://poly.pizza/m/3qh9saogdJd) | Poly by Google |
+| レコードプレーヤー | [Record player](https://poly.pizza/m/4-d0cvpHjpS) | Poly by Google |
+| レコード | [Vinyl record](https://poly.pizza/m/a_NspNjwTYv) | Poly by Google |
+| レコードスタック | [vinyl stack 2](https://poly.pizza/m/7leUA3Sg4iV) | TRASH - TANUKI |
+
+### フォント
+
+[Google Fonts](https://fonts.google.com/)（Baloo 2 / Quicksand / Inter / Anton）を使用しています。いずれも [SIL Open Font License](https://openfontlicense.org/) で提供されています。
+
+### アイコン
+
+[Font Awesome Free](https://fontawesome.com/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) / [MIT License](https://opensource.org/licenses/MIT)）を使用しています。
+
+## 今後の予定
+
+- モバイル端末でのタッチ操作の最適化
+- コード分割と 3D モデルの圧縮による、初回読み込みの高速化
+- 部屋の家具へのインタラクションの追加

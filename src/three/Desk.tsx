@@ -27,9 +27,9 @@ export function Desk() {
   const layout = useSceneStore((s) => s.deskLayout);
 
   // 部屋全体を見ている間は、デスク/椅子クリックでズームインさせる（一旦廃止したが念のため残す）
-  const handleFurnitureClick = () => {
-    if (viewMode === "overview") goToDesk();
-  };
+  // const handleFurnitureClick = () => {
+  //   if (viewMode === "overview") goToDesk();
+  // };
 
   // デスク上のオブジェクトは、ズーム後のみ情報パネルを開く
   const handleObjectClick = (id: "about" | "skills" | "works" | "contact") => {
@@ -136,10 +136,10 @@ export function Desk() {
 
 // 事前読み込み(初回のオーバービュー→デスクへのズーム時にカクつかないように)
 useGLTF.preload("/models/deskCorner.glb");
-useGLTF.preload("/models/chairDesk.glb");
-useGLTF.preload("/models/computerScreen.glb");
-useGLTF.preload("/models/computerKeyboard.glb");
-useGLTF.preload("/models/computerMouse.glb");
+useGLTF.preload("/models/Office Chair.glb");
+useGLTF.preload("/models/Monitor.glb");
+useGLTF.preload("/models/Keyboard.glb");
+useGLTF.preload("/models/mouse.glb");
 useGLTF.preload("/models/Small_Stack_of_Paper.glb");
-useGLTF.preload("/models/laptop.glb");
-useGLTF.preload("/models/Phone.glb");
+useGLTF.preload("/models/notePC.glb");
+useGLTF.preload("/models/Cell phone white.glb");
