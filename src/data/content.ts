@@ -87,13 +87,110 @@ export const guideContent: {
   ],
 };
 
+
 export const creditContent = {
   title: "Credit",
-  intro: "本サイト(My Room)の制作に際し、使用させていただいた素材の出典を下記へ記載しています。\n" +
-    "各素材の著作権はそれぞれの作者に帰属します。\n\n" +
-    "◆ 使用させていただいた素材\n" +
-    "・BGM: 『音楽素材MusMus』様 (https://musmus.main.jp/)\n" +
-    "・フォント: Google Fonts『Anton』(https://fonts.google.com/specimen/Anton)\n" +
-    "・3Dモデル: Sketchfab『Free 3D Models』(https://sketchfab.com/feed) など",
-  
+  intro: `本サイト(My Room)の制作に際し、使用させていただいた素材の出典を下記へ記載しています。
+各素材の著作権はそれぞれの作者に帰属します。
+
+◆ 使用させていただいた素材
+
+・BGM：『[MOERU MUSIC](https://moerumusic.com/freebgm)』
+・3Dモデル：『[Poly Pizza](https://poly.pizza/)』各種素材
+
+▼モニター
+[Monitor by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/5qZ5IaClHHw)
+
+▼キーボード
+[Keyboard by Alex Safayan [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/fOy2zvPJAj-)
+
+▼マウス
+[Computer mouse by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/6ikB7PIRVyd)
+
+▼ノートPC
+[Laptop by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/6eBS-C3E33W)
+
+▼スマートフォン
+[Cell phone by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/3oGDGMrc6rm)
+
+▼書類
+[Small Stack of Paper by Jarlan Perez [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/aiBozYlPe--)
+
+▼オフィスチェア
+[Office Chair by CMHT Oculus [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/dCEsSsJJ1Md)
+
+▼コルクボード
+[Cork Board by Jarlan Perez [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/5Ql0Sdq6fmy)
+
+▼ポラロイド写真
+[Polaroids by Jarlan Perez [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/6BgcoF0LL6y)
+
+▼ポスター１
+[Wall Art 06 by Jarlan Perez [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/1U5roiXQZAM)
+
+▼ポスター２
+[Wall Art 02 by Jarlan Perez [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/8jLn8Mvk8v2)
+
+▼ギター
+[Acoustic Guitar by Dave Edwards [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/bf6_h_1wp2D)
+
+▼MP3プレイヤー
+[MP3 player by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/1-LS9YxIN5A)
+
+▼MIDIコントローラ
+[Midi controller by Gabriel Ibias [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/155LOgjwUy2)
+
+▼ヘッドフォン
+[Headphones by J-Toastie [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/EwlPidEswV)
+
+▼ギターアンプ
+[Guitar Amp by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/3FiWjHDj0Zf)
+
+▼ルービックキューブ
+[Rubik's cube by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/fOzaoeVGlG9)
+
+▼ペンギン
+[Penguin by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/fBXvsC6pe_V)
+
+▼アヒル
+[Rubber Duck by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/9pffFcv7LSm)
+
+▼宇宙飛行士
+[Astronaut by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/dLHpzNdygsg)
+
+▼五重塔
+[Pagoda by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/1zS7ucaAd4J)
+
+▼盆栽
+[Bonsai by Don Carson [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/44XK5UHTd4Q)
+
+▼ドッグフード
+[Dog bowl by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/eA4LSFu4lj1)
+
+▼ハンバーガー
+[Cheeseburger by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/eke7qcu_FR2)
+
+▼ポテト
+[French fries by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/4hpYt9IW-1k)
+
+▼コーヒー
+[Coffee cup by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/fIuM_PW5prV)
+
+▼スペースシャトル
+[Space Shuttle by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/djxolbz_CYC)
+
+▼自転車
+[Bicycle by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/b6USSQA731J)
+
+▼観葉植物
+[House plant by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/3qh9saogdJd)
+
+▼レコードプレーヤー
+[Record player by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/4-d0cvpHjpS)
+
+▼レコード
+[Vinyl record by Poly by Google [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/a_NspNjwTYv)
+
+▼レコードスタック
+[vinyl stack 2 by TRASH - TANUKI [CC-BY]](https://creativecommons.org/licenses/by/3.0/) via [Poly Pizza](https://poly.pizza/m/7leUA3Sg4iV)`
 };

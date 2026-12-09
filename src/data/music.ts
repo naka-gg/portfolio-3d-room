@@ -15,6 +15,12 @@ export const MUSIC_TRACKS: MusicTrack[] = [
   // 今後追加する場合はここに続けてください
   // { id: "xxx", title: "曲名", artist: "アーティスト名", src: "/audio/xxx.mp3" },
   {
+    id: "aquarium",
+    title: "Aquarium",
+    artist: "もえるごみ",
+    src: "/audio/Aquarium.mp3",
+  },
+  {
     id: "sept",
     title: "Sept.",
     artist: "もえるごみ",
@@ -25,23 +31,5 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     title: "swim offVocal",
     artist: "もえるごみ",
     src: "/audio/swim offVocal.mp3",
-  },
-  {
-    id: "aquarium",
-    title: "Aquarium",
-    artist: "もえるごみ",
-    src: "/audio/Aquarium.mp3",
-  },
-  {
-    id: "haru-no-suisou",
-    title: "はるの水槽",
-    artist: "もえるごみ",
-    src: "/audio/はるの水槽.mp3",
-  },
-  {
-    id: "1minute",
-    title: "1minute",
-    artist: "もえるごみ",
-    src: "/audio/1minute.mp3",
   },
 ];

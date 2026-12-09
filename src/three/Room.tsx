@@ -169,7 +169,7 @@ export function Room() {
         </mesh>
         <mesh position={[0, -0.5, 0]}>
           <coneGeometry args={[0.3, 0.25, 12, 1, true]} />
-          <meshStandardMaterial color="#f5845b" flatShading side={2} />
+          <meshStandardMaterial color="#f7761a" flatShading side={2} />
         </mesh>
         <pointLight
           position={[0, -0.6, 0]}

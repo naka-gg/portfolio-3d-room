@@ -86,7 +86,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "wall_art_01",
     label: "壁画1",
-    path: "/models/Wall Art 01_deep_orange.glb",
+    path: "/models/Wall Art 01.glb",
     defaultPosition: [-2.96, 2, -0.2],
     defaultRotation: [3.1416, -1.5708, 0],
     defaultScale: 0.8,
@@ -94,7 +94,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "wall_art_02",
     label: "壁画2",
-    path: "/models/Wall Art 02_deep_orange.glb",
+    path: "/models/Wall Art 02.glb",
     defaultPosition: [-2.96, 2, 0.4],
     defaultRotation: [3.1416, -1.5708, 0],
     defaultScale: 0.8,
@@ -289,7 +289,7 @@ export const FURNITURE_REGISTRY: FurnitureConfig[] = [
   {
     id: "pug",
     label: "犬",
-    path: "/models/Pug2.glb",
+    path: "/models/Pug.glb",
     defaultPosition: [1.94, 0, 1.64],
     defaultRotation: [0, -0.1745, 0],
     defaultScale: 0.22,

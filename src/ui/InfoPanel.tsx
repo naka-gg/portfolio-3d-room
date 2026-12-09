@@ -158,7 +158,7 @@ function CreditContent() {
     <>
       <PanelHeader title={creditContent.title} />
       <p className="info-panel__intro">{creditContent.intro}</p>
-      <h3 className="info-panel__section-title">▼出典</h3>
+      <h3 className="info-panel__section-title"></h3>
     </>
   );
 }
