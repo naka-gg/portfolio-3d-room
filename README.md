@@ -97,7 +97,7 @@ npm run lint
 ```
 public/
 ├─ models/                  … 3Dモデル(.glb)・発光用マスク画像
-└─ audio/                   … BGM音源(.mp3)
+└─ audio/                   … BGM音源(.mp3)。再配布NGのためリポジトリには含めていません（開発時のみ手元に置く）
 src/
 ├─ App.tsx                  … Canvas と UI オーバーレイの組み立て
 ├─ main.tsx                 … エントリーポイント
@@ -172,7 +172,15 @@ src/
 
 ### 曲を追加する
 
-音源を `public/audio/` に置き、[src/data/music.ts](src/data/music.ts) の `MUSIC_TRACKS` に1件追加します。
+1. 音源を Vercel Blob の `audio/` フォルダにアップロードします（開発中に試すだけなら `public/audio/` に置くだけで動きます）
+2. [src/data/music.ts](src/data/music.ts) の `MUSIC_TRACKS` に1件追加します
+
+### 音源の置き場所について
+
+使用しているBGMは素材ファイルの再配布が禁止されているため、音源ファイルはこのリポジトリに含めていません（`public/audio/` は `.gitignore` に登録済み）。
+
+- **本番**：Vercel Blob に置いた音源を再生します。読み込み先は環境変数 `VITE_AUDIO_BASE_URL` で指定します
+- **開発**：`VITE_AUDIO_BASE_URL` が未設定のときは `public/audio/` のファイルを使います。手元で音を鳴らしたい場合は、配布元から音源をダウンロードして `aquarium.mp3` / `sept.mp3` / `swim-offvocal.mp3` という名前で置いてください
 
 ### 配置調整モード（開発用）
 
@@ -189,6 +197,9 @@ Vercel で公開しています。`main` ブランチにプッシュすると自
 | Framework Preset | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
+| 環境変数 | `VITE_AUDIO_BASE_URL` = Vercel Blob の音源フォルダのURL（例：`https://xxxx.public.blob.vercel-storage.com/audio`） |
+
+セキュリティ関連のレスポンスヘッダー（Content-Security-Policy など）は [vercel.json](vercel.json) で設定しています。外部のサイトから新しく画像や音声などを読み込む場合は、CSP にそのドメインを追加してください。
 
 ## 参考にしたサイト
 
