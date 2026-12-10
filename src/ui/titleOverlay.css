@@ -128,16 +128,126 @@
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.title-overlay__link:hover {
-  color: var(--hover-color);
-  transform: translateX(-10px);
+/* タッチ端末ではホバー状態が残り続けるため、マウス等のホバー可能な端末だけに適用 */
+@media (hover: hover) {
+  .title-overlay__link:hover {
+    color: var(--hover-color);
+    transform: translateX(-10px);
+  }
 }
 
-@media (max-width: 640px) {
-  .title-overlay {
-    padding: 0 16px;
-  }
-  .title-overlay__heading { font-size: 36px; }
-  .title-overlay__nav-item { font-size: 22px; }
-  .title-overlay__credit { margin-top: 60px; font-size: 24px; }
+/* ============================================
+   スマホ・タブレット(TitleOverlay の CompactOverlay)
+   ブレークポイントは src/hooks/useMediaQuery.ts の MQ_COMPACT と同じ
+   ============================================ */
+.title-overlay--compact {
+  display: block;
+  padding: 0;
+}
+
+/* 左上のロゴ。ズームインに応じてJS側で opacity を変える */
+.title-overlay--compact .title-overlay__logo {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.title-overlay--compact .title-overlay__heading {
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 0.95;
+}
+
+.title-overlay--compact .title-overlay__sub {
+  margin-top: 6px;
+  font-size: clamp(13px, 3.6vw, 17px);
+}
+
+/* 右上のハンバーガーボタン(右下のボタン群と同じ見た目) */
+.title-overlay__burger {
+  position: absolute;
+  z-index: 41; /* メニュー(40)より前面に出し、×として閉じるボタンも兼ねる */
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--color-ink);
+  background: transparent;
+  border: 2px solid var(--color-ink);
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.title-overlay[data-time="night"] .title-overlay__burger {
+  border-color: #cccccc;
+  color: #cccccc;
+}
+
+.title-overlay[data-zoom="close"] .title-overlay__burger,
+.title-overlay__burger.is-open {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* メニュー本体: 画面全体を覆い、項目を右寄せで大きく並べる */
+.title-overlay__menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: auto;
+  background: rgba(233, 124, 15, 0.94);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: menu-fade-in 0.2s ease;
+  overflow-y: auto;
+}
+
+.title-overlay__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(8px, 2.4vh, 20px);
+  min-height: 100%;
+  justify-content: center;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 88px)
+    calc(env(safe-area-inset-right, 0px) + 28px)
+    calc(env(safe-area-inset-bottom, 0px) + 40px)
+    28px;
+}
+
+.title-overlay__menu-item {
+  font-family: "Anton", var(--font-display), sans-serif;
+  font-size: clamp(32px, 9vw, 52px);
+  line-height: 1.1;
+  color: #ffffff;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  touch-action: manipulation;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.title-overlay__menu-item:active {
+  opacity: 0.6;
+  transform: translateX(-6px);
+}
+
+@keyframes menu-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 横向きのスマホなど、高さが足りない画面ではメニュー文字を詰める */
+@media (max-height: 500px) {
+  .title-overlay--compact .title-overlay__heading { font-size: 36px; }
+  .title-overlay__menu { padding-top: calc(env(safe-area-inset-top, 0px) + 24px); padding-right: calc(env(safe-area-inset-right, 0px) + 96px); }
+  .title-overlay__menu-item { font-size: 28px; line-height: 1; }
 }
