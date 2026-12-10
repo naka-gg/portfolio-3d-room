@@ -20,12 +20,17 @@ function getAudio(): HTMLAudioElement {
 }
 
 /* ============ 音量(iOS対策) ============
- * iOSのSafariでは HTMLAudioElement.volume が読み取り専用で、変更しても常に最大音量のまま。
+ * iOSのSafari(iOSは他のブラウザも中身は同じ)では HTMLAudioElement.volume を変えても音量が変わらない。
  * そのため volume が効かない端末だけ、Web Audio の GainNode を通して音量を変える。
  * PC・Androidは従来どおり audio.volume を使う。
  */
 const volumeIsReadOnly = (() => {
   if (typeof Audio === "undefined") return false;
+  // 最近のiOSは volume に代入した値を読み返せてしまう(実際の音量は変わらない)ため、
+  // 読み返しの判定だけでは見分けられない。iPhone・iPad(iPadOSはMacを名乗る)は端末名で判定する
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isIOS) return true;
   const probe = new Audio();
   probe.volume = 0.5;
   return probe.volume !== 0.5;
