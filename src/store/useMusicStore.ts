@@ -12,9 +12,43 @@ let listenersBound = false;
 function getAudio(): HTMLAudioElement {
   if (!audioEl) {
     audioEl = new Audio();
+    // Web Audio(下記)に通すには、別ドメイン(Vercel Blob)の音源をCORSで読み込む必要がある
+    audioEl.crossOrigin = "anonymous";
     audioEl.preload = "auto";
   }
   return audioEl;
+}
+
+/* ============ 音量(iOS対策) ============
+ * iOSのSafariでは HTMLAudioElement.volume が読み取り専用で、変更しても常に最大音量のまま。
+ * そのため volume が効かない端末だけ、Web Audio の GainNode を通して音量を変える。
+ * PC・Androidは従来どおり audio.volume を使う。
+ */
+const volumeIsReadOnly = (() => {
+  if (typeof Audio === "undefined") return false;
+  const probe = new Audio();
+  probe.volume = 0.5;
+  return probe.volume !== 0.5;
+})();
+
+let audioCtx: AudioContext | null = null;
+let gainNode: GainNode | null = null;
+
+/** GainNode を用意する。AudioContext はユーザー操作の中で作る必要があるため play() から呼ぶ */
+function ensureGain(volume: number) {
+  if (!volumeIsReadOnly) return;
+  if (!audioCtx) {
+    // Web Audio を通すとiOSでマナーモード時に無音になるため、通常の音楽再生と同じ扱いにする(iOS 17以降)
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "playback";
+
+    audioCtx = new AudioContext();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = volume;
+    audioCtx.createMediaElementSource(getAudio()).connect(gainNode).connect(audioCtx.destination);
+  }
+  // 画面ロック等で止まった AudioContext を再開する
+  if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
 }
 
 interface MusicState {
@@ -63,6 +97,7 @@ export const useMusicStore = create<MusicState>((set, get) => ({
   },
 
   play: () => {
+    ensureGain(get().volume);
     getAudio()
       .play()
       .catch(() => {
@@ -92,7 +127,10 @@ export const useMusicStore = create<MusicState>((set, get) => ({
     audio.src = track.src;
     audio.currentTime = 0;
     set({ currentIndex: index, currentTime: 0, duration: 0 });
-    if (shouldPlay) audio.play().catch(() => {});
+    if (shouldPlay) {
+      ensureGain(get().volume);
+      audio.play().catch(() => {});
+    }
   },
 
   seek: (time) => {
@@ -102,7 +140,8 @@ export const useMusicStore = create<MusicState>((set, get) => ({
   },
 
   setVolume: (v) => {
-    getAudio().volume = v;
+    if (gainNode) gainNode.gain.value = v;
+    else getAudio().volume = v;
     set({ volume: v });
   },
 }));
