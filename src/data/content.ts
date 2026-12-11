@@ -11,6 +11,7 @@ export const aboutMe = {
   name: "Your Name",
   intro:
     "はじめまして。ITエンジニア志望の一般人です。\n" +
+    "　GitHub: [https://github.com/naka-gg](https://github.com/naka-gg)\n" +
     "\n" +
     "プログラミングやソフトウェアエンジニアリングについては、実務未経験の初学者ですが、現在独学での学習を進めています。 \n" +
     "\n" +

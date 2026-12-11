@@ -43,7 +43,7 @@ function AboutContent() {
   return (
     <>
       <PanelHeader title="About Me" />
-      <p className="info-panel__intro">{aboutMe.intro}</p>
+      <MarkdownText>{aboutMe.intro}</MarkdownText>
 
       {/* <h3 className="info-panel__section-title">経歴</h3>
       <ul className="info-panel__timeline">
@@ -165,25 +165,32 @@ function CreditContent() {
     <>
       <PanelHeader title={creditContent.title} />
 
-      <div className="info-panel__intro credit-content">
-        <ReactMarkdown
-          remarkPlugins={[remarkBreaks]}
-          components={{
-            a: ({ href, children }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {children}
-              </a>
-            ),
-          }}
-        >
-          {creditContent.intro}
-        </ReactMarkdown>
-      </div>
+      <MarkdownText>{creditContent.intro}</MarkdownText>
     </>
+  );
+}
+
+/** Markdown の文章を表示する（リンクは別タブで開く）。About Me と Credit で共用 */
+function MarkdownText({ children }: { children: string }) {
+  return (
+    <div className="info-panel__intro credit-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkBreaks]}
+        components={{
+          a: ({ href, children }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {children}
+            </a>
+          ),
+        }}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
   );
 }
 
