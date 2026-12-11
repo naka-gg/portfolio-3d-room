@@ -236,6 +236,7 @@ Vercel で公開しています。`main` ブランチにプッシュすると自
 | ポラロイド写真 | [Polaroids](https://poly.pizza/m/6BgcoF0LL6y) | Jarlan Perez |
 | ポスター1 | [Wall Art 06](https://poly.pizza/m/1U5roiXQZAM) | Jarlan Perez |
 | ポスター2 | [Wall Art 02](https://poly.pizza/m/8jLn8Mvk8v2) | Jarlan Perez |
+| ブラインド | [Window Blinds](https://poly.pizza/m/0cXeRYAnxCi) | Alex Safayan |
 | ギター | [Acoustic Guitar](https://poly.pizza/m/bf6_h_1wp2D) | Dave Edwards |
 | MP3プレイヤー | [MP3 player](https://poly.pizza/m/1-LS9YxIN5A) | Poly by Google |
 | MIDIコントローラ | [Midi controller](https://poly.pizza/m/155LOgjwUy2) | Gabriel Ibias |
@@ -257,6 +258,8 @@ Vercel で公開しています。`main` ブランチにプッシュすると自
 | レコードプレーヤー | [Record player](https://poly.pizza/m/4-d0cvpHjpS) | Poly by Google |
 | レコード | [Vinyl record](https://poly.pizza/m/a_NspNjwTYv) | Poly by Google |
 | レコードスタック | [vinyl stack 2](https://poly.pizza/m/7leUA3Sg4iV) | TRASH - TANUKI |
+
+一部のモデルは、色や形状を改変して使用しています。
 
 ### フォント
 
