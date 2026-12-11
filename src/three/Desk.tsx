@@ -16,7 +16,7 @@ import { useSceneStore } from "../store/useSceneStore";
  * まとまっています。画面右上の「🛠 配置調整」から実際に動かしながら微調整し、
  * 「コードをコピー」ボタンでこのファイルに貼り戻せる値を取得できます。
  */
-export const DESK_POSITION: [number, number, number] = [1.7, 0, -2.98];
+const DESK_POSITION: [number, number, number] = [1.7, 0, -2.98];
 const DESK_ROTATION: [number, number, number] = [0, Math.PI, 0];
 
 export function Desk() {

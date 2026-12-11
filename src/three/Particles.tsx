@@ -8,11 +8,15 @@ export function Particles({ count = 22 }: { count?: number }) {
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const seeds = useMemo(
     () =>
+      // 意図的: 粒の配置は読み込みのたびにランダムでよい。useMemo 内なので再描画では変わらない
       Array.from({ length: count }, () => ({
         x: THREE.MathUtils.randFloatSpread(7),
+        // oxlint-disable-next-line react/purity
         y: Math.random() * 3 + 0.4,
         z: THREE.MathUtils.randFloatSpread(6) - 1,
+        // oxlint-disable-next-line react/purity
         speed: Math.random() * 0.3 + 0.15,
+        // oxlint-disable-next-line react/purity
         offset: Math.random() * Math.PI * 2,
       })),
     [count]

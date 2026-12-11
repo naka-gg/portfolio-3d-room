@@ -13,7 +13,7 @@ export function createWoodFloorTexture(): THREE.CanvasTexture {
 
   const baseColors = ["#bc8a67", "#b3815c", "#c3916e", "#af7d58", "#b98763"];
   /**
-   白系　 ["#c4bdb8", "#c2bdb9", "#c5c1bd", "#b2aeab", "#b4aeaa"];
+   白系   ["#c4bdb8", "#c2bdb9", "#c5c1bd", "#b2aeab", "#b4aeaa"];
    濃茶色 ["#bc8a67", "#b3815c", "#c3916e", "#af7d58", "#b98763"];
    薄茶色 ["#c89f7c", "#c09672", "#cfa683", "#bc9370", "#c59c79"];
   */

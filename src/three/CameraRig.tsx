@@ -273,6 +273,7 @@ export function CameraRig() {
     }
     const controls = controlsRef.current;
     const view = viewsRef.current.overview;
+    // 意図的: リセットボタンが押されたときだけ動かしたいので、依存リストは cameraResetToken だけにしている
     camera.position.copy(view.camPos);
     if (controls) {
       controls.target.copy(view.target);
@@ -281,6 +282,7 @@ export function CameraRig() {
       applyLimits(controls, view);
       controls.update();
     }
+  // oxlint-disable-next-line react/exhaustive-deps
   }, [cameraResetToken]);
 
 

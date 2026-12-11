@@ -146,9 +146,12 @@ export function StarField() {
       stars.positions.set([dir.x, dir.y, dir.z], i * 3);
 
       // 大半は小さく暗い星、ごく少数だけ大きく明るい星
+      // 意図的: 星空は読み込みのたびにランダムでよい。useMemo 内なので再描画では変わらない
+      // oxlint-disable-next-line react/purity
       const big = Math.random() < 0.03;
       stars.sizes[i] = big ? THREE.MathUtils.randFloat(4, 7) : THREE.MathUtils.randFloat(1, 2.4);
       stars.brights[i] = big ? 1 : THREE.MathUtils.randFloat(0.25, 0.9);
+      // oxlint-disable-next-line react/purity
       stars.phases[i] = Math.random() * Math.PI * 2;
       randomStarColor(stars.colors, i);
     }
@@ -162,6 +165,8 @@ export function StarField() {
 
     CONSTELLATIONS.forEach((c) => {
       // 向きは読み込みのたびにランダム(画面上で 0〜360° 回転。逆さまになることもある)
+      // 意図的: 上と同じ理由（useMemo 内のランダム）
+      // oxlint-disable-next-line react/purity
       const angle = Math.random() * Math.PI * 2;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
@@ -188,6 +193,8 @@ export function StarField() {
       positions: new Float32Array(nodePositions),
       sizes: new Float32Array(nodeCount).map(() => THREE.MathUtils.randFloat(NODE_SIZE[0], NODE_SIZE[1])),
       brights: new Float32Array(nodeCount).fill(1),
+      // 意図的: 上と同じ理由（useMemo 内のランダム）
+      // oxlint-disable-next-line react/purity
       phases: new Float32Array(nodeCount).map(() => Math.random() * Math.PI * 2),
       colors: new Float32Array(nodeCount * 3).fill(1),
     };
@@ -221,6 +228,8 @@ export function StarField() {
 
   useFrame((state) => {
     const { clock } = state;
+    // 意図的: R3F では useFrame の中でシェーダーの値（時間など）を毎フレーム書き換えるのが一般的
+    // oxlint-disable-next-line react/immutability
     data.material.uniforms.uTime.value = clock.elapsedTime;
     data.material.uniforms.uPixelRatio.value = gl.getPixelRatio();
 

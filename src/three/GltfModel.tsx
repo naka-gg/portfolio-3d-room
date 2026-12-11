@@ -55,6 +55,8 @@ function EmissiveMaskLoader({
 }) {
   const texture = useTexture(path);
   useEffect(() => {
+    // 意図的: three.js では読み込んだテクスチャの向きをこうして直すのが一般的
+    // oxlint-disable-next-line react/immutability
     texture.flipY = false;
     texture.needsUpdate = true;
     onLoaded(texture);
